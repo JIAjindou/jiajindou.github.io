@@ -97,6 +97,11 @@
 }
 
 
+// Talks — only the latest 3 show until expanded.
+.timeline:not(.is-expanded) .talk-extra {
+    display: none;
+}
+
 // News list — extra items past the first 10 stay hidden until expanded.
 .news-list .news-extra {
     display: none;
@@ -107,6 +112,7 @@
 }
 
 .news-toggle,
+.talks-toggle,
 .preprint-toggle {
     margin-top: 0.4em;
     padding: 0.35em 1em;
@@ -122,6 +128,7 @@
 }
 
 .news-toggle:hover,
+.talks-toggle:hover,
 .preprint-toggle:hover {
     background: #fff;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);

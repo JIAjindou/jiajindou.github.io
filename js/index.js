@@ -17,7 +17,7 @@ var L = I18N[(document.documentElement.lang || 'en').slice(0, 2)] || I18N.en;
 $(document).ready(function() {
     setupPublicationFilters();
     setupVideoToggles();
-    setupNewsToggle();
+    setupListToggles();
     setupPreprintToggle();
     setupSiteVisits();
     setupVisitorGlobe();
@@ -383,15 +383,17 @@ function setupPreprintToggle() {
     });
 }
 
-// Expand/collapse News items beyond the first 10.
-function setupNewsToggle() {
-    var btn = document.querySelector('.news-toggle');
-    var list = document.querySelector('.news-list');
-    if (!btn || !list) return;
-    btn.addEventListener('click', function() {
-        var expanded = list.classList.toggle('is-expanded');
-        btn.textContent = expanded ? L.showLess : L.showMore;
-        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+// Expand/collapse long lists: News beyond the first 10, Talks beyond the latest 3.
+function setupListToggles() {
+    [['.news-toggle', '.news-list'], ['.talks-toggle', '.talks-section .timeline']].forEach(function (pair) {
+        var btn = document.querySelector(pair[0]);
+        var list = document.querySelector(pair[1]);
+        if (!btn || !list) return;
+        btn.addEventListener('click', function() {
+            var expanded = list.classList.toggle('is-expanded');
+            btn.textContent = expanded ? L.showLess : L.showMore;
+            btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        });
     });
 }
 

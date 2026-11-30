@@ -76,12 +76,14 @@ html[data-theme="dark"] {
 
     // News
     .news-toggle,
+    .talks-toggle,
     .preprint-toggle {
         background: var(--d-surface-2);
         border-color: var(--d-border);
         color: var(--d-accent);
     }
     .news-toggle:hover,
+    .talks-toggle:hover,
     .preprint-toggle:hover { background: var(--d-hover); box-shadow: none; }
 
     // Research roadmap

@@ -1,3 +1,75 @@
+- id: BoltzFlow
+  dark: card
+  year: 2026
+  preprint: true
+  title: "Boltz-Flow: Generating high-quality robot action from Boltzmann machine"
+  venue: arXiv, 2026
+  venue_short: arXiv'26
+  description: "Boltz-Flow replaces the fixed Gaussian source of a flow-matching VLA with an observation- and instruction-conditioned Boltzmann source, trained with a physical coherent Ising machine, and improves π0.5 on LIBERO, RoboTwin 2.0 and LIBERO-Plus without changing the base model."
+  image: BoltzFlow_fig.webp
+  arxiv: "2611.31038"
+  equal_contri: 6
+  corresponding_authors:
+    - weiyu
+    - dicong
+    - qi_gao
+    - jianwei
+    - kai
+    - jianfei
+  authors:
+    - hengzhi
+    - haixu
+    - jindou
+    - tinglan
+    - shaobo
+    - yiren
+    - ziyang
+    - laiyuan
+    - jiaxin
+    - yin
+    - hai
+    - jiaqi
+    - tuo
+    - xinyu
+    - hao
+    - hongdong
+    - yanqi
+    - jiaqi_dou
+    - nuo
+    - qi_liu
+    - bin_jin
+    - chang
+    - qingfeng
+    - hui
+    - weiyu
+    - dicong
+    - qi_gao
+    - jianwei
+    - kai
+    - jianfei
+
+- id: PACE
+  dark: card
+  year: 2026
+  preprint: true
+  title: "PACE: Policy augmentation and compensation with explicit disturbance estimation for robust locomotion"
+  venue: arXiv, 2026
+  venue_short: arXiv'26
+  description: "PACE estimates payload, center-of-mass shifts, actuator degradation and external forces online as one joint-space disturbance, and feeds it back both as feedforward torque and as a policy input: trained on flat ground in simulation with at most 3 kg of added mass, the real quadruped carried an 11.5 kg payload."
+  image: PACE_fig.webp
+  arxiv: "2611.27061"
+  corresponding_authors:
+    - jindou
+    - kexin
+  authors:
+    - shixuan
+    - yuyang
+    - jingting
+    - zeshuai
+    - jindou
+    - kexin
+    - xiang
+
 - id: ODE
   dark: card
   year: 2026

@@ -215,3 +215,85 @@ hengyu:
 junpeng:
   first_name: Junpeng
   last_name: Zhang
+
+jingting:
+  first_name: Jingting
+  last_name: Jia
+hengzhi:
+  first_name: Hengzhi
+  last_name: Jiang
+haixu:
+  first_name: Haixu
+  last_name: Liu
+tinglan:
+  first_name: Tinglan
+  last_name: Wang
+shaobo:
+  first_name: Shaobo
+  last_name: Chen
+yiren:
+  first_name: Yiren
+  last_name: Zhao
+ziyang:
+  first_name: Ziyang
+  last_name: Rao
+laiyuan:
+  first_name: Laiyuan
+  last_name: Cui
+jiaxin:
+  first_name: Jiaxin
+  last_name: Dong
+yin:
+  first_name: Yin
+  last_name: Ma
+hai:
+  first_name: Hai
+  last_name: Wei
+xinyu:
+  first_name: Xinyu
+  last_name: Zhou
+hao:
+  first_name: Hao
+  last_name: Ban
+hongdong:
+  first_name: Hongdong
+  last_name: Zhu
+yanqi:
+  first_name: Yanqi
+  last_name: Wang
+jiaqi_dou:
+  first_name: Jiaqi
+  last_name: Dou
+nuo:
+  first_name: Nuo
+  last_name: Qian
+qi_liu:
+  first_name: Qi
+  last_name: Liu
+bin_jin:
+  first_name: Bin
+  last_name: Jin
+chang:
+  first_name: Chang
+  last_name: Wu
+qingfeng:
+  first_name: Qingfeng
+  last_name: Li
+hui:
+  first_name: Hui
+  last_name: Yang
+weiyu:
+  first_name: Weiyu
+  last_name: Guo
+dicong:
+  first_name: Dicong
+  last_name: Qiu
+qi_gao:
+  first_name: Qi
+  last_name: Gao
+jianwei:
+  first_name: Jianwei
+  last_name: Niu
+kai:
+  first_name: Kai
+  last_name: Wen

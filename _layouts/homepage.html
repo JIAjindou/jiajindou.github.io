@@ -384,7 +384,7 @@
         {%- assign d = talk.date | split: " " -%}{%- assign mon = d[0] -%}{%- assign yr = d[1] -%}
         {%- if zh and talk.title_zh -%}{%- assign ttitle = talk.title_zh -%}{%- else -%}{%- assign ttitle = talk.title -%}{%- endif -%}
         {%- if zh and talk.host_zh -%}{%- assign thost = talk.host_zh -%}{%- else -%}{%- assign thost = talk.host -%}{%- endif -%}
-        <li class="timeline-item talk-type-{{ talk.type | slugify }}">
+        <li class="timeline-item talk-type-{{ talk.type | slugify }}{% if forloop.index > 3 %} talk-extra{% endif %}">
           <span class="timeline-marker"></span>
           <div class="timeline-content">
             <div class="timeline-meta">
@@ -401,6 +401,9 @@
         </li>
         {% endfor %}
       </ul>
+      {% if site.data.talks.size > 3 %}
+      <button type="button" class="talks-toggle" aria-expanded="false">{{ t.show_more }}</button>
+      {% endif %}
     </div>
   </section>
 

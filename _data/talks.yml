@@ -1,4 +1,12 @@
 # title_zh / host_zh are optional; the Chinese page falls back to English.
+# Newest first. The homepage shows the latest 3; the rest sit behind "Show more".
+- title: "Close the Loop: Feedback Is All Robot Learning Needs"
+  type: Invited Talk
+  host: "JC STEM FACT Lab (Prof. Yuan Xie) &middot; Hong Kong University of Science and Technology (HKUST)"
+  host_zh: "香港科技大学（HKUST）&middot; JC STEM FACT Lab（Yuan Xie 教授团队）"
+  date: Nov 2026
+  link: https://fact-lab.hkust.edu.hk/
+
 - title: "Classical Control and Planning Meet Modern Learning"
   type: Guest Lecture
   host: "CEG5304 Deep Learning for Digitalization Technologies &middot; National University of Singapore (NUS)"
