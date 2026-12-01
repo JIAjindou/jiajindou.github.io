@@ -821,16 +821,6 @@ html:lang(zh) body {
         border-color: #1e3a5f;
         box-shadow: 0 4px 10px rgba(30, 58, 95, 0.18);
     }
-
-    &.is-active .pub-filter-count {
-        color: rgba(255, 255, 255, 0.75);
-    }
-}
-
-.pub-filter-count {
-    font-weight: 500;
-    color: #6b7280;
-    font-size: 92%;
 }
 
 // Publications: left filter sidebar + list.
