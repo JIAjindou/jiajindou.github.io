@@ -1,5 +1,12 @@
 # title_zh / host_zh are optional; the Chinese page falls back to English.
 # Newest first. The homepage shows the latest 3; the rest sit behind "Show more".
+- title: "What Control Theory Brings to Robot Learning"
+  type: Invited Talk
+  host: "Prof. Lihua Xie's group &middot; Nanyang Technological University (NTU)"
+  host_zh: "南洋理工大学（NTU）&middot; Lihua Xie 教授团队"
+  date: Dec 2026
+  link: https://dr.ntu.edu.sg/entities/person/Xie-Lihua
+
 - title: "Close the Loop: Feedback Is All Robot Learning Needs"
   type: Invited Talk
   host: "JC STEM FACT Lab &middot; Hong Kong University of Science and Technology (HKUST)"

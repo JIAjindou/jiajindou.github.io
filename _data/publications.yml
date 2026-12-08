@@ -1,3 +1,28 @@
+- id: ZeroFlow
+  dark: card
+  year: 2026
+  preprint: true
+  title: "Flow once, act many: Towards zero-step flow policies for robot manipulation"
+  venue: arXiv, 2026
+  venue_short: arXiv'26
+  description: "0-Flow computes the flow once and reuses it for several later action chunks, with no flow-network evaluation on reuse; against recomputing at every query it saves 55.4% of inference time on 15 LIBERO tasks and 54.6% on five real-robot tasks at similar success rates."
+  project_page: https://yuxuan0607.github.io/0-Flow/
+  image: ZeroFlow_fig.webp
+  arxiv: "2612.04832"
+  equal_contri: 2
+  corresponding_authors:
+    - jianfei
+  authors:
+    - yuxuan
+    - jindou
+    - jiaxiao
+    - xiangyu
+    - chuhao
+    - jiaqi
+    - yue
+    - zirui
+    - jianfei
+
 - id: BoltzFlow
   dark: card
   year: 2026
