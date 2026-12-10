@@ -58,7 +58,9 @@ def page_html(path, css_file):
 
 
 def print_pdf(html, pdf_path):
-    with tempfile.TemporaryDirectory() as tmp:
+    # Edge sometimes leaves profile files that Windows won't let us delete
+    # straight away; a leftover temp folder is harmless, a crash is not.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         page = Path(tmp) / "cv.html"
         page.write_text(html, encoding="utf-8")
         # On Windows the browser's launcher can exit before printing finishes;
