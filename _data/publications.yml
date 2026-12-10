@@ -5,7 +5,7 @@
   title: "Dataset as policy: Generalizing dexterity through agentic composition"
   venue: arXiv, 2026
   venue_short: arXiv'26
-  description: "DaP lets a coding agent compose contact snippets from a public 300-hour teleoperation dataset of two 22-DoF tactile hands into programs for new tasks: without policy training or new demonstrations, it unscrews unseen bottle caps and completes an eight-stage task absent from the dataset, succeeding in 80% of real-robot trials against 18% for a coding agent without snippets and 0% for a fine-tuned VLA."
+  description: "DaP lets a coding agent compose contact snippets from teleoperation data into programs for new dexterous tasks, without policy training, succeeding in 80% of real-robot trials."
   project_page: https://jingliangli.com/DaP/
   image: DaP_fig.webp
   arxiv: "2612.14378"
@@ -30,7 +30,7 @@
   title: "TACT: Tactile adaptive control by tuning generative noise for dexterous hands"
   venue: arXiv, 2026
   venue_short: arXiv'26
-  description: "TACT adapts the grip force of a flow-matching policy by moving its initial noise along a force axis, in closed loop with fingertip touch: under unknown load, friction and fragility it keeps a stable grasp in 85.7% of simulated episodes (baselines 57.3% to 73.0%) and succeeds in 81.3% of 80 real-hand trials (baselines at most 51.3%)."
+  description: "TACT adapts a flow-matching policy's grip force by tuning its initial noise with fingertip touch: 81.3% real-hand success under unknown loads, against at most 51.3% for baselines."
   project_page: https://jingliangli.com/TACT/
   image: TACT_fig.webp
   arxiv: "2612.14276"
@@ -57,7 +57,7 @@
   title: "Flow once, act many: Towards zero-step flow policies for robot manipulation"
   venue: arXiv, 2026
   venue_short: arXiv'26
-  description: "0-Flow computes the flow once and reuses it for several later action chunks, with no flow-network evaluation on reuse; against recomputing at every query it saves 55.4% of inference time on 15 LIBERO tasks and 54.6% on five real-robot tasks at similar success rates."
+  description: "0-Flow computes the flow once and reuses it for several action chunks, saving 55.4% of inference time on LIBERO and 54.6% on real robots, at similar success."
   project_page: https://yuxuan0607.github.io/0-Flow/
   image: ZeroFlow_fig.webp
   arxiv: "2612.04832"
@@ -82,7 +82,7 @@
   title: "Boltz-Flow: Generating high-quality robot action from Boltzmann machine"
   venue: arXiv, 2026
   venue_short: arXiv'26
-  description: "Boltz-Flow replaces the fixed Gaussian source of a flow-matching VLA with an observation- and instruction-conditioned Boltzmann source, trained with a physical coherent Ising machine, and improves π0.5 on LIBERO, RoboTwin 2.0 and LIBERO-Plus without changing the base model."
+  description: "Boltz-Flow replaces the Gaussian source of a flow-matching VLA with a conditioned Boltzmann source, improving π0.5 on LIBERO, RoboTwin 2.0 and LIBERO-Plus without changing the base model."
   image: BoltzFlow_fig.webp
   arxiv: "2611.31038"
   equal_contri: 6
@@ -132,7 +132,7 @@
   title: "PACE: Policy augmentation and compensation with explicit disturbance estimation for robust locomotion"
   venue: arXiv, 2026
   venue_short: arXiv'26
-  description: "PACE estimates payload, center-of-mass shifts, actuator degradation and external forces online as one joint-space disturbance, and feeds it back both as feedforward torque and as a policy input: trained on flat ground in simulation with at most 3 kg of added mass, the real quadruped carried an 11.5 kg payload."
+  description: "PACE estimates disturbances online and feeds them back as feedforward torque and policy input, so a quadruped trained with at most 3 kg carried 11.5 kg on hardware."
   image: PACE_fig.webp
   arxiv: "2611.27061"
   corresponding_authors:
@@ -184,7 +184,7 @@
   title: "TOPS: Reshaping flow source and transport for multi-task robot manipulation"
   venue: arXiv, 2026
   venue_short: arXiv'26
-  description: "TOPS gives each task its own flow source and transport schedule without changing the network: language selects where generation starts, and transport slows early and speeds up late where actions must expand."
+  description: "TOPS gives each task its own flow source and transport schedule without changing the network: language selects where generation starts, and transport slows early and speeds up late."
   project_page: https://ntumars.github.io/TOPS/
   github: NTUMARS/TOPS
   image: TOPS_fig.t.webp
@@ -207,7 +207,7 @@
   title: "ADAPT: Analytical disturbance-aware policy training for humanoid locomotion"
   venue: Conference on Robot Learning (CoRL), 2026
   venue_short: CoRL'26
-  description: "We present ADAPT, an analytical disturbance-aware framework for humanoid locomotion that infers joint-level external disturbances from robot dynamics and proprioception alone, without specialized sensors, and feeds them back into policy training for robustness to pushes, payloads, and impacts."
+  description: "ADAPT infers joint-level external disturbances from robot dynamics and proprioception alone and feeds them into humanoid policy training, for robustness to pushes, payloads and impacts."
   project_page: https://blyu413.github.io/adapt-locomotion/
   image: ADAPT_fig.webp
   image_mouseover: ADAPT_mini.mp4
@@ -327,7 +327,7 @@
   title: "MARS policy: Multimodality only when it matters"
   venue: arXiv, 2026
   venue_short: arXiv'26
-  description: "We present MARS, a generative policy that adaptively invokes stochasticity only when behavioral branching truly matters and reverts to deterministic learning otherwise, yielding 16.67% higher success and 83.20% lower inference latency in real-world tests."
+  description: "MARS invokes stochasticity only when behavioral branching truly matters and stays deterministic otherwise, yielding 16.67% higher success and 83.20% lower inference latency in real-world tests."
   project_page: https://lorenzo-0-0.github.io/MARS_Policy/
   image: MARS_fig.t.webp
   image_mouseover: MARS_mini.mp4
@@ -352,7 +352,7 @@
   title: "Feedback world model enables precise guidance of diffusion policy"
   venue: Conference on Neural Information Processing Systems (NeurIPS), 2026
   venue_short: NeurIPS'26
-  description: "We close the prediction–observation loop in world models with a lightweight feedback state that corrects future predictions online, paired with action-aware guidance to emphasize controllable dimensions, reducing prediction error by up to 76.4% and improving OOD success by 30%."
+  description: "A lightweight feedback state corrects world-model predictions online, and action-aware guidance emphasizes controllable dimensions, cutting prediction error by up to 76.4% and raising OOD success by 30%."
   project_page: https://lorenzo-0-0.github.io/Feedback_World_Model/
   github: Lorenzo-0-0/Feedback_World_Model
   image: FWM_fig.t.webp
@@ -654,7 +654,7 @@
   title: "Flight control for quadrotor safety in the presence of CoG shift and loss of motor efficiency"
   venue:  International Conference on Unmanned Aircraft Systems (ICUAS), 2022
   venue_short: ICUAS'22
-  description: "A safety control strategy based on a novel nonlinear disturbance observer and geometric control is developed for a quadrotor unmanned aerial vehicle, subject to the disturbances caused by center-of-gravity shift and loss of motor efficiency."
+  description: "A safety control strategy that combines a novel nonlinear disturbance observer with geometric control, for a quadrotor subject to center-of-gravity shift and loss of motor efficiency."
   video: https://www.youtube.com/watch?v=lHA8qYbLiac
   link_web: https://ieeexplore.ieee.org/document/9836202
   image: ICUAS_fig.webp
