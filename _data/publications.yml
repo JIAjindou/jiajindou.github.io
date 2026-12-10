@@ -1,3 +1,55 @@
+- id: DaP
+  dark: card
+  year: 2026
+  preprint: true
+  title: "Dataset as policy: Generalizing dexterity through agentic composition"
+  venue: arXiv, 2026
+  venue_short: arXiv'26
+  description: "DaP lets a coding agent compose contact snippets from a public 300-hour teleoperation dataset of two 22-DoF tactile hands into programs for new tasks: without policy training or new demonstrations, it unscrews unseen bottle caps and completes an eight-stage task absent from the dataset, succeeding in 80% of real-robot trials against 18% for a coding agent without snippets and 0% for a fine-tuned VLA."
+  project_page: https://jingliangli.com/DaP/
+  image: DaP_fig.webp
+  arxiv: "2612.14378"
+  equal_contri: 3
+  corresponding_authors:
+    - yuman
+    - jianfei
+  authors:
+    - jingliang
+    - daoyuan
+    - jindou
+    - jiahua
+    - tuo
+    - yuxuan
+    - yuman
+    - jianfei
+
+- id: TACT
+  dark: card
+  year: 2026
+  preprint: true
+  title: "TACT: Tactile adaptive control by tuning generative noise for dexterous hands"
+  venue: arXiv, 2026
+  venue_short: arXiv'26
+  description: "TACT adapts the grip force of a flow-matching policy by moving its initial noise along a force axis, in closed loop with fingertip touch: under unknown load, friction and fragility it keeps a stable grasp in 85.7% of simulated episodes (baselines 57.3% to 73.0%) and succeeds in 81.3% of 80 real-hand trials (baselines at most 51.3%)."
+  project_page: https://jingliangli.com/TACT/
+  image: TACT_fig.webp
+  arxiv: "2612.14276"
+  equal_contri: 3
+  corresponding_authors:
+    - jianfei
+  authors:
+    - jingliang
+    - jindou
+    - yuman
+    - jiahua
+    - yuxuan
+    - tuo
+    - jinpeng
+    - daoyuan
+    - bofan
+    - jiayi_li
+    - jianfei
+
 - id: ZeroFlow
   dark: card
   year: 2026
