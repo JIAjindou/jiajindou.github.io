@@ -1,28 +1,3 @@
-- id: DaP
-  dark: card
-  year: 2026
-  preprint: true
-  title: "Dataset as policy: Generalizing dexterity through agentic composition"
-  venue: arXiv, 2026
-  venue_short: arXiv'26
-  description: "DaP lets a coding agent compose contact snippets from teleoperation data into programs for new dexterous tasks, without policy training, succeeding in 80% of real-robot trials."
-  project_page: https://jingliangli.com/DaP/
-  image: DaP_fig.webp
-  arxiv: "2612.14378"
-  equal_contri: 3
-  corresponding_authors:
-    - yuman
-    - jianfei
-  authors:
-    - jingliang
-    - daoyuan
-    - jindou
-    - jiahua
-    - tuo
-    - yuxuan
-    - yuman
-    - jianfei
-
 - id: TACT
   dark: card
   year: 2026
@@ -175,6 +150,32 @@
     - daoyuan
     - hengyu
     - junpeng
+    - jianfei
+
+- id: DaP
+  dark: card
+  year: 2026
+  preprint: true
+  featured: true
+  title: "Dataset as policy: Generalizing dexterity through agentic composition"
+  venue: arXiv, 2026
+  venue_short: arXiv'26
+  description: "DaP lets a coding agent compose contact snippets from teleoperation data into programs for new dexterous tasks, without policy training, succeeding in 80% of real-robot trials."
+  project_page: https://jingliangli.com/DaP/
+  image: DaP_fig.webp
+  arxiv: "2612.14378"
+  equal_contri: 3
+  corresponding_authors:
+    - yuman
+    - jianfei
+  authors:
+    - jingliang
+    - daoyuan
+    - jindou
+    - jiahua
+    - tuo
+    - yuxuan
+    - yuman
     - jianfei
 
 - id: TOPS
@@ -526,6 +527,7 @@
     - jindou 
     - xiang
     
+
 - id: FORESEER
   year: 2025
   featured: true
@@ -549,6 +551,7 @@
     - yang
     - lei
     
+
 - id: FeedbackNN
   year: 2025
   featured: true
@@ -595,6 +598,7 @@
     - yang
     - lei
   
+
 - id: Drag
   dark: card
   year: 2022
