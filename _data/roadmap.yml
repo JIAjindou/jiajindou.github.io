@@ -128,9 +128,9 @@ stages:
       - { id: FLASH, name: FLASH, venue: "NeurIPS'26" }
       - { id: DeltaFlow, name: Δ-Flow, venue: "arXiv'26" }
       - { id: MARS, name: MARS policy, venue: "arXiv'26" }
-      - { id: MOSS, name: MOSS, venue: "arXiv'26" }
-      - { id: TOPS, name: TOPS, venue: "arXiv'26" }
-      - { id: TUCO, name: TUCO, venue: "arXiv'26" }
+      - { id: MOSS, name: MOSS, venue: "ICLR'27" }
+      - { id: TOPS, name: TOPS, venue: "ICLR'27" }
+      - { id: TUCO, name: TUCO, venue: "ICLR'27" }
     platforms:
       - arm_2026arXiv_2026RSS.webp
       - sharpa_2026arXiv.webp

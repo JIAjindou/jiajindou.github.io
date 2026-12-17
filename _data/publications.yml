@@ -180,11 +180,10 @@
 
 - id: TOPS
   dark: invert
-  year: 2026
-  preprint: true
+  year: 2027
   title: "TOPS: Reshaping flow source and transport for multi-task robot manipulation"
-  venue: arXiv, 2026
-  venue_short: arXiv'26
+  venue: International Conference on Learning Representations (ICLR), 2027
+  venue_short: ICLR'27
   description: "TOPS gives each task its own flow source and transport schedule without changing the network: language selects where generation starts, and transport slows early and speeds up late."
   project_page: https://ntumars.github.io/TOPS/
   github: NTUMARS/TOPS
@@ -257,11 +256,10 @@
 
 - id: MOSS
   dark: invert
-  year: 2026
-  preprint: true
+  year: 2027
   title: "MOSS: Mode-oriented source shaping for robot flow matching policies"
-  venue: arXiv, 2026
-  venue_short: arXiv'26
+  venue: International Conference on Learning Representations (ICLR), 2027
+  venue_short: ICLR'27
   description: "MOSS makes behavior-mode selection controllable in robot flow matching policies by shaping mode-specific source distributions, separating modes only where the situation is truly multimodal."
   project_page: https://mmmmazr.github.io/moss/
   image: MOSS_fig.t.webp
@@ -277,11 +275,10 @@
 
 - id: TUCO
   dark: card
-  year: 2026
-  preprint: true
+  year: 2027
   title: "TUCO: Curating simulation demonstrations for sim-to-real robot policy co-training"
-  venue: arXiv, 2026
-  venue_short: arXiv'26
+  venue: International Conference on Learning Representations (ICLR), 2027
+  venue_short: ICLR'27
   description: "TUCO curates simulation demonstrations for sim-to-real policy co-training, using influence functions to score each demonstration's trajectory utility and set coverage."
   image: TUCO_fig.webp
   arxiv: "2610.05407"

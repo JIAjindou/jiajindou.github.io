@@ -1,3 +1,7 @@
+- date: Dec 2026
+  description: 🎉 [TOPS](https://arxiv.org/abs/2610.36694), [MOSS](https://arxiv.org/abs/2610.22193) and [TUCO](https://arxiv.org/abs/2610.05407) have been accepted by 2027 **ICLR**！
+  description_zh: 🎉 [TOPS](https://arxiv.org/abs/2610.36694)、[MOSS](https://arxiv.org/abs/2610.22193) 和 [TUCO](https://arxiv.org/abs/2610.05407) 被 2027 **ICLR** 接收！
+
 - date: Nov 2026
   description: ⭐ Released [ODE policy](https://arxiv.org/abs/2611.01729), robot learning via action dynamics, not actions.
   description_zh: ⭐ 发布 [ODE policy](https://arxiv.org/abs/2611.01729)：学习动作的动力学，而不是动作本身。

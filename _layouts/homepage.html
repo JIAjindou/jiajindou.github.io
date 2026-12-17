@@ -349,7 +349,7 @@
             {% for v in venue_order %}
             {% assign vc = site.data.publications | where_exp: "p", "p.venue_short contains v" | size %}
             {% if vc > 0 %}
-            {% if v == "ICLR" %}{% assign vlabel = "ICLR Oral" %}{% else %}{% assign vlabel = v %}{% endif %}
+            {% assign vlabel = v %}
             <li><button type="button" class="pub-filter" data-filter="venue:{{ v }}">{{ vlabel }}</button></li>
             {% endif %}
             {% endfor %}
