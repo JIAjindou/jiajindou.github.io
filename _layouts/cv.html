@@ -64,15 +64,20 @@
   {% include nav.html active="cv" %}
 
   {%- comment -%}
-    Paper order: accepted featured papers; other accepted papers; preprints, those
-    where I am first or co-first author before those where I am not (each with
-    featured papers first). Newest first within each group.
+    Paper order: accepted featured papers; other accepted papers; preprints. Within
+    the last two sections, papers where I am listed first come first, then those
+    where I am co-first in a later position, then the rest (preprints: featured
+    papers first within each of these). Newest first within each group.
   {%- endcomment -%}
   {%- assign pub_years = site.data.publications | map: "year" | uniq | sort | reverse -%}
   {%- assign pubs_selected = "" -%}
-  {%- assign pubs_accepted = "" -%}
-  {%- assign pre_lead_featured = "" -%}
-  {%- assign pre_lead = "" -%}
+  {%- assign acc_first = "" -%}
+  {%- assign acc_co = "" -%}
+  {%- assign acc_other = "" -%}
+  {%- assign pre_first_featured = "" -%}
+  {%- assign pre_first = "" -%}
+  {%- assign pre_co_featured = "" -%}
+  {%- assign pre_co = "" -%}
   {%- assign pre_other_featured = "" -%}
   {%- assign pre_other = "" -%}
   {%- assign count_lead = 0 -%}
@@ -86,20 +91,29 @@
         {%- for a in p.authors limit: lead_limit -%}
           {%- if site.data.authors[a].is_me -%}{%- assign is_lead = true -%}{%- endif -%}
         {%- endfor -%}
+        {%- assign first_author = p.authors | first -%}
+        {%- assign is_first = false -%}
+        {%- if site.data.authors[first_author].is_me -%}{%- assign is_first = true -%}{%- endif -%}
         {%- if is_lead -%}{%- assign count_lead = count_lead | plus: 1 -%}{%- endif -%}
         {%- for a in p.corresponding_authors -%}
           {%- if site.data.authors[a].is_me -%}{%- assign count_corr = count_corr | plus: 1 -%}{%- endif -%}
         {%- endfor -%}
         {%- if p.preprint -%}
-          {%- if is_lead and p.featured -%}{%- assign pre_lead_featured = pre_lead_featured | append: row -%}
-          {%- elsif is_lead -%}{%- assign pre_lead = pre_lead | append: row -%}
+          {%- if is_first and p.featured -%}{%- assign pre_first_featured = pre_first_featured | append: row -%}
+          {%- elsif is_first -%}{%- assign pre_first = pre_first | append: row -%}
+          {%- elsif is_lead and p.featured -%}{%- assign pre_co_featured = pre_co_featured | append: row -%}
+          {%- elsif is_lead -%}{%- assign pre_co = pre_co | append: row -%}
           {%- elsif p.featured -%}{%- assign pre_other_featured = pre_other_featured | append: row -%}
           {%- else -%}{%- assign pre_other = pre_other | append: row -%}
           {%- endif -%}
         {%- elsif p.featured -%}
           {%- assign pubs_selected = pubs_selected | append: row -%}
+        {%- elsif is_first -%}
+          {%- assign acc_first = acc_first | append: row -%}
+        {%- elsif is_lead -%}
+          {%- assign acc_co = acc_co | append: row -%}
         {%- else -%}
-          {%- assign pubs_accepted = pubs_accepted | append: row -%}
+          {%- assign acc_other = acc_other | append: row -%}
         {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
@@ -191,10 +205,10 @@
       {{ pubs_selected }}
 
       <h3 class="cv-subhead">{{ cv.headings.accepted }}</h3>
-      {{ pubs_accepted }}
+      {{ acc_first }}{{ acc_co }}{{ acc_other }}
 
       <h3 class="cv-subhead">{{ cv.headings.preprints }}</h3>
-      {{ pre_lead_featured }}{{ pre_lead }}{{ pre_other_featured }}{{ pre_other }}
+      {{ pre_first_featured }}{{ pre_first }}{{ pre_co_featured }}{{ pre_co }}{{ pre_other_featured }}{{ pre_other }}
 
       <h2>{{ cv.headings.awards }}</h2>
       {% for job in site.data.employment %}
