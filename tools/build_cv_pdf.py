@@ -5,7 +5,7 @@ using the pages' own print styles, then adds page numbers and document info with
 The visit recorder and analytics are stripped first, so a build is not counted
 as a visit. Rerun this after the CV's content has changed and been deployed
 (publications, awards, education...), then commit the PDF. It also rewrites the
-first-page previews of every PDF in files/ (images/downloads/*.webp, shown on the
+first-page previews of every PDF in files/ (images/previews/*.webp, shown on the
 homepage Downloads tiles): commit those too.
 
 Usage:  python tools/build_cv_pdf.py [--css compiled.css] [--out-dir files] [--thumbs-only]
@@ -101,7 +101,7 @@ def finish(raw_path, out_path, title):
 
 
 def write_thumbs(pdf_dir, thumb_dir, width=600):
-    """First-page previews for the homepage Downloads tiles (images/downloads/<name>.webp)."""
+    """First-page previews for the homepage Downloads tiles (images/previews/<name>.webp)."""
     from PIL import Image
     thumb_dir.mkdir(parents=True, exist_ok=True)
     for pdf in sorted(pdf_dir.glob("*.pdf")):
@@ -128,7 +128,7 @@ def main():
                 print_pdf(page_html(path, args.css), raw)
                 pages = finish(raw, out, title)
             print(f"{out}: {pages} pages, {os.path.getsize(out) // 1024} KB")
-    write_thumbs(Path(args.out_dir), REPO / "images" / "downloads")
+    write_thumbs(Path(args.out_dir), REPO / "images" / "previews")
 
 
 if __name__ == "__main__":
