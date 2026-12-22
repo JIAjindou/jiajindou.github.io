@@ -26,6 +26,7 @@ en:
   robots_sub: "The robots behind my papers. Click a paper to jump to it."
   robot_groups: { manip: Manipulation, legged: Legged, aerial: Aerial }
   robots_tag: "From fingertips to propellers."
+  robots_ground: Ground
   whats_next: "What's next?"
   roadmap: Research Roadmap
   roadmap_sub: "From learning for control to control for learning, and the robots built along the way."
@@ -85,6 +86,7 @@ zh:
   robots_sub: "论文背后的机器人平台，点击论文名即可跳转。"
   robot_groups: { manip: 操作, legged: 足式, aerial: 空中 }
   robots_tag: "从指尖，到螺旋桨。"
+  robots_ground: 地面
   whats_next: "下一个会是？"
   roadmap: 研究路线
   roadmap_sub: "从学习赋能控制，到控制赋能学习，以及一路走来搭建的机器人平台。"

@@ -1,9 +1,9 @@
 {%- comment -%}
-  Research robots (data: _data/robots.yml), a "messy but ordered" collage:
-  ground robots sit on tilted, differently toned tiles placed by `key`
-  (css/index.scss .rb-k-<key>) and spill out of their frames; aerial robots
-  float in one sky panel. Cut-outs: images/hardware/cut/. Each chip links to
-  its paper (#pub-<id>); js/index.js switches the filter so the jump lands.
+  Research robots (data: _data/robots.yml), a minimal "exhibition": ground
+  robots stand on one hairline floor with museum-style captions below it;
+  aerial robots (group: aerial) drift above a dashed flight path. Sizes come
+  from css/index.scss (.rb-k-<key> for ground robots, nth-child for drones).
+  Cut-outs: images/hardware/cut/. Each paper link jumps to #pub-<id>.
 {%- endcomment -%}
 {%- assign rlang = page.lang | default: "en" -%}
 {%- assign rt = site.data.i18n[rlang] -%}
@@ -16,62 +16,51 @@
         <h2 class="title is-3">{{ rt.robots }}</h2>
         <p class="rb-sub">{{ rt.robots_sub }}</p>
       </div>
-      <div class="rb-tag" aria-hidden="true">
-        <span>{{ rt.robots_tag }}</span>
-        <svg class="rb-arrow" viewBox="0 0 80 64"><path d="M6 8 C 34 0, 62 12, 66 50"/><path d="M56 42 L66 53 L73 40"/></svg>
-      </div>
+      <p class="rb-tag">{{ rt.robots_tag }}</p>
     </div>
 
-    <div class="rb-collage">
-      <svg class="rb-doodle rb-d1" viewBox="0 0 64 18" aria-hidden="true"><path d="M2 9 Q 9 1 16 9 T 30 9 T 44 9 T 58 9"/></svg>
-      <svg class="rb-doodle rb-d2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z"/></svg>
-      <span class="rb-doodle rb-d3" aria-hidden="true"></span>
-      <svg class="rb-doodle rb-d4" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 2 V14 M2 8 H14 M28 22 V34 M22 28 H34"/></svg>
-
-      {%- for r in ground %}
-      {%- assign rname = r.name -%}
-      {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
-      <article class="rb-tile rb-k-{{ r.key }}">
-        <span class="rb-no" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-        <span class="rb-tape">{{ rt.robot_groups[r.group] }}</span>
-        <span class="rb-stamp"><b>{{ r.works.size }}</b>{% if rlang == "zh" %}篇论文{% elsif r.works.size == 1 %}paper{% else %}papers{% endif %}</span>
-        <div class="rb-bot"><img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
-        <div class="rb-info">
-          <h3 class="rb-name">{{ rname }}</h3>
-          <div class="rb-works">
-            {%- for w in r.works -%}
-            {%- assign wp = site.data.publications | where: "id", w.id | first %}
-            <a class="robot-work" href="#pub-{{ w.id }}" title="{{ wp.title | escape }} ({{ wp.venue_short }})">{{ w.name }}</a>
-            {%- endfor %}
-          </div>
-        </div>
-      </article>
-      {%- endfor %}
-
-      <div class="rb-sky">
-        <svg class="rb-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M-4,74 C18,22 40,96 62,44 S92,22 104,30"/>
-          <path d="M-4,34 C22,58 46,8 70,62 S96,84 104,64"/>
-        </svg>
-        <span class="rb-tape">{{ rt.robot_groups.aerial }} &middot; {{ sky.size }}</span>
-        <div class="rb-swarm">
-          {%- for r in sky %}
-          {%- assign n = forloop.index | plus: ground.size -%}
-          {%- assign rname = r.name -%}
-          {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
-          <figure class="rb-drone">
-            <img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}" loading="lazy" decoding="async" alt="{{ rname }}">
-            <figcaption><span class="rb-dno">{% if n < 10 %}0{% endif %}{{ n }}</span>{{ rname }}</figcaption>
+    <div class="rb-stage">
+      <div class="rb-air" data-label="{{ rt.robot_groups.aerial }}">
+        <svg class="rb-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,58 C12,20 22,92 36,52 S60,18 74,58 S92,80 100,40"/></svg>
+        {%- for r in sky %}
+        {%- assign n = forloop.index | plus: ground.size -%}
+        {%- assign rname = r.name -%}
+        {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
+        <figure class="rb-item rb-drone">
+          <div class="rb-fig"><img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
+          <figcaption>
+            <span class="rb-no">{% if n < 10 %}0{% endif %}{{ n }}</span>
+            <span class="rb-name">{{ rname }}</span>
             <div class="rb-works">
               {%- for w in r.works -%}
               {%- assign wp = site.data.publications | where: "id", w.id | first %}
-              <a class="robot-work" href="#pub-{{ w.id }}" title="{{ wp.title | escape }} ({{ wp.venue_short }})">{{ w.name }}</a>
+              <a class="robot-work" href="#pub-{{ w.id }}" title="{{ wp.title | escape }} ({{ wp.venue_short }})">{{ w.name }}</a>{% unless forloop.last %}<span class="rb-sep">/</span>{% endunless %}
               {%- endfor %}
             </div>
-          </figure>
-          {%- endfor %}
-        </div>
-        <div class="rb-next"><span>{{ rt.whats_next }}</span><span class="rb-next-arrow">&rarr;</span></div>
+          </figcaption>
+        </figure>
+        {%- endfor %}
+        <div class="rb-next" aria-hidden="true">{{ rt.whats_next }}</div>
+      </div>
+
+      <div class="rb-ground" data-label="{{ rt.robots_ground }}">
+        {%- for r in ground %}
+        {%- assign rname = r.name -%}
+        {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
+        <figure class="rb-item rb-k-{{ r.key }}">
+          <div class="rb-fig"><img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
+          <figcaption>
+            <span class="rb-no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            <span class="rb-name">{{ rname }}</span>
+            <div class="rb-works">
+              {%- for w in r.works -%}
+              {%- assign wp = site.data.publications | where: "id", w.id | first %}
+              <a class="robot-work" href="#pub-{{ w.id }}" title="{{ wp.title | escape }} ({{ wp.venue_short }})">{{ w.name }}</a>{% unless forloop.last %}<span class="rb-sep">/</span>{% endunless %}
+              {%- endfor %}
+            </div>
+          </figcaption>
+        </figure>
+        {%- endfor %}
       </div>
     </div>
   </div>

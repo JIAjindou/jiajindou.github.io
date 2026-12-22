@@ -452,13 +452,13 @@ a.timeline-title:hover {
 }
 
 
-// Research Robots: a collage, "messy but ordered". A 12-column grid holds the
-// ground robots on tilted, differently toned tiles (slots by key: .rb-k-*);
-// the robots spill out of their frames. Aerial robots float in one sky panel
-// (offsets, sizes and drift come from nth-child, so new drones fit in).
+// Research Robots: a minimal, monochrome "exhibition". Drones drift at
+// staggered heights over a dashed flight path; ground robots stand on one
+// hairline floor with captions under it. Sizes stay at or below each cut-out's
+// native resolution, so nothing is upscaled. Hovering one robot dims the rest.
 .robots-section {
     padding-top: 2rem;
-    padding-bottom: 4.5rem;
+    padding-bottom: 3rem;
 }
 
 .rb-head {
@@ -466,8 +466,8 @@ a.timeline-title:hover {
     align-items: flex-end;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
-    margin-bottom: 3.4rem;
+    gap: 0.6rem 2rem;
+    margin-bottom: 1.4rem;
 
     .title { margin-bottom: 0.4rem; }
 }
@@ -479,522 +479,254 @@ a.timeline-title:hover {
 }
 
 .rb-tag {
-    position: relative;
-    margin: 0 9% 0.4rem 0;
-    transform: rotate(-4deg);
+    margin: 0 0 0.2rem;
     font-family: 'Castoro', Georgia, serif;
     font-style: italic;
-    font-size: 1.4rem;
-    color: #c0392b;
-    white-space: nowrap;
-
-    span {
-        padding: 0 0.15em;
-        background: linear-gradient(transparent 62%, rgba(192, 57, 43, 0.14) 62%);
-    }
+    font-size: 1.05rem;
+    color: #9aa3af;
 }
 
-.rb-arrow {
-    position: absolute;
-    right: -62px;
-    top: 14px;
-    width: 64px;
-    height: 52px;
-    fill: none;
-    stroke: #c0392b;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.rb-collage {
+.rb-stage {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 262px 246px auto;
-    gap: 20px 16px;
+    padding: 0.4rem 0 0 2.2rem;
+    border-radius: 18px;
 }
 
-// Hand-drawn bits scattered behind the tiles.
-.rb-doodle {
+// Small vertical row labels: AIR / GROUND.
+.rb-air::before,
+.rb-ground::before {
+    content: attr(data-label);
     position: absolute;
-    z-index: 0;
-    pointer-events: none;
-}
-
-.rb-d1 {
-    width: 74px;
-    top: -34px;
-    left: 35%;
-    fill: none;
-    stroke: #0e7490;
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    opacity: 0.6;
-    transform: rotate(-10deg);
-}
-
-.rb-d2 {
-    width: 24px;
-    top: 258px;
-    left: calc(33.3% - 12px);
-    fill: #f2b84b;
-    z-index: 4;
-    transform: rotate(12deg);
-}
-
-.rb-d3 {
-    width: 130px;
-    height: 130px;
-    top: -52px;
-    right: -46px;
-    border: 2px dotted rgba(30, 58, 95, 0.28);
-    border-radius: 50%;
-}
-
-.rb-d4 {
-    width: 40px;
-    bottom: -34px;
-    left: -30px;
-    fill: none;
-    stroke: #c0392b;
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    opacity: 0.55;
-}
-
-.rb-tile {
-    --tilt: 0deg;
-    --bot-h: 170px;
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    padding: 0 1rem 1rem;
-    border-radius: 20px;
-    background: #eef2f6;
-    transform: rotate(var(--tilt));
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 14px 30px rgba(30, 58, 95, 0.09);
-    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
-
-    &:hover {
-        z-index: 3;
-        transform: rotate(0deg) translateY(-6px);
-        box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 26px 50px rgba(30, 58, 95, 0.18);
-    }
-}
-
-.rb-bot {
-    position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
-
-    img {
-        position: absolute;
-        left: 50%;
-        bottom: 0;
-        height: var(--bot-h);
-        width: auto;
-        max-width: none;
-        transform: translateX(-50%);
-        filter: drop-shadow(0 14px 12px rgba(15, 30, 50, 0.24));
-        transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-}
-
-.rb-tile:hover .rb-bot img { transform: translateX(-50%) translateY(-6px) scale(1.05); }
-
-// Big outlined index number behind the robot.
-.rb-no {
-    position: absolute;
-    top: 0.2rem;
-    left: 0.7rem;
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 4.6rem;
-    font-weight: 800;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(30, 58, 95, 0.17);
-    pointer-events: none;
-    user-select: none;
-}
-
-// Masking-tape label.
-.rb-tape {
-    position: absolute;
-    top: -11px;
-    left: 18px;
-    z-index: 2;
-    padding: 0.42em 0.85em;
+    left: -2.2rem;
+    width: 1.2rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
     font-family: 'Google Sans', 'Noto Sans', sans-serif;
     font-size: 0.6rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: #5b4a1e;
-    background: rgba(255, 233, 150, 0.94);
-    transform: rotate(-4deg);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    color: #b3bac4;
 }
 
-// Paper-count stamp.
-.rb-stamp {
-    position: absolute;
-    top: -15px;
-    right: -11px;
-    z-index: 2;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: #c0392b;
-    color: #fff;
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 0.5rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    line-height: 1.1;
-    text-transform: uppercase;
-    transform: rotate(12deg);
-    box-shadow: 0 6px 14px rgba(192, 57, 43, 0.32);
+.rb-air::before { top: 1.2rem; }
+.rb-ground::before { bottom: 4.6rem; }
 
-    b {
-        font-size: 1.15rem;
-        letter-spacing: 0;
-    }
-}
-
-.rb-info {
+.rb-item {
     position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45em;
+    margin: 0;
+    min-width: 0;
+    transition: opacity 0.35s ease;
+}
+
+.rb-air:hover .rb-item:not(:hover),
+.rb-ground:hover .rb-item:not(:hover) { opacity: 0.35; }
+
+.rb-fig img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rb-item:hover .rb-fig img { transform: translateY(-5px); }
+
+.rb-no {
+    display: block;
+    margin-bottom: 0.15em;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: #a6aeb8;
 }
 
 .rb-name {
-    margin: 0;
+    display: block;
     font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 0.98rem;
+    font-size: 0.86rem;
     font-weight: 700;
     line-height: 1.2;
     color: #111827;
 }
 
 .rb-works {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3em;
+    margin-top: 0.25em;
+    font-size: 0.7rem;
+    line-height: 1.5;
 }
 
 .robot-work {
     font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 0.68rem;
-    font-weight: 600;
-    line-height: 1.2;
-    padding: 0.3em 0.62em;
-    border-radius: 999px;
-    color: #1e3a5f;
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid #d6e1ec;
+    font-weight: 500;
+    color: #5b6573;
     text-decoration: none;
     white-space: nowrap;
-    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
 
     &:hover {
-        color: #fff;
-        background: #1e3a5f;
-        border-color: #1e3a5f;
-        transform: translateY(-1px);
-    }
-}
-
-// Tiles on a dark tone (navy, teal) flip their text to white.
-@mixin rb-on-dark {
-    .rb-name { color: #fff; }
-    .rb-no { -webkit-text-stroke-color: rgba(255, 255, 255, 0.16); }
-    .robot-work {
-        color: #eaf2fb;
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.24);
-    }
-    .robot-work:hover {
         color: #1e3a5f;
-        background: #fff;
-        border-color: #fff;
+        border-bottom-color: #1e3a5f;
     }
 }
 
-// Slots and tones. Row 1: Franka | Sharpa (two rows tall) | R1 Lite;
-// row 2: UR5, G1 | Sharpa | Lite3; row 3: the sky.
-.rb-k-franka {
-    grid-column: 1 / 5;
-    grid-row: 1;
-    --tilt: -1.6deg;
-    --bot-h: 214px;
-    background: radial-gradient(120% 90% at 30% 20%, #2c5384 0%, #1e3a5f 55%, #142a45 100%);
-    @include rb-on-dark;
+.rb-sep {
+    margin: 0 0.35em;
+    color: #cbd2da;
 }
 
-.rb-k-sharpa {
-    grid-column: 5 / 10;
-    grid-row: 1 / 3;
-    z-index: 2;
-    --tilt: 0.8deg;
-    flex-direction: column-reverse;
-    padding-top: 1.7rem;
-    background: radial-gradient(90% 70% at 55% 70%, #ffffff 0%, #eaf1f8 55%, #d4e1ee 100%);
-
-    .rb-name {
-        font-size: 1.7rem;
-        letter-spacing: -0.015em;
-    }
-
-    .rb-no {
-        top: auto;
-        left: auto;
-        right: 0.6rem;
-        bottom: auto;
-        top: 4.6rem;
-        font-size: 8.5rem;
-    }
-
-    .rb-tape { left: auto; right: 64px; }
-
-    // Wider than its frame: the hands reach past the edges.
-    .rb-bot img {
-        width: 128%;
-        height: auto;
-        bottom: -5%;
-    }
-}
-
-.rb-k-r1lite {
-    grid-column: 10 / 13;
-    grid-row: 1;
-    --tilt: 2deg;
-    --bot-h: 176px;
-    background: #f5efe3;
-}
-
-.rb-k-ur5 {
-    grid-column: 1 / 3;
-    grid-row: 2;
-    --tilt: 1.6deg;
-    --bot-h: 184px;
-    background: #fbe8e2;
-}
-
-.rb-k-ur5 .rb-stamp,
-.rb-k-g1 .rb-stamp {
-    top: 34%;
-    right: -16px;
-}
-
-.rb-k-ur5 .rb-tape,
-.rb-k-g1 .rb-tape { left: 10px; }
-
-.rb-k-g1 {
-    grid-column: 3 / 5;
-    grid-row: 2;
-    --tilt: -2.4deg;
-    --bot-h: 170px;
-    background: linear-gradient(165deg, #13839d 0%, #0b5568 100%);
-    @include rb-on-dark;
-}
-
-.rb-k-lite3 {
-    grid-column: 10 / 13;
-    grid-row: 2;
-    --tilt: -1.2deg;
-    --bot-h: 140px;
-    background: #e8edf3;
-}
-
-// The sky: drones drift at different heights, sizes and angles.
-.rb-sky {
-    grid-column: 1 / -1;
-    grid-row: 3;
+// Air: drones float at staggered heights; a dashed path runs behind them.
+.rb-air {
     position: relative;
-    z-index: 1;
-    margin-top: 1.6rem;
-    padding: 2.6rem 1.6rem 2.2rem;
-    border-radius: 26px;
-    background:
-        radial-gradient(rgba(30, 58, 95, 0.11) 1px, transparent 1.3px) 0 0 / 22px 22px,
-        linear-gradient(180deg, #e5eff9 0%, #f3f7fb 60%, #fbfaf6 100%);
-    transform: rotate(-0.4deg);
-
-    .rb-tape { left: 26px; top: -12px; }
+    display: flex;
+    align-items: flex-start;
+    padding-bottom: 1.4rem;
 }
 
-.rb-paths {
+.rb-path {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    left: 0;
+    right: 6%;
+    top: 6px;
+    width: 94%;
+    height: 120px;
     pointer-events: none;
 
     path {
         fill: none;
-        stroke: #8aa4c0;
-        stroke-width: 1.4;
-        stroke-dasharray: 5 7;
+        stroke: #c9d0d8;
+        stroke-width: 1;
+        stroke-dasharray: 4 6;
         vector-effect: non-scaling-stroke;
-        opacity: 0.6;
     }
-}
-
-.rb-swarm {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: start;
-    gap: 3.4rem 1.2rem;
 }
 
 .rb-drone {
-    --x: 0px;
     --y: 0px;
+    --h: 70px;
     --r: 0deg;
-    --h: 110px;
     --dur: 6s;
     --delay: 0s;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.45em;
+    flex: 1 1 0;
+    padding: 0 0.4rem;
+    margin-top: var(--y);
     text-align: center;
-    transform: translate(var(--x), var(--y));
 
-    img {
+    .rb-fig {
         height: var(--h);
-        width: auto;
-        max-width: 100%;
-        object-fit: contain;
-        filter: drop-shadow(0 22px 14px rgba(15, 30, 50, 0.2));
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        margin-bottom: 0.55rem;
+    }
+
+    .rb-fig img {
+        height: 100%;
+        filter: drop-shadow(0 14px 9px rgba(15, 23, 42, 0.13));
         animation: rb-float var(--dur) ease-in-out var(--delay) infinite;
     }
-
-    figcaption {
-        font-family: 'Google Sans', 'Noto Sans', sans-serif;
-        font-size: 0.9rem;
-        font-weight: 700;
-        line-height: 1.2;
-        color: #111827;
-    }
-
-    .rb-works { justify-content: center; }
 }
 
-.rb-dno {
-    margin-right: 0.4em;
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    color: #0e7490;
-}
-
-.rb-drone:nth-child(8n+1) { --x: -6px; --y: 0px;  --r: -5deg; --h: 150px; --dur: 6.4s; }
-.rb-drone:nth-child(8n+2) { --x: 10px; --y: 36px; --r: 6deg;  --h: 118px; --dur: 7.2s; --delay: -1.5s; }
-.rb-drone:nth-child(8n+3) { --x: -4px; --y: -6px; --r: -3deg; --h: 138px; --dur: 5.8s; --delay: -3s; }
-.rb-drone:nth-child(8n+4) { --x: 8px;  --y: 30px; --r: 8deg;  --h: 84px;  --dur: 6.8s; --delay: -0.8s; }
-.rb-drone:nth-child(8n+5) { --x: -10px; --y: 22px; --r: 4deg; --h: 104px; --dur: 7.6s; --delay: -2.2s; }
-.rb-drone:nth-child(8n+6) { --x: 6px;  --y: 12px; --r: -7deg; --h: 96px;  --dur: 6.1s; --delay: -4s; }
-.rb-drone:nth-child(8n+7) { --x: -6px; --y: 32px; --r: 5deg;  --h: 80px;  --dur: 7s;   --delay: -1s; }
-.rb-drone:nth-child(8n+8) { --x: 4px;  --y: 4px;  --r: -4deg; --h: 112px; --dur: 6.6s; --delay: -2.8s; }
+.rb-drone:nth-child(8n+2) { --y: 0px;  --h: 92px; --r: -4deg; --dur: 6.4s; }
+.rb-drone:nth-child(8n+3) { --y: 30px; --h: 72px; --r: 5deg;  --dur: 7.2s; --delay: -1.5s; }
+.rb-drone:nth-child(8n+4) { --y: 6px;  --h: 86px; --r: -3deg; --dur: 5.8s; --delay: -3s; }
+.rb-drone:nth-child(8n+5) { --y: 38px; --h: 50px; --r: 7deg;  --dur: 6.8s; --delay: -0.8s; }
+.rb-drone:nth-child(8n+6) { --y: 14px; --h: 64px; --r: 3deg;  --dur: 7.6s; --delay: -2.2s; }
+.rb-drone:nth-child(8n+7) { --y: 34px; --h: 56px; --r: -6deg; --dur: 6.1s; --delay: -4s; }
+.rb-drone:nth-child(8n+8) { --y: 2px;  --h: 46px; --r: 4deg;  --dur: 7s;   --delay: -1s; }
+.rb-drone:nth-child(8n+9) { --y: 24px; --h: 64px; --r: -4deg; --dur: 6.6s; --delay: -2.8s; }
 
 @keyframes rb-float {
     0%, 100% { transform: translateY(0) rotate(var(--r)); }
-    50% { transform: translateY(-9px) rotate(calc(var(--r) * -0.4)); }
+    50% { transform: translateY(-7px) rotate(calc(var(--r) * -0.5)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .rb-drone img { animation: none; transform: rotate(var(--r)); }
+    .rb-drone .rb-fig img { animation: none; transform: rotate(var(--r)); }
 }
 
-// "What's next?" stamp pinned to the sky's corner.
+// The open slot at the end of the flight path.
 .rb-next {
-    position: absolute;
-    right: 28px;
-    top: -38px;
-    z-index: 2;
-    width: 104px;
-    height: 104px;
+    flex: 0 0 auto;
+    align-self: flex-start;
+    margin: 10px 0 0 0.4rem;
+    width: 66px;
+    height: 66px;
     border-radius: 50%;
+    border: 1px dashed #c3cad3;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.1em;
-    background: #fff;
-    border: 1.5px dashed #9fb0c4;
+    padding: 0.4rem;
     font-family: 'Castoro', Georgia, serif;
     font-style: italic;
-    font-size: 0.92rem;
+    font-size: 0.7rem;
     line-height: 1.15;
     text-align: center;
-    color: #5b6b7f;
-    transform: rotate(-10deg);
+    color: #9aa3af;
     user-select: none;
-    transition: transform 0.4s ease, color 0.3s ease, border-color 0.3s ease;
+}
 
-    &:hover {
-        transform: rotate(0deg) scale(1.05);
-        color: #1e3a5f;
-        border-color: #1e3a5f;
+// Ground: robots stand on one continuous hairline; captions hang below it.
+.rb-ground {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+}
+
+.rb-ground .rb-item {
+    --h: 150px;
+    --w: 1;
+    flex: var(--w) 1 0;
+    display: flex;
+    flex-direction: column;
+
+    .rb-fig {
+        height: var(--h);
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+    }
+
+    .rb-fig img { height: 100%; }
+
+    figcaption {
+        min-height: 5.2rem;
+        margin-top: 0;
+        padding: 0.6rem 0.9rem 0 0;
+        border-top: 1px solid #d5dbe2;
     }
 }
 
-.rb-next-arrow { transition: transform 0.3s ease; }
-.rb-next:hover .rb-next-arrow { transform: translateX(4px); }
+.rb-k-franka { --w: 1;    --h: 168px; }
+.rb-k-r1lite { --w: 1;    --h: 136px; }
+.rb-k-sharpa { --w: 1.65; --h: 176px; }
+.rb-k-ur5    { --w: 0.85; --h: 160px; }
+.rb-k-g1     { --w: 0.85; --h: 146px; }
+.rb-k-lite3  { --w: 1.2;  --h: 112px; }
 
 @media (max-width: 768px) {
-    .rb-head { margin-bottom: 2.4rem; }
-    .rb-tag, .rb-doodle { display: none; }
+    .rb-tag, .rb-path, .rb-next,
+    .rb-air::before, .rb-ground::before { display: none; }
 
-    .rb-collage {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: none;
-        grid-auto-rows: 250px;
-        gap: 26px 14px;
+    .rb-stage { padding-left: 0; }
+
+    .rb-air,
+    .rb-ground {
+        flex-wrap: wrap;
+        row-gap: 1.2rem;
     }
 
-    .rb-collage .rb-tile {
-        grid-column: auto;
-        grid-row: auto;
-        --bot-h: 150px;
-    }
+    .rb-drone { flex: 0 0 25%; margin-top: calc(var(--y) / 3); }
+    .rb-ground .rb-item { flex: 0 0 33.333%; }
+    .rb-ground .rb-item figcaption { min-height: 0; padding-right: 0.5rem; }
+}
 
-    .rb-collage .rb-k-sharpa {
-        grid-column: 1 / -1;
-
-        .rb-name { font-size: 1.3rem; }
-        .rb-no { font-size: 5rem; }
-        .rb-bot img { width: auto; height: 160px; }
-    }
-
-    .rb-collage .rb-sky {
-        grid-column: 1 / -1;
-        grid-row: auto;
-        margin-top: 0.8rem;
-        padding: 2.4rem 1rem 1.8rem;
-    }
-
-    .rb-swarm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .rb-drone { --x: 0px; }
-
-    .rb-next {
-        width: 84px;
-        height: 84px;
-        right: 14px;
-        top: -30px;
-        font-size: 0.78rem;
-    }
+@media (max-width: 480px) {
+    .rb-drone { flex-basis: 50%; }
+    .rb-ground .rb-item { flex-basis: 50%; }
 }
 
 // Smooth scroll + breathing room when anchor-jumping to a publication.
