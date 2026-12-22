@@ -851,7 +851,7 @@ html:lang(zh) body {
     position: sticky;
     top: 70px;
     align-self: flex-start;
-    max-height: 58vh;
+    max-height: calc(100vh - 90px);   // whole two-column menu fits on a laptop screen
     overflow-y: auto;
     padding-left: 6px;
 }
