@@ -34,7 +34,7 @@ en:
   pub_full_list: 'Full list on <i class="ai ai-google-scholar"></i> Google Scholar&nbsp;&rarr;'
   featured: Featured
   by_topic: By topic
-  topic_names: { RUA: "Robot-use agents", WAM: "World action models", VLA: "Vision-language-action models and visuomotor policies" }
+  topic_names: { RUA: "Robot-use agents", WAM: "World action models", VLA: "Vision-language-action models and visuomotor policies", RL: "Reinforcement learning" }
   by_year: By year
   by_venue: By venue
   pub_empty: No publications in this category.
@@ -92,7 +92,7 @@ zh:
   featured: 精选
   by_topic: 按研究方向
   topic_labels: { Planning: 规划, Control: 控制 }
-  topic_names: { RUA: "机器人使用智能体（Robot-use agent）", WAM: "世界动作模型（World action model）", VLA: "视觉-语言-动作模型与视觉运动策略" }
+  topic_names: { RUA: "机器人使用智能体（Robot-use agent）", WAM: "世界动作模型（World action model）", VLA: "视觉-语言-动作模型与视觉运动策略", RL: "强化学习" }
   by_year: 按年份
   by_venue: 按期刊 / 会议
   pub_empty: 该分类下暂无论文。

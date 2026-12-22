@@ -113,7 +113,7 @@
   description: "PACE estimates disturbances online and feeds them back as feedforward torque and policy input, so a quadruped trained with at most 3 kg carried 11.5 kg on hardware."
   image: PACE_fig.webp
   arxiv: "2611.27061"
-  topics: [Control]
+  topics: [RL, Control]
   corresponding_authors:
     - jindou
     - kexin
@@ -140,7 +140,7 @@
   image: ODE_fig.webp
   image_mouseover: ODE_mini.mp4
   arxiv: "2611.01729"
-  topics: [VLA, WAM]
+  topics: [VLA, WAM, RL]
   equal_contri: 4
   corresponding_authors:
     - jianfei
@@ -200,7 +200,7 @@
   image: SuperServo_fig.webp
   image_mouseover: SuperServo_mini.mp4
   arxiv: "2612.28275"
-  topics: [RUA, Control]
+  topics: [RUA, Planning, Control]
   equal_contri: 4
   corresponding_authors:
     - jindou
@@ -251,7 +251,7 @@
   image: ADAPT_fig.webp
   image_mouseover: ADAPT_mini.mp4
   arxiv: "2606.16542"
-  topics: [Control]
+  topics: [RL, Control]
   equal_contri: 2
   authors:
     - bofan
@@ -350,7 +350,7 @@
   image: APEX_fig.webp
   image_mouseover: APEX_mini.mp4
   arxiv: "2606.16504"
-  topics: [Control]
+  topics: [VLA, Control]
   corresponding_authors:
     - jindou
     - jianfei
@@ -402,7 +402,7 @@
   image_mouseover: FWM_mini.mp4
   video: https://lorenzo-0-0.github.io/Feedback_World_Model/
   arxiv: "2605.15705"
-  topics: [WAM]
+  topics: [WAM, VLA]
   equal_contri: 2
   authors:
     - tuo
@@ -457,7 +457,7 @@
   image_mouseover: PhyFilter_mini.mp4
   arxiv: "2608.22701"
   pdf_link: https://assets-eu.researchsquare.com/files/rs-9460171/v1_covered_6c69a8a0-86c1-42a1-9d38-38ca2291fede.pdf?c=1778255728
-  topics: [Control]
+  topics: [RL, Control]
   equal_contri: 3
   corresponding_authors:
     - kexin
@@ -566,7 +566,7 @@
   description: "The presented trajectory optimizer outputs trajectories that are friendly to the following control level."
   image: residual_fig.t.webp
   arxiv: 2601.02738
-  topics: [Planning]
+  topics: [Planning, Control]
   corresponding_authors: 
     - jindou 
   authors:
@@ -614,7 +614,7 @@
   image: feedbackNN_fig.t.webp
   arxiv: 2410.10253
   link_web: https://openreview.net/forum?id=cmfyMV45XO
-  topics: [WAM]
+  topics: [WAM, Control]
   equal_contri: 2
   authors:
     - jindou
