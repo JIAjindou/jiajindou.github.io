@@ -277,7 +277,7 @@
   project_page: https://zuo-kuangji.github.io/delta-flow/
   image: DeltaFlow_fig.webp
   arxiv: "2610.15794"
-  topics: [VLA]
+  topics: [VLA, WAM]
   corresponding_authors:
     - jindou
     - jianfei

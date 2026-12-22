@@ -319,15 +319,17 @@
         {% for s in site.data.service %}
         <div class="service-item service-role-{{ s.role | slugify }}">
           <div class="service-role"><i class="fas {{ s.icon | default: 'fa-circle-check' }}"></i>{% if zh and s.role_zh %}{{ s.role_zh }}{% else %}{{ s.role }}{% endif %}</div>
-          {% if s.mark %}
-          <div class="service-mark">{{ s.mark }}</div>
-          <div class="service-note">{{ s.full }}</div>
-          {% elsif s.venues %}
-          <div class="service-tags">{% for v in s.venues %}<span>{{ v }}</span>{% endfor %}</div>
-          <div class="service-note">{% if zh and s.more_zh %}{{ s.more_zh }}{% else %}{{ s.more }}{% endif %}</div>
-          {% else %}
-          <div class="service-note">{% if zh and s.venue_zh %}{{ s.venue_zh }}{% else %}{{ s.venue }}{% endif %}</div>
-          {% endif %}
+          <div class="service-body">
+            {% if s.mark %}
+            <span class="service-mark">{{ s.mark }}</span>
+            <span class="service-note">{{ s.full }}</span>
+            {% elsif s.venues %}
+            <span class="service-tags">{% for v in s.venues %}<span>{{ v }}</span>{% endfor %}</span>
+            <span class="service-note">{% if zh and s.more_zh %}{{ s.more_zh }}{% else %}{{ s.more }}{% endif %}</span>
+            {% else %}
+            <span class="service-note">{% if zh and s.venue_zh %}{{ s.venue_zh }}{% else %}{{ s.venue }}{% endif %}</span>
+            {% endif %}
+          </div>
         </div>
         {% endfor %}
       </div>
@@ -349,12 +351,12 @@
         <a class="dl-tile" href="{{ d.file | relative_url }}?v={{ site.time | date: '%s' }}" download="{{ d.name }}" data-dl>
           <div class="dl-paper">
             {% if d.thumb %}<img src="{{ d.thumb | relative_url }}?v={{ site.time | date: '%s' }}" alt="" loading="lazy" decoding="async">{% endif %}
-            <span class="dl-badge"><i class="fas fa-arrow-down"></i>PDF</span>
           </div>
           <div class="dl-meta">
             <b>{% if zh %}{{ d.title_zh }}{% else %}{{ d.title }}{% endif %}</b>
             <span>{% if zh %}{{ d.desc_zh }}{% else %}{{ d.desc }}{% endif %}</span>
           </div>
+          <span class="dl-go" aria-hidden="true"><i class="fas fa-arrow-down"></i></span>
         </a>
         {% endfor %}
       </div>

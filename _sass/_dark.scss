@@ -226,23 +226,17 @@ html[data-theme="dark"] {
         color: var(--d-accent);
         background: var(--d-surface-2);
         border-color: var(--d-border);
-        box-shadow: none;
     }
 
-    // Downloads: the pages stay white (they are documents), slightly dimmed.
+    // Downloads: tiles on the dark surface; the pages stay white (they are documents).
+    .dl-tile { background: var(--d-surface); border-color: var(--d-border); }
+    .dl-tile:hover { border-color: var(--d-hover); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
     .dl-paper {
         border-color: transparent;
-        box-shadow:
-            5px 5px 0 -1px #c9d3e0, 10px 10px 0 -1px #a9b6c7,
-            0 14px 28px rgba(0, 0, 0, 0.45);
-        img { opacity: 0.9; }
+        box-shadow: 3px 3px 0 -1px #a9b6c7, 0 3px 8px rgba(0, 0, 0, 0.4);
+        img { opacity: 0.92; }
     }
-    .dl-tile:hover .dl-paper {
-        box-shadow:
-            5px 5px 0 -1px #c9d3e0, 10px 10px 0 -1px #a9b6c7,
-            0 22px 40px rgba(0, 0, 0, 0.55);
-    }
-    .dl-badge { background: var(--d-badge); box-shadow: none; }
+    .dl-go { background: var(--d-badge); }
     .dl-meta b { color: var(--d-strong); }
     .dl-meta span { color: var(--d-muted); }
 

@@ -100,7 +100,7 @@ def finish(raw_path, out_path, title):
     return pages
 
 
-def write_thumbs(pdf_dir, thumb_dir, width=600):
+def write_thumbs(pdf_dir, thumb_dir, width=240):
     """First-page previews for the homepage Downloads tiles (images/previews/<name>.webp)."""
     from PIL import Image
     thumb_dir.mkdir(parents=True, exist_ok=True)
