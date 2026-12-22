@@ -707,8 +707,8 @@ a.timeline-title:hover {
     }
 }
 
-// Slots. Row 1: Franka | Sharpa (two rows tall) | R1 Lite;
-// row 2: UR5, G1 | Sharpa | Lite3; row 3: the sky.
+// Slots. Row 1: Franka | Sharpa (two rows tall) | G1;
+// row 2: UR5, R1 Lite | Sharpa | Lite3; row 3: the sky.
 .rb-k-franka {
     grid-column: 1 / 5;
     grid-row: 1;
@@ -761,11 +761,13 @@ a.timeline-title:hover {
 }
 
 .rb-k-r1lite {
-    grid-column: 10 / 13;
-    grid-row: 1;
-    --tilt: 1.8deg;
-    --bot-h: 140px;
+    grid-column: 3 / 5;
+    grid-row: 2;
+    --tilt: -2.2deg;
+    --bot-h: 108px;
     background: #fafafa;
+
+    .rb-bot img { left: 40%; }
 }
 
 .rb-k-ur5 {
@@ -776,17 +778,27 @@ a.timeline-title:hover {
     background: #fff;
 }
 
+// The humanoid gets the top-right slot and runs out of its frame, its raised
+// hand just under the tagline's arrow; its number sits on the open right side.
 .rb-k-g1 {
-    grid-column: 3 / 5;
-    grid-row: 2;
-    --tilt: -2.2deg;
-    --bot-h: 136px;
+    grid-column: 10 / 13;
+    grid-row: 1;
+    --tilt: 1.8deg;
+    --bot-h: 182px;
     background: #eceff3;
+
+    .rb-bot img { left: 44%; }
+
+    .rb-no {
+        left: auto;
+        right: 0.6rem;
+        top: 2.4rem;
+    }
 }
 
 // On the small tiles the robot fills the left/centre, so the number moves right.
 .rb-k-ur5 .rb-no,
-.rb-k-g1 .rb-no,
+.rb-k-r1lite .rb-no,
 .rb-k-lite3 .rb-no {
     left: auto;
     right: 0.5rem;
@@ -808,7 +820,7 @@ a.timeline-title:hover {
     position: relative;
     z-index: 1;
     margin-top: 1rem;
-    padding: 1.7rem 1.1rem 1.1rem;
+    padding: 2.9rem 1.1rem 1.1rem;
     border-radius: 22px;
     border: 1px solid #e6eaef;
     background:
@@ -917,11 +929,15 @@ a.timeline-title:hover {
 
 .rb-drone.is-wide { flex-grow: 1.6; }
 
-// Outlined number behind each drone, like the ground tiles.
+// Outlined number in the open air above each drone (it follows the stagger),
+// a little darker than the tiles' so it reads on the dotted sky.
 .rb-drone .rb-no {
-    top: -0.5rem;
-    left: 0;
-    font-size: 3.1rem;
+    top: auto;
+    bottom: 100%;
+    left: 0.1rem;
+    margin-bottom: -0.3em;
+    font-size: 2.6rem;
+    -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.3);
 }
 
 .rb-drone .rb-fig,
@@ -1011,14 +1027,16 @@ a.timeline-title:hover {
         grid-column: 1 / -1;
         grid-row: auto;
         margin-top: 0.6rem;
-        padding: 2rem 0.8rem 1.2rem;
+        padding: 2.8rem 0.8rem 1.2rem;
     }
 
     .rb-swarm {
         flex-wrap: wrap;
-        row-gap: 1.2rem;
+        row-gap: 2.4rem;
         padding-right: 0;
     }
+
+    .rb-drone .rb-no { font-size: 2.1rem; }
 
     .rb-drone,
     .rb-drone.is-wide {
