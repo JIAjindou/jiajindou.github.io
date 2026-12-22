@@ -849,6 +849,7 @@ a.timeline-title:hover {
     --r: 0deg;
     --dur: 6s;
     --delay: 0s;
+    position: relative;
     flex: 1 1 0;
     min-width: 0;
     margin: var(--y) 0 0;
@@ -916,13 +917,16 @@ a.timeline-title:hover {
 
 .rb-drone.is-wide { flex-grow: 1.6; }
 
-.rb-dno {
-    display: block;
-    font-size: 0.6rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    color: #9aa3ae;
+// Outlined number behind each drone, like the ground tiles.
+.rb-drone .rb-no {
+    top: -0.5rem;
+    left: 0;
+    font-size: 3.1rem;
 }
+
+.rb-drone .rb-fig,
+.rb-drone figcaption,
+.rb-drone .rb-works { position: relative; z-index: 1; }
 
 .rb-drone:nth-child(8n+1) { --y: 0px;  --h: 80px; --r: -4deg; --dur: 6.4s; }
 .rb-drone:nth-child(8n+2) { --y: 24px; --h: 62px; --r: 5deg;  --dur: 7.2s; --delay: -1.5s; }

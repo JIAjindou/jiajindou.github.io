@@ -58,8 +58,9 @@
           {%- assign rname = r.name -%}
           {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
           <figure class="rb-drone{% if r.works.size > 2 %} is-wide{% endif %}">
+            <span class="rb-no" aria-hidden="true">{% if n < 10 %}0{% endif %}{{ n }}</span>
             <div class="rb-fig"><img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}?v={{ site.time | date: '%s' }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
-            <figcaption><span class="rb-dno">{% if n < 10 %}0{% endif %}{{ n }}</span>{{ rname }}</figcaption>
+            <figcaption>{{ rname }}</figcaption>
             <div class="rb-works">
               {%- for w in r.works -%}
               {%- assign wp = site.data.publications | where: "id", w.id | first %}
