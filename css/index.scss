@@ -923,7 +923,7 @@ a.timeline-title:hover {
 
     .robot-work:not(:last-child)::after {
         content: "/";
-        display: inline-block;
+        display: inline;   // stays with its label when a line wraps
         margin: 0 0.35em;
         color: #c3cad3;
     }
