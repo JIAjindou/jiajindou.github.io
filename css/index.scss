@@ -606,7 +606,7 @@ a.timeline-title:hover {
     font-weight: 800;
     line-height: 1;
     color: transparent;
-    -webkit-text-stroke: 1.2px rgba(15, 23, 42, 0.12);
+    -webkit-text-stroke: 1.3px rgba(15, 23, 42, 0.16);
     pointer-events: none;
     user-select: none;
 }
@@ -782,6 +782,15 @@ a.timeline-title:hover {
     --tilt: -2.2deg;
     --bot-h: 136px;
     background: #eceff3;
+}
+
+// On the small tiles the robot fills the left/centre, so the number moves right.
+.rb-k-ur5 .rb-no,
+.rb-k-g1 .rb-no,
+.rb-k-lite3 .rb-no {
+    left: auto;
+    right: 0.5rem;
+    top: 2.1rem;
 }
 
 .rb-k-lite3 {
