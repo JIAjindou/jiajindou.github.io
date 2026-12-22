@@ -9,6 +9,7 @@
   project_page: https://jingliangli.com/TACT/
   image: TACT_fig.webp
   arxiv: "2612.14276"
+  topics: [VLA, Control]
   equal_contri: 3
   corresponding_authors:
     - jianfei
@@ -36,6 +37,7 @@
   project_page: https://yuxuan0607.github.io/0-Flow/
   image: ZeroFlow_fig.webp
   arxiv: "2612.04832"
+  topics: [VLA]
   equal_contri: 2
   corresponding_authors:
     - jianfei
@@ -60,6 +62,7 @@
   description: "Boltz-Flow replaces the Gaussian source of a flow-matching VLA with a conditioned Boltzmann source, improving π0.5 on LIBERO, RoboTwin 2.0 and LIBERO-Plus without changing the base model."
   image: BoltzFlow_fig.webp
   arxiv: "2611.31038"
+  topics: [VLA]
   equal_contri: 6
   corresponding_authors:
     - weiyu
@@ -110,6 +113,7 @@
   description: "PACE estimates disturbances online and feeds them back as feedforward torque and policy input, so a quadruped trained with at most 3 kg carried 11.5 kg on hardware."
   image: PACE_fig.webp
   arxiv: "2611.27061"
+  topics: [Control]
   corresponding_authors:
     - jindou
     - kexin
@@ -134,7 +138,9 @@
   project_page: https://ntumars.github.io/ODE/
   github: NTUMARS/ODE-POLICY
   image: ODE_fig.webp
+  image_mouseover: ODE_mini.mp4
   arxiv: "2611.01729"
+  topics: [VLA, WAM]
   equal_contri: 4
   corresponding_authors:
     - jianfei
@@ -163,7 +169,9 @@
   description: "DaP lets a coding agent compose contact snippets from teleoperation data into programs for new dexterous tasks, without policy training, succeeding in 80% of real-robot trials."
   project_page: https://jingliangli.com/DaP/
   image: DaP_fig.webp
+  image_mouseover: DaP_mini.mp4
   arxiv: "2612.14378"
+  topics: [RUA]
   equal_contri: 3
   corresponding_authors:
     - yuman
@@ -178,6 +186,36 @@
     - yuman
     - jianfei
 
+- id: SuperServo
+  dark: card
+  year: 2026
+  preprint: true
+  featured: true
+  title: "SuperServo: How can precise System 0 empower System 2 for robotics?"
+  venue: arXiv, 2026
+  venue_short: arXiv'26
+  description: "SuperServo lets a foundation model plan timed 3D waypoints that a 500 Hz controller tracks; in simulation it cuts socket-placement time by 75% and push tracking error by 94%."
+  project_page: https://jiajindou.com/precise-control/
+  github: JIAjindou/SuperServo
+  image: SuperServo_fig.webp
+  image_mouseover: SuperServo_mini.mp4
+  arxiv: "2612.28275"
+  topics: [RUA, Control]
+  equal_contri: 4
+  corresponding_authors:
+    - jindou
+    - jianfei
+  authors:
+    - jindou
+    - tuo
+    - kuangji
+    - zhuoyuan
+    - jingliang
+    - bofan
+    - jiaqi
+    - jiahua
+    - jianfei
+
 - id: TOPS
   dark: invert
   year: 2027
@@ -189,6 +227,7 @@
   github: NTUMARS/TOPS
   image: TOPS_fig.t.webp
   arxiv: "2610.36694"
+  topics: [VLA]
   corresponding_authors:
     - jindou
     - jianfei
@@ -212,6 +251,7 @@
   image: ADAPT_fig.webp
   image_mouseover: ADAPT_mini.mp4
   arxiv: "2606.16542"
+  topics: [Control]
   equal_contri: 2
   authors:
     - bofan
@@ -237,6 +277,7 @@
   project_page: https://zuo-kuangji.github.io/delta-flow/
   image: DeltaFlow_fig.webp
   arxiv: "2610.15794"
+  topics: [VLA]
   corresponding_authors:
     - jindou
     - jianfei
@@ -264,6 +305,7 @@
   project_page: https://mmmmazr.github.io/moss/
   image: MOSS_fig.t.webp
   arxiv: "2610.22193"
+  topics: [VLA]
   equal_contri: 2
   authors:
     - zirun
@@ -282,6 +324,7 @@
   description: "TUCO curates simulation demonstrations for sim-to-real policy co-training, using influence functions to score each demonstration's trajectory utility and set coverage."
   image: TUCO_fig.webp
   arxiv: "2610.05407"
+  topics: [VLA]
   corresponding_authors:
     - jindou
     - jianfei
@@ -307,6 +350,7 @@
   image: APEX_fig.webp
   image_mouseover: APEX_mini.mp4
   arxiv: "2606.16504"
+  topics: [Control]
   corresponding_authors:
     - jindou
     - jianfei
@@ -332,6 +376,7 @@
   image_mouseover2: MARS_mini2.mp4
   video: https://lorenzo-0-0.github.io/MARS_Policy/
   arxiv: "2605.29766"
+  topics: [VLA]
   equal_contri: 3
   authors:
     - jindou
@@ -357,6 +402,7 @@
   image_mouseover: FWM_mini.mp4
   video: https://lorenzo-0-0.github.io/Feedback_World_Model/
   arxiv: "2605.15705"
+  topics: [WAM]
   equal_contri: 2
   authors:
     - tuo
@@ -384,6 +430,7 @@
   image_mouseover: FLASH_mini.mp4
   video: https://b1ue-jay.github.io/FLASH/
   arxiv: "2605.15492"
+  topics: [VLA]
   equal_contri: 2
   authors:
     - jiaqi
@@ -410,6 +457,7 @@
   image_mouseover: PhyFilter_mini.mp4
   arxiv: "2608.22701"
   pdf_link: https://assets-eu.researchsquare.com/files/rs-9460171/v1_covered_6c69a8a0-86c1-42a1-9d38-38ca2291fede.pdf?c=1778255728
+  topics: [Control]
   equal_contri: 3
   corresponding_authors:
     - kexin
@@ -440,6 +488,7 @@
   github: NTUMARS/Awesome-World-Model-for-Robotics-Policy
   image: WorldModel_fig.webp
   arxiv: "2605.00080"
+  topics: [WAM]
   equal_contri: 5
   authors:
     - bohan
@@ -474,6 +523,7 @@
   image_mouseover: A2A_mini.mp4
   video: https://lorenzo-0-0.github.io/A2A_Flow_Matching
   arxiv: 2602.07322
+  topics: [VLA]
   equal_contri: 2
   authors:
     - jindou
@@ -495,6 +545,7 @@
   image: ICRA_26_fig.t.webp
   image_mouseover: ICRA_26_mini.mp4
   arxiv: 2407.13229
+  topics: [Control]
   equal_contri: 2
   authors:
     - jindou
@@ -515,6 +566,7 @@
   description: "The presented trajectory optimizer outputs trajectories that are friendly to the following control level."
   image: residual_fig.t.webp
   arxiv: 2601.02738
+  topics: [Planning]
   corresponding_authors: 
     - jindou 
   authors:
@@ -537,6 +589,7 @@
   image_mouseover: IJRR_mini.mp4
   video: https://www.youtube.com/watch?v=1sLnpcTjXg4&list=PLaSQ4X8BD0X5O-QmBGUQ7n5tqOcbX2oiE
   link_web: https://journals.sagepub.com/doi/10.1177/02783649251364000
+  topics: [Planning, Control]
   authors:
     - jindou
     - kexin
@@ -561,6 +614,7 @@
   image: feedbackNN_fig.t.webp
   arxiv: 2410.10253
   link_web: https://openreview.net/forum?id=cmfyMV45XO
+  topics: [WAM]
   equal_contri: 2
   authors:
     - jindou
@@ -586,6 +640,7 @@
   link_web: https://ieeexplore.ieee.org/document/10288520
   image: EVOLVER_fig2.webp
   image_mouseover: TRO_mini.mp4
+  topics: [Control]
   authors:
     - jindou
     - wenyu
@@ -608,6 +663,7 @@
   link_web: https://ieeexplore.ieee.org/document/9779449
   image: RAL_fig.webp
   image_mouseover: RAL_mini.mp4
+  topics: [Control]
   authors:
     - jindou
     - kexin
@@ -625,6 +681,7 @@
   link_web: https://ieeexplore.ieee.org/document/9684676
   image: TAES_fig.webp
   image_mouseover: TAES_mini.mp4
+  topics: [Control]
   authors:
     - jindou
     - kexin
@@ -640,6 +697,7 @@
   description: "This paper presents a multiple observers-based anti-disturbance control scheme against multiple disturbances for a quadrotor unmanned aerial vehicle."
   video: https://www.youtube.com/watch?v=JW1uu8PoNPA
   link_web: https://www.sciencedirect.com/science/article/pii/S0967066120301544
+  topics: [Control]
   equal_contri: 2
   image: CEP_fig.webp
   image_mouseover: CEP_mini.mp4
@@ -660,6 +718,7 @@
   link_web: https://ieeexplore.ieee.org/document/9836202
   image: ICUAS_fig.webp
   image_mouseover: ICUAS_mini.mp4
+  topics: [Control]
   authors:
     - jindou
     - kexin
@@ -680,6 +739,7 @@
   link_web: https://ieeexplore.ieee.org/document/8997330
   image: CAC_fig.webp
   image_mouseover: CAC_mini.mp4
+  topics: [Control]
   equal_contri: 2
   authors:
     - kexin

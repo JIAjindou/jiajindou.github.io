@@ -448,17 +448,44 @@ a.timeline-title:hover {
     transform: translateX(5px);
 }
 
-// Venue badges that are anchor links — clickable, hover-lift.
-.platform-venues a.venue-badge {
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+// Robot name and the papers that used it (each chip jumps to the paper).
+.robot-name {
+    margin-top: 0.75em;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 82%;
+    font-weight: 700;
+    color: #1f2937;
+    line-height: 1.25;
 }
 
-.platform-venues a.venue-badge:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-    background: #15263f;
+.robot-works {
+    margin-top: 0.4em;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3em;
+}
+
+.robot-work {
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 70%;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0.28em 0.6em;
+    border-radius: 999px;
+    color: #1e3a5f;
+    background: #eef3f8;
+    border: 1px solid #d6e1ec;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+        color: #fff;
+        background: #1e3a5f;
+        border-color: #1e3a5f;
+        transform: translateY(-1px);
+    }
 }
 
 // Smooth scroll + breathing room when anchor-jumping to a publication.
@@ -471,26 +498,12 @@ html:lang(zh) body {
 }
 .publication-block { scroll-margin-top: 76px; }   // clears the sticky nav
 
-// Brief highlight on the paper a roadmap chip / platform badge jumped to.
+// Brief highlight on the paper a robot card chip jumped to.
 .publication-block.pub-flash { animation: pub-flash 1.8s ease-out; }
 
 @keyframes pub-flash {
     0%, 30% { box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.35); background: rgba(14, 116, 144, 0.05); }
     100% { box-shadow: 0 0 0 3px rgba(14, 116, 144, 0); background: transparent; }
-}
-
-.platform-venues {
-    margin-top: 0.65em;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35em;
-}
-
-.platform-venues .venue-badge {
-    margin-bottom: 0;
-    font-size: 72%;
-    padding: 0.25em 0.65em;
 }
 
 .footer .footer-links a {
@@ -834,7 +847,7 @@ html:lang(zh) body {
 
 .pub-sidebar {
     order: 2;
-    flex: 0 0 172px;
+    flex: 0 0 210px;
     position: sticky;
     top: 70px;
     align-self: flex-start;
@@ -843,22 +856,32 @@ html:lang(zh) body {
     padding-left: 6px;
 }
 
+// Two columns of equal pills; group titles, Featured and long venue names
+// (class is-wide) take a full row.
 .pub-filter-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.28em;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3em;
+
+    > li { min-width: 0; }
+    > li:first-child { margin-top: 0.1em; }
+    > li.is-wide { grid-column: 1 / -1; }
+    > li.pub-filter-featured { margin-top: 0.7em; }
 
     .pub-filter {
-        justify-content: flex-start;
-        text-align: left;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding: 0.38em 0.5em;
+        white-space: nowrap;
     }
 }
 
 .pub-filter-group {
+    grid-column: 1 / -1;
     font-family: 'Google Sans', 'Noto Sans', sans-serif;
     font-size: 70%;
     font-weight: 700;
@@ -899,11 +922,13 @@ html:lang(zh) body {
         padding-left: 0;
     }
     .pub-filter-list {
+        display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         gap: 0.4em;
 
-        .pub-filter { width: auto; }
+        > li.pub-filter-featured { margin-top: 0; }
+        .pub-filter { width: auto; padding: 0.4em 0.95em; }
     }
     .pub-filter-group {
         width: 100%;

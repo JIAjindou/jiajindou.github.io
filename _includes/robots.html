@@ -1,0 +1,32 @@
+{%- comment -%}
+  Research robots (data: _data/robots.yml). Each chip links to its paper
+  (#pub-<id>); js/index.js switches the publication filter so the jump lands.
+{%- endcomment -%}
+{%- assign rlang = page.lang | default: "en" -%}
+{%- assign rt = site.data.i18n[rlang] -%}
+<section class="section platforms-section" id="robots">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">{{ rt.robots }}</h2>
+    <p class="platforms-subtitle">{{ rt.robots_sub }}</p>
+
+    <div class="platforms-grid">
+      {%- for r in site.data.robots %}
+      {%- assign rname = r.name -%}
+      {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
+      <div class="platform-card">
+        <div class="platform-image"><img src="{{ '/images/hardware/' | relative_url }}{{ r.img }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
+        <div class="robot-name">{{ rname }}</div>
+        <div class="robot-works">
+          {%- for w in r.works -%}
+          {%- assign wp = site.data.publications | where: "id", w.id | first %}
+          <a class="robot-work" href="#pub-{{ w.id }}" title="{{ wp.title | escape }} ({{ wp.venue_short }})">{{ w.name }}</a>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- endfor %}
+      <div class="platform-card platform-card-next">
+        <div class="platform-next-text">{{ rt.whats_next }}<span class="platform-next-arrow">&rarr;</span></div>
+      </div>
+    </div>
+  </div>
+</section>

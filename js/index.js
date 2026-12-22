@@ -499,9 +499,10 @@ function setupVideoToggles() {
 }
 
 // Publication sidebar filters. Each button carries a data-filter of
-// "featured", "venue:<abbr>" (e.g. venue:NeurIPS) or "year:<yyyy>".
-// Purely client-side: show/hide .publication-block by its is-featured
-// class or its data-venue / data-year attributes. Defaults to Featured.
+// "featured", "topic:<key>" (e.g. topic:VLA), "venue:<abbr>" (e.g.
+// venue:NeurIPS) or "year:<yyyy>". Purely client-side: show/hide
+// .publication-block by its is-featured class or its data-topics (space
+// separated) / data-venue / data-year attributes. Defaults to Featured.
 function setupPublicationFilters() {
     var buttons = document.querySelectorAll('.pub-filter');
     if (!buttons.length) return;
@@ -519,6 +520,7 @@ function setupPublicationFilters() {
         var anyVisible = false;
         document.querySelectorAll('.publication-block').forEach(function(block) {
             var show = (kind === 'featured') ? block.classList.contains('is-featured')
+                : (kind === 'topic') ? (' ' + (block.getAttribute('data-topics') || '') + ' ').indexOf(' ' + val + ' ') !== -1
                 : (kind === 'venue') ? block.getAttribute('data-venue') === val
                 : (kind === 'year') ? block.getAttribute('data-year') === val
                 : true;
@@ -539,7 +541,7 @@ function setupPublicationFilters() {
     // Default view: the Featured list.
     applyFilter('featured');
 
-    // Links to a paper (#pub-<id>, from the roadmap or platform badges) may
+    // Links to a paper (#pub-<id>, from the robot cards or the roadmap) may
     // point at one the current filter hides; switch to its year first so the
     // jump lands, then briefly highlight it.
     document.addEventListener('click', function(e) {

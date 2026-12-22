@@ -118,10 +118,7 @@
       {%- endif -%}
     {%- endfor -%}
   {%- endfor -%}
-  {%- assign count_robots = 0 -%}
-  {%- for st in site.data.roadmap.stages -%}
-    {%- if st.platforms -%}{%- assign count_robots = count_robots | plus: st.platforms.size -%}{%- endif -%}
-  {%- endfor %}
+  {%- assign count_robots = site.data.robots.size %}
 
   <main class="container is-max-desktop cv-page">
     <header class="cv-header">
@@ -168,10 +165,8 @@
     <section class="cv-fleet">
       <h2>{{ cv.headings.robots }}</h2>
       <div class="cv-robots">
-        {%- for st in site.data.roadmap.stages -%}
-          {%- for r in st.platforms %}
-        <img src="{{ '/images/hardware/' | relative_url }}{{ r }}" alt="" />
-          {%- endfor -%}
+        {%- for r in site.data.robots %}
+        <img src="{{ '/images/hardware/' | relative_url }}{{ r.img }}" alt="" />
         {%- endfor %}
       </div>
     </section>

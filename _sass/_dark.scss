@@ -86,6 +86,28 @@ html[data-theme="dark"] {
     .talks-toggle:hover,
     .preprint-toggle:hover { background: var(--d-hover); box-shadow: none; }
 
+    // Research robots
+    .platforms-subtitle { color: var(--d-muted); }
+    .platform-image {
+        background: #dde5ef;
+        border-color: transparent;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+    .platform-image img { opacity: 0.94; }
+    .robot-name { color: var(--d-strong); }
+    .robot-work {
+        color: var(--d-accent);
+        background: var(--d-surface-2);
+        border-color: var(--d-border);
+    }
+    .robot-work:hover {
+        color: #fff;
+        background: var(--d-badge);
+        border-color: var(--d-badge);
+    }
+    .platform-next-text { color: var(--d-muted); }
+    .platform-card-next:hover .platform-next-text { color: var(--d-accent); }
+
     // Research roadmap
     .roadmap-subtitle { color: var(--d-muted); }
     .rm-idx { color: #5d6b80; }

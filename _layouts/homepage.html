@@ -192,126 +192,17 @@
     </div>
   </section>
 
-  <!-- Research roadmap. -->
+  <!-- Research robots. -->
   <div class="hr">
     <div class="container">
       <hr>
     </div>
   </div>
 
+  {%- comment -%} Research roadmap: hidden for now; the data stays in _data/roadmap.yml.
   {% include roadmap.html %}
-
-  {% if site.show_platforms %}
-  <!-- Robotic Platforms. -->
-  <div class="hr">
-    <div class="container">
-      <hr>
-    </div>
-  </div>
-
-  <section class="section platforms-section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3">{{ t.platforms }}</h2>
-      <p class="platforms-subtitle">{{ t.platforms_sub }}</p>
-
-      <div class="platforms-grid">
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/humanoid_2026arXiv.webp' | relative_url }}" loading="lazy" decoding="async" alt="Humanoid robot (2026 arXiv)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-PhyFilter">2026 Nature npj Robotics</a>
-            <a class="venue-badge" href="#pub-ADAPT">2026 CoRL</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/quadruped_2026arXiv.webp' | relative_url }}" loading="lazy" decoding="async" alt="Quadruped robot (2026 arXiv)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-PhyFilter">2026 Nature npj Robotics</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/dual_arm_2026arXiv.webp' | relative_url }}" loading="lazy" decoding="async" alt="Dual-arm system (2026 arXiv)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-FWM">2026 NeurIPS</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/sharpa_2026arXiv.webp' | relative_url }}" loading="lazy" decoding="async" alt="Sharpa robot (2026 arXiv)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge venue-badge-preprint" href="#pub-ODE">2026 arXiv</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/arm_2026arXiv_2026RSS.webp' | relative_url }}" loading="lazy" decoding="async" alt="Robotic arm (2026 arXiv, 2026 RSS)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-FLASH">2026 NeurIPS</a>
-            <a class="venue-badge" href="#pub-A2A">2026 RSS</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/arm_2023TRO_2026arXiv.webp' | relative_url }}" loading="lazy" decoding="async" alt="Robotic arm (2023 TRO, 2026 arXiv)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-EVOLVER">2023 TRO</a>
-            <a class="venue-badge venue-badge-preprint" href="#pub-APEX">2026 arXiv</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/drone_2026arXiv.webp' | relative_url }}" loading="lazy" decoding="async" alt="Drone (2026 arXiv)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-PhyFilter">2026 Nature npj Robotics</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/drone_2025IJRR_2026ICRA.webp' | relative_url }}" loading="lazy" decoding="async" alt="Drone (2025 IJRR, 2026 ICRA)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-FORESEER">2025 IJRR</a>
-            <a class="venue-badge" href="#pub-Learning_obs">2026 ICRA</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/grasp_drone_2025IJRR.webp' | relative_url }}" loading="lazy" decoding="async" alt="Grasping drone (2025 IJRR)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-FORESEER">2025 IJRR</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/vio_drone_2025IJRR.webp' | relative_url }}" loading="lazy" decoding="async" alt="VIO drone (2025 IJRR)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-FORESEER">2025 IJRR</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/drone_2025IJRR.webp' | relative_url }}" loading="lazy" decoding="async" alt="Drone (2025 IJRR)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-FORESEER">2025 IJRR</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/drone_2022RAL_2023TRO.webp' | relative_url }}" loading="lazy" decoding="async" alt="Drone (2022 RAL, 2023 TRO)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-Drag">2022 RAL</a>
-            <a class="venue-badge" href="#pub-EVOLVER">2023 TRO</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/drone_2022RAL.webp' | relative_url }}" loading="lazy" decoding="async" alt="Drone (2022 RAL)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-Drag">2022 RAL</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-image"><img src="{{ '/images/hardware/drone_2020CEP_2022TAES.webp' | relative_url }}" loading="lazy" decoding="async" alt="Drone (2020 CEP, 2022 TAES)"></div>
-          <div class="platform-venues">
-            <a class="venue-badge" href="#pub-CEP">2020 CEP</a>
-            <a class="venue-badge" href="#pub-Window">2022 TAES</a>
-          </div>
-        </div>
-        <div class="platform-card platform-card-next">
-          <div class="platform-next-text">{{ t.whats_next }}<span class="platform-next-arrow">&rarr;</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  {% endif %}
+  {%- endcomment %}
+  {% include robots.html %}
 
   <!-- Publications. -->
   <div class="hr">
@@ -334,11 +225,20 @@
       {%- comment -%} Years (desc) and a manual venue order: journals first, conferences next, arXiv last. {%- endcomment -%}
       {% assign year_list = site.data.publications | map: "year" | uniq | sort | reverse %}
       {% assign venue_order = "Nature npj Robotics|IJRR|T-RO|ICLR|RSS|R-AL|CoRL|NeurIPS|T-AES|CEP|ICRA|ICUAS|CAC|arXiv" | split: "|" %}
+      {% assign topic_order = "RUA|WAM|VLA|Planning|Control" | split: "|" %}
 
       <div class="pub-layout">
         <aside class="pub-sidebar">
           <ul class="pub-filter-list">
-            <li><button type="button" class="pub-filter is-active" data-filter="featured">{{ t.featured }}</button></li>
+            <li class="pub-filter-group">{{ t.by_topic }}</li>
+            {% for tp in topic_order %}
+            {% assign tc = site.data.publications | where_exp: "p", "p.topics contains tp" | size %}
+            {% if tc > 0 %}
+            <li><button type="button" class="pub-filter" data-filter="topic:{{ tp }}"{% if t.topic_names[tp] %} title="{{ t.topic_names[tp] }}"{% endif %}>{{ t.topic_labels[tp] | default: tp }}</button></li>
+            {% endif %}
+            {% endfor %}
+
+            <li class="is-wide pub-filter-featured"><button type="button" class="pub-filter is-active" data-filter="featured">{{ t.featured }}</button></li>
 
             <li class="pub-filter-group">{{ t.by_year }}</li>
             {% for y in year_list %}
@@ -350,7 +250,7 @@
             {% assign vc = site.data.publications | where_exp: "p", "p.venue_short contains v" | size %}
             {% if vc > 0 %}
             {% assign vlabel = v %}
-            <li><button type="button" class="pub-filter" data-filter="venue:{{ v }}">{{ vlabel }}</button></li>
+            <li{% if vlabel.size > 9 %} class="is-wide"{% endif %}><button type="button" class="pub-filter" data-filter="venue:{{ v }}">{{ vlabel }}</button></li>
             {% endif %}
             {% endfor %}
           </ul>

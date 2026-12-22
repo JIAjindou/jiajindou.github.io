@@ -25,7 +25,7 @@ email: jindou.jia@ntu.edu.sg
 description: >-
   I am a postdoc in the [MARS](http://marslab.tech) Lab at Nanyang Technological University (NTU), working with Prof. [Jianfei Yang](https://marsyang.site/). I completed my Ph.D. in 2025 from the Shenyuan Honors College, Beihang University, China. I was supervised by Prof. [Lei Guo](https://scholar.google.com/citations?user=IxO-SDwAAAAJ&hl=zh-CN), Prof. [Xiang Yu](https://scholar.google.com/citations?user=6UgtuZ8AAAAJ&hl=zh-CN&oi=ao), and Prof. [Kexin Guo](https://scholar.google.com/citations?hl=zh-CN&user=c0MaejIAAAAJ).
   
-  My research aims at generalizable robot learning. By integrating **world models**, **generative policies**, and **uncertainty prediction** with physical priors, I work toward robots that reliably transfer from training to unseen environments.
+  My research unites control and robot learning, from precise control and planning to VLAs, world action models, and robot-use agents. I work toward robots that are **general**, **agile**, and **reliable** in the open world.
 
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://jiajindou.com" # the base hostname & protocol for your site, e.g. http://example.com
@@ -47,9 +47,6 @@ visitor_worker_url: /mv
 # mainland China, so it catches visits the Cloudflare globe may miss. The
 # displayed number = busuanzi_base (in js/index.js) + busuanzi's own count.
 busuanzi: false   # footer counter turned off at the owner's request (2026-10-20); set true to restore
-# Homepage "Robotic Platforms" grid: hidden for now (the research roadmap
-# shows the same robots); set true to bring it back.
-show_platforms: false
 
 # Build settings
 theme: minima
