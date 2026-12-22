@@ -1,14 +1,15 @@
 {%- comment -%}
   Research robots (data: _data/robots.yml), a collage with a clear hierarchy
   in a restrained palette: ground robots sit on tilted tiles placed by `key`
-  (css/index.scss .rb-k-<key>; Sharpa is the large tile, Franka the one dark
+  (css/index.scss .rb-k-<key>; numbered row by row via `slot`; Sharpa is
+  the large tile, Franka the one dark
   tile) and spill out of their frames; aerial robots (group: aerial) drift in
   one row across a sky panel. Cut-outs: images/hardware/cut/. Each chip links
   to its paper (#pub-<id>); js/index.js switches the filter so the jump lands.
 {%- endcomment -%}
 {%- assign rlang = page.lang | default: "en" -%}
 {%- assign rt = site.data.i18n[rlang] -%}
-{%- assign ground = site.data.robots | where_exp: "r", "r.group != 'aerial'" -%}
+{%- assign ground = site.data.robots | where_exp: "r", "r.group != 'aerial'" | sort: "slot", "last" -%}
 {%- assign sky = site.data.robots | where: "group", "aerial" -%}
 <section class="section robots-section" id="robots">
   <div class="container is-max-desktop">

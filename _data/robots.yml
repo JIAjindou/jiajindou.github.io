@@ -1,12 +1,15 @@
 # Research robots: the homepage "Research Robots" section and the CV's robot strip.
 # img = file in images/hardware/ (the homepage uses the trimmed copy in
 # images/hardware/cut/); key = tile slot in the homepage collage (css .rb-k-<key>);
+# slot = the ground tile's place in the collage, read row by row (it sets the
+# tile's index number; the list order here is the CV's);
 # group = manip | legged | aerial (aerial robots float in the 'sky' panel); works = publication ids (each chip links to #pub-<id>;
 # the label comes from `name`, the venue from publications.yml). Only real-robot
 # experiments count: simulation-only papers (SuperServo, Δ-Flow) are not listed.
 
 - img: arm_2026arXiv_2026RSS.webp
   key: franka
+  slot: 1
   group: manip
   name: Franka Research 3
   works:
@@ -19,6 +22,7 @@
 
 - img: dual_arm_2026arXiv.webp
   key: r1lite
+  slot: 4
   group: manip
   name: Galaxea R1 Lite
   works:
@@ -30,6 +34,7 @@
 
 - img: sharpa_2026arXiv.webp
   key: sharpa
+  slot: 2
   group: manip
   name: Sharpa North
   works:
@@ -39,6 +44,7 @@
 
 - img: arm_2023TRO_2026arXiv.webp
   key: ur5
+  slot: 5
   group: manip
   name: UR5
   works:
@@ -47,6 +53,7 @@
 
 - img: humanoid_2026arXiv.webp
   key: g1
+  slot: 3
   group: legged
   name: Unitree G1
   works:
@@ -56,6 +63,7 @@
 
 - img: quadruped_2026arXiv.webp
   key: lite3
+  slot: 6
   group: legged
   name: DEEP Robotics Lite3
   works:
