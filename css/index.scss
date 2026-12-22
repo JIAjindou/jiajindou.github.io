@@ -468,7 +468,7 @@ a.timeline-title:hover {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem 2rem;
-    margin-bottom: 3rem;
+    margin-bottom: 3.6rem;
 
     .title { margin-bottom: 0.4rem; }
 }
@@ -713,7 +713,7 @@ a.timeline-title:hover {
     grid-column: 1 / 5;
     grid-row: 1;
     --tilt: -1.4deg;
-    --bot-h: 182px;
+    --bot-h: 168px;
     background: radial-gradient(120% 90% at 30% 15%, #2a4a74 0%, #1e3a5f 55%, #16304f 100%);
     border-color: transparent;
 
