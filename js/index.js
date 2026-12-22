@@ -530,11 +530,19 @@ function setupPublicationFilters() {
         if (empty) empty.hidden = anyVisible;
     }
 
+    // A click on a filter also brings the first paper of that list into view
+    // (only for real clicks: the #pub- jump below clicks a year button itself).
     buttons.forEach(function(btn) {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function(e) {
             buttons.forEach(function(b) { b.classList.remove('is-active'); });
             btn.classList.add('is-active');
             applyFilter(btn.dataset.filter);
+            if (!e.isTrusted) return;
+            var first = null;
+            document.querySelectorAll('.publication-block').forEach(function(block) {
+                if (!first && block.style.display !== 'none') first = block;
+            });
+            (first || empty || list).scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     });
 
