@@ -315,14 +315,19 @@
   <section class="section service-section">
     <div class="container is-max-desktop">
       <h2 class="title is-3">{{ t.service }}</h2>
-      <div class="service-cards">
+      <div class="service-panel">
         {% for s in site.data.service %}
-        <div class="service-card service-role-{{ s.role | slugify }}">
-          <span class="service-card-icon"><i class="fas {{ s.icon | default: 'fa-circle-check' }}"></i></span>
-          <div class="service-card-body">
-            <div class="service-card-role">{% if zh and s.role_zh %}{{ s.role_zh }}{% else %}{{ s.role }}{% endif %}</div>
-            <div class="service-card-venue">{% if zh and s.venue_zh %}{{ s.venue_zh }}{% else %}{{ s.venue }}{% endif %}</div>
-          </div>
+        <div class="service-item service-role-{{ s.role | slugify }}">
+          <div class="service-role"><i class="fas {{ s.icon | default: 'fa-circle-check' }}"></i>{% if zh and s.role_zh %}{{ s.role_zh }}{% else %}{{ s.role }}{% endif %}</div>
+          {% if s.mark %}
+          <div class="service-mark">{{ s.mark }}</div>
+          <div class="service-note">{{ s.full }}</div>
+          {% elsif s.venues %}
+          <div class="service-tags">{% for v in s.venues %}<span>{{ v }}</span>{% endfor %}</div>
+          <div class="service-note">{% if zh and s.more_zh %}{{ s.more_zh }}{% else %}{{ s.more }}{% endif %}</div>
+          {% else %}
+          <div class="service-note">{% if zh and s.venue_zh %}{{ s.venue_zh }}{% else %}{{ s.venue }}{% endif %}</div>
+          {% endif %}
         </div>
         {% endfor %}
       </div>
@@ -339,13 +344,16 @@
   <section class="section service-section" id="downloads">
     <div class="container is-max-desktop">
       <h2 class="title is-3">{{ t.downloads }}</h2>
-      <div class="service-cards">
+      <div class="dl-grid">
         {% for d in site.data.downloads %}
-        <a class="service-card download-card" href="{{ d.file | relative_url }}?v={{ site.time | date: '%s' }}" download="{{ d.name }}" data-dl>
-          <span class="service-card-icon"><i class="fas fa-file-pdf"></i></span>
-          <div class="service-card-body">
-            <div class="service-card-role">{% if zh %}{{ d.title_zh }}{% else %}{{ d.title }}{% endif %}</div>
-            <div class="service-card-venue">{% if zh %}{{ d.desc_zh }}{% else %}{{ d.desc }}{% endif %}</div>
+        <a class="dl-tile" href="{{ d.file | relative_url }}?v={{ site.time | date: '%s' }}" download="{{ d.name }}" data-dl>
+          <div class="dl-paper">
+            {% if d.thumb %}<img src="{{ d.thumb | relative_url }}?v={{ site.time | date: '%s' }}" alt="" loading="lazy" decoding="async">{% endif %}
+            <span class="dl-badge"><i class="fas fa-arrow-down"></i>PDF</span>
+          </div>
+          <div class="dl-meta">
+            <b>{% if zh %}{{ d.title_zh }}{% else %}{{ d.title }}{% endif %}</b>
+            <span>{% if zh %}{{ d.desc_zh }}{% else %}{{ d.desc }}{% endif %}</span>
           </div>
         </a>
         {% endfor %}

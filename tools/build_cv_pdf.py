@@ -4,11 +4,14 @@ Prints https://jiajindou.com/cv.html and /zh/cv.html with headless Edge (or Chro
 using the pages' own print styles, then adds page numbers and document info with PyMuPDF.
 The visit recorder and analytics are stripped first, so a build is not counted
 as a visit. Rerun this after the CV's content has changed and been deployed
-(publications, awards, education...), then commit the PDF.
+(publications, awards, education...), then commit the PDF. It also rewrites the
+first-page previews of every PDF in files/ (images/downloads/*.webp, shown on the
+homepage Downloads tiles): commit those too.
 
-Usage:  python tools/build_cv_pdf.py [--css compiled.css] [--out-dir files]
+Usage:  python tools/build_cv_pdf.py [--css compiled.css] [--out-dir files] [--thumbs-only]
         --css swaps in a locally compiled stylesheet, to try print styles
-        before deploying them.
+        before deploying them. --thumbs-only just refreshes the previews
+        (e.g. after replacing the PhD Research PDF).
 """
 import argparse
 import os
@@ -97,18 +100,35 @@ def finish(raw_path, out_path, title):
     return pages
 
 
+def write_thumbs(pdf_dir, thumb_dir, width=600):
+    """First-page previews for the homepage Downloads tiles (images/downloads/<name>.webp)."""
+    from PIL import Image
+    thumb_dir.mkdir(parents=True, exist_ok=True)
+    for pdf in sorted(pdf_dir.glob("*.pdf")):
+        page = pymupdf.open(pdf)[0]
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(2 * width / page.rect.width, 2 * width / page.rect.width), alpha=False)
+        img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        img = img.resize((width, round(pix.height * width / pix.width)), Image.LANCZOS)
+        out = thumb_dir / (pdf.stem + ".webp")
+        img.save(out, quality=82, method=6)
+        print(f"{out}: {img.size[0]}x{img.size[1]}, {os.path.getsize(out) // 1024} KB")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--css", help="locally compiled cv.css to use instead of the deployed one")
     ap.add_argument("--out-dir", default=str(REPO / "files"))
+    ap.add_argument("--thumbs-only", action="store_true", help="only rewrite the Downloads previews")
     args = ap.parse_args()
-    for path, name, title in PAGES:
-        out = Path(args.out_dir) / name
-        with tempfile.TemporaryDirectory() as tmp:
-            raw = Path(tmp) / "raw.pdf"
-            print_pdf(page_html(path, args.css), raw)
-            pages = finish(raw, out, title)
-        print(f"{out}: {pages} pages, {os.path.getsize(out) // 1024} KB")
+    if not args.thumbs_only:
+        for path, name, title in PAGES:
+            out = Path(args.out_dir) / name
+            with tempfile.TemporaryDirectory() as tmp:
+                raw = Path(tmp) / "raw.pdf"
+                print_pdf(page_html(path, args.css), raw)
+                pages = finish(raw, out, title)
+            print(f"{out}: {pages} pages, {os.path.getsize(out) // 1024} KB")
+    write_thumbs(Path(args.out_dir), REPO / "images" / "downloads")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,13 @@
 # Homepage "Downloads" section, linked from the nav. `name` is the file name it
-# saves as; *_zh fields are used on the Chinese page.
+# saves as; `thumb` is a first-page preview in images/downloads/, written by
+# tools/build_cv_pdf.py for every PDF in files/. *_zh fields are used on the Chinese page.
 
 - title: CV
   title_zh: 英文简历
   desc: English, PDF
   desc_zh: English，PDF
   file: /files/Jindou_Jia_CV.pdf
+  thumb: /images/downloads/Jindou_Jia_CV.webp
   name: Jindou_Jia_CV.pdf
 
 - title: CV (Chinese)
@@ -13,6 +15,7 @@
   desc: 中文, PDF
   desc_zh: 中文，PDF
   file: /files/Jindou_Jia_CV_zh.pdf
+  thumb: /images/downloads/Jindou_Jia_CV_zh.webp
   name: 贾金豆_简历.pdf
 
 - title: PhD Research
@@ -20,4 +23,5 @@
   desc: Overview of my Ph.D. work, PDF
   desc_zh: 博士阶段研究概述，英文 PDF
   file: /files/Jindou_Jia_PhD_Research.pdf
+  thumb: /images/downloads/Jindou_Jia_PhD_Research.webp
   name: Jindou_Jia_PhD_Research.pdf
