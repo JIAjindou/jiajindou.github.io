@@ -54,9 +54,9 @@ en:
   downloads: Downloads
   acknowledgments: Acknowledgments
   ack: >-
+    Prof. [Jianfei Yang](https://marsyang.site/),
     Prof. [Kexin Guo](https://shi.buaa.edu.cn/guokexin1/zh_CN/index/191336/list/index.htm),
-    Prof. [Jianfei Yang](https://marsyang.site/), and Weihua Zhao, CEO of
-    [Taiyi](https://skymagic.show/).
+    and Weihua Zhao, CEO of [Taiyi](https://skymagic.show/).
   globe_btn: "🌍 Where are my visitors?"
 
 zh:
@@ -111,7 +111,7 @@ zh:
   service: 学术服务
   downloads: 资料下载
   acknowledgments: 致谢
-  ack: "[郭克信](https://shi.buaa.edu.cn/guokexin1/zh_CN/index/191336/list/index.htm)教授、[杨剑飞](https://marsyang.site/)教授，以及[太一科技](https://skymagic.show/) CEO Weihua Zhao。"
+  ack: "[杨剑飞](https://marsyang.site/)教授、[郭克信](https://shi.buaa.edu.cn/guokexin1/zh_CN/index/191336/list/index.htm)教授，以及[太一科技](https://skymagic.show/) CEO Weihua Zhao。"
   globe_btn: "🌍 访客都来自哪里？"
   months: { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 }
   pub_awards: { "Oral Presentation": 口头报告, "First Prize of Outstanding Paper": 优秀论文一等奖 }
