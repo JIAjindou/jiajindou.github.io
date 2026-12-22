@@ -761,7 +761,7 @@ a.timeline-title:hover {
     }
 }
 
-// R1 Lite stands right of centre so its arms clear Franka's chips above.
+// R1 Lite stands left of centre, leaving the right side for its number.
 .rb-k-r1lite {
     grid-column: 1 / 3;
     grid-row: 2;
@@ -769,7 +769,7 @@ a.timeline-title:hover {
     --bot-h: 104px;
     background: #fafafa;
 
-    .rb-bot img { left: 60%; }
+    .rb-bot img { left: 38%; }
 }
 
 .rb-k-ur5 {
@@ -800,6 +800,7 @@ a.timeline-title:hover {
 
 // On the small tiles the robot fills the left/centre, so the number moves right.
 .rb-k-ur5 .rb-no,
+.rb-k-r1lite .rb-no,
 .rb-k-lite3 .rb-no {
     left: auto;
     right: 0.5rem;
@@ -813,8 +814,6 @@ a.timeline-title:hover {
     --bot-h: 114px;
     background: #f6f7f9;
 }
-
-.rb-k-r1lite .rb-no { top: 2.1rem; }
 
 // The sky: one row of drones at staggered heights over a dashed flight path.
 .rb-sky {
