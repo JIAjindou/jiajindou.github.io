@@ -129,8 +129,9 @@ html[data-theme="dark"] {
     .rb-paths path { stroke: #93a1b2; }
     .rb-drone figcaption { color: #111827; }
     .rb-dno { color: #6b7685; }
-    .rb-sky .robot-work { color: #374151; background: #fff; border-color: #c3ccd7; }
-    .rb-sky .robot-work:hover { color: #fff; background: #1e3a5f; border-color: #1e3a5f; }
+    .rb-sky .robot-work { color: #4a5563; background: none; }
+    .rb-sky .robot-work:hover { color: #1e3a5f; background: none; }
+    .rb-sky .robot-work + .robot-work::before { color: #93a1b2; }
     .rb-next { background: #fff; border-color: #93a1b2; color: #5b6573; }
 
     // Research roadmap

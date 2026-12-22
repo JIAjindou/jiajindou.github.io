@@ -33,7 +33,6 @@
       {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
       <article class="rb-tile rb-k-{{ r.key }}">
         <span class="rb-no" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-        <span class="rb-tape">{{ rt.robot_groups[r.group] }}</span>
         <span class="rb-stamp" title="{{ r.works.size }} {% if rlang == "zh" %}篇论文{% else %}papers{% endif %}"><b>{{ r.works.size }}</b>{% if rlang == "zh" %}篇{% elsif r.works.size == 1 %}paper{% else %}papers{% endif %}</span>
         <div class="rb-bot"><img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}?v={{ site.time | date: '%s' }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
         <div class="rb-info">
