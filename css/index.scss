@@ -622,6 +622,8 @@ a.timeline-title:hover {
         margin-bottom: 0.55rem;
     }
 
+    .robot-work { white-space: normal; }
+
     .rb-fig img {
         height: 100%;
         filter: drop-shadow(0 14px 9px rgba(15, 23, 42, 0.13));
@@ -673,7 +675,7 @@ a.timeline-title:hover {
 .rb-ground {
     position: relative;
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
 }
 
 .rb-ground .rb-item {
@@ -683,17 +685,17 @@ a.timeline-title:hover {
     display: flex;
     flex-direction: column;
 
+    // One shared stage height keeps the floor line level across robots.
     .rb-fig {
-        height: var(--h);
+        height: 178px;
         display: flex;
         justify-content: center;
         align-items: flex-end;
     }
 
-    .rb-fig img { height: 100%; }
+    .rb-fig img { height: var(--h); }
 
     figcaption {
-        min-height: 5.2rem;
         margin-top: 0;
         padding: 0.6rem 0.9rem 0 0;
         border-top: 1px solid #d5dbe2;
@@ -721,7 +723,9 @@ a.timeline-title:hover {
 
     .rb-drone { flex: 0 0 25%; margin-top: calc(var(--y) / 3); }
     .rb-ground .rb-item { flex: 0 0 33.333%; }
-    .rb-ground .rb-item figcaption { min-height: 0; padding-right: 0.5rem; }
+    .rb-ground .rb-item figcaption { padding-right: 0.5rem; }
+    .rb-ground .rb-item .rb-fig { height: 150px; }
+    .rb-ground .rb-item .rb-fig img { max-height: 140px; }
 }
 
 @media (max-width: 480px) {
