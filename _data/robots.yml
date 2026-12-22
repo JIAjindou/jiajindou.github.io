@@ -1,9 +1,12 @@
 # Research robots: the homepage "Research Robots" section and the CV's robot strip.
-# img = file in images/hardware/; group = manip | legged | aerial (the tabs); works = publication ids (each chip links to #pub-<id>;
+# img = file in images/hardware/ (the homepage uses the trimmed copy in
+# images/hardware/cut/); key = tile slot in the homepage collage (css .rb-k-<key>);
+# group = manip | legged | aerial (aerial robots float in the 'sky' panel); works = publication ids (each chip links to #pub-<id>;
 # the label comes from `name`, the venue from publications.yml). Only real-robot
 # experiments count: simulation-only papers (SuperServo, Δ-Flow) are not listed.
 
 - img: arm_2026arXiv_2026RSS.webp
+  key: franka
   group: manip
   name: Franka Research 3
   works:
@@ -15,6 +18,7 @@
     - { id: A2A, name: A2A }
 
 - img: dual_arm_2026arXiv.webp
+  key: r1lite
   group: manip
   name: Galaxea R1 Lite
   works:
@@ -25,6 +29,7 @@
     - { id: FWM, name: FWM }
 
 - img: sharpa_2026arXiv.webp
+  key: sharpa
   group: manip
   name: Sharpa North
   works:
@@ -33,6 +38,7 @@
     - { id: ODE, name: ODE policy }
 
 - img: arm_2023TRO_2026arXiv.webp
+  key: ur5
   group: manip
   name: UR5
   works:
@@ -40,6 +46,7 @@
     - { id: EVOLVER, name: EVOLVER }
 
 - img: humanoid_2026arXiv.webp
+  key: g1
   group: legged
   name: Unitree G1
   works:
@@ -48,6 +55,7 @@
     - { id: PhyFilter, name: PhyFilter }
 
 - img: quadruped_2026arXiv.webp
+  key: lite3
   group: legged
   name: DEEP Robotics Lite3
   works:

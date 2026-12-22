@@ -452,11 +452,13 @@ a.timeline-title:hover {
 }
 
 
-// Research Robots: a showroom catalog. Studio-lit stages (no tilt), category
-// tabs, paper counts; the robot cut-outs are small PNGs, so cards stay ~220 px.
+// Research Robots: a collage, "messy but ordered". A 12-column grid holds the
+// ground robots on tilted, differently toned tiles (slots by key: .rb-k-*);
+// the robots spill out of their frames. Aerial robots float in one sky panel
+// (offsets, sizes and drift come from nth-child, so new drones fit in).
 .robots-section {
     padding-top: 2rem;
-    padding-bottom: 3.5rem;
+    padding-bottom: 4.5rem;
 }
 
 .rb-head {
@@ -465,7 +467,7 @@ a.timeline-title:hover {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem 2rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 3.4rem;
 
     .title { margin-bottom: 0.4rem; }
 }
@@ -476,153 +478,210 @@ a.timeline-title:hover {
     margin: 0;
 }
 
-.rb-tabs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 2px;
-    padding: 4px;
-    background: #f1f4f8;
-    border: 1px solid #e3e9f1;
-    border-radius: 999px;
-}
-
-.rb-tab {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45em;
-    padding: 0.45em 1em;
-    border-radius: 999px;
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: #4b5563;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+.rb-tag {
+    position: relative;
+    margin: 0 9% 0.4rem 0;
+    transform: rotate(-4deg);
+    font-family: 'Castoro', Georgia, serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: #c0392b;
+    white-space: nowrap;
 
     span {
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: #94a3b8;
-    }
-
-    &:hover { color: #1e3a5f; }
-
-    &.is-active {
-        background: #fff;
-        color: #1e3a5f;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(30, 58, 95, 0.1);
-
-        span { color: #0e7490; }
+        padding: 0 0.15em;
+        background: linear-gradient(transparent 62%, rgba(192, 57, 43, 0.14) 62%);
     }
 }
 
-.rb-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.1rem;
+.rb-arrow {
+    position: absolute;
+    right: -62px;
+    top: 14px;
+    width: 64px;
+    height: 52px;
+    fill: none;
+    stroke: #c0392b;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.rb-card {
+.rb-collage {
     position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 262px 246px auto;
+    gap: 20px 16px;
+}
+
+// Hand-drawn bits scattered behind the tiles.
+.rb-doodle {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.rb-d1 {
+    width: 74px;
+    top: -34px;
+    left: 35%;
+    fill: none;
+    stroke: #0e7490;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    opacity: 0.6;
+    transform: rotate(-10deg);
+}
+
+.rb-d2 {
+    width: 24px;
+    top: 258px;
+    left: calc(33.3% - 12px);
+    fill: #f2b84b;
+    z-index: 4;
+    transform: rotate(12deg);
+}
+
+.rb-d3 {
+    width: 130px;
+    height: 130px;
+    top: -52px;
+    right: -46px;
+    border: 2px dotted rgba(30, 58, 95, 0.28);
+    border-radius: 50%;
+}
+
+.rb-d4 {
+    width: 40px;
+    bottom: -34px;
+    left: -30px;
+    fill: none;
+    stroke: #c0392b;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    opacity: 0.55;
+}
+
+.rb-tile {
+    --tilt: 0deg;
+    --bot-h: 170px;
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    background: #fff;
-    border: 1px solid #e6ebf2;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(30, 58, 95, 0.06);
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-
-    // Brand line that appears on hover.
-    &::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: linear-gradient(90deg, #1e3a5f, #0e7490);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        z-index: 2;
-    }
+    padding: 0 1rem 1rem;
+    border-radius: 20px;
+    background: #eef2f6;
+    transform: rotate(var(--tilt));
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 14px 30px rgba(30, 58, 95, 0.09);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
 
     &:hover {
-        transform: translateY(-5px);
-        border-color: #d3deea;
-        box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 22px 44px rgba(30, 58, 95, 0.14);
+        z-index: 3;
+        transform: rotate(0deg) translateY(-6px);
+        box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 26px 50px rgba(30, 58, 95, 0.18);
     }
-
-    &:hover::before { opacity: 1; }
-
-    &[hidden] { display: none; }
 }
 
-.rb-stage {
+.rb-bot {
     position: relative;
-    aspect-ratio: 4 / 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(ellipse 75% 70% at 50% 42%, #ffffff 0%, #f4f7fb 58%, #e8edf4 100%);
-    border-bottom: 1px solid #eef2f7;
+    flex: 1 1 auto;
+    min-height: 0;
 
     img {
-        max-width: 86%;
-        max-height: 80%;
-        margin-top: 5%;
-        object-fit: contain;
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        height: var(--bot-h);
+        width: auto;
+        max-width: none;
+        transform: translateX(-50%);
+        filter: drop-shadow(0 14px 12px rgba(15, 30, 50, 0.24));
         transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 }
 
-.rb-card:hover .rb-stage img { transform: scale(1.07) translateY(-3px); }
+.rb-tile:hover .rb-bot img { transform: translateX(-50%) translateY(-6px) scale(1.05); }
 
-.rb-kind {
+// Big outlined index number behind the robot.
+.rb-no {
     position: absolute;
-    top: 0.9em;
-    left: 1em;
+    top: 0.2rem;
+    left: 0.7rem;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 4.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(30, 58, 95, 0.17);
+    pointer-events: none;
+    user-select: none;
+}
+
+// Masking-tape label.
+.rb-tape {
+    position: absolute;
+    top: -11px;
+    left: 18px;
+    z-index: 2;
+    padding: 0.42em 0.85em;
     font-family: 'Google Sans', 'Noto Sans', sans-serif;
     font-size: 0.6rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #8a97a8;
+    color: #5b4a1e;
+    background: rgba(255, 233, 150, 0.94);
+    transform: rotate(-4deg);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
 }
 
-.rb-count {
+// Paper-count stamp.
+.rb-stamp {
     position: absolute;
-    top: 0.65em;
-    right: 0.75em;
+    top: -15px;
+    right: -11px;
+    z-index: 2;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #c0392b;
+    color: #fff;
     font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 0.66rem;
+    font-size: 0.5rem;
     font-weight: 700;
-    color: #1e3a5f;
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid #e1e8f0;
-    border-radius: 999px;
-    padding: 0.25em 0.65em;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    transform: rotate(12deg);
+    box-shadow: 0 6px 14px rgba(192, 57, 43, 0.32);
+
+    b {
+        font-size: 1.15rem;
+        letter-spacing: 0;
+    }
 }
 
 .rb-info {
-    flex: 1;
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.55em;
-    padding: 0.85em 1em 1em;
+    gap: 0.45em;
 }
 
 .rb-name {
     margin: 0;
     font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 0.95rem;
+    font-size: 0.98rem;
     font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.005em;
+    line-height: 1.2;
     color: #111827;
 }
 
@@ -640,7 +699,7 @@ a.timeline-title:hover {
     padding: 0.3em 0.62em;
     border-radius: 999px;
     color: #1e3a5f;
-    background: #eef3f8;
+    background: rgba(255, 255, 255, 0.75);
     border: 1px solid #d6e1ec;
     text-decoration: none;
     white-space: nowrap;
@@ -654,43 +713,278 @@ a.timeline-title:hover {
     }
 }
 
-// "What's next?" placeholder: a dashed slot.
+// Tiles on a dark tone (navy, teal) flip their text to white.
+@mixin rb-on-dark {
+    .rb-name { color: #fff; }
+    .rb-no { -webkit-text-stroke-color: rgba(255, 255, 255, 0.16); }
+    .robot-work {
+        color: #eaf2fb;
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.24);
+    }
+    .robot-work:hover {
+        color: #1e3a5f;
+        background: #fff;
+        border-color: #fff;
+    }
+}
+
+// Slots and tones. Row 1: Franka | Sharpa (two rows tall) | R1 Lite;
+// row 2: UR5, G1 | Sharpa | Lite3; row 3: the sky.
+.rb-k-franka {
+    grid-column: 1 / 5;
+    grid-row: 1;
+    --tilt: -1.6deg;
+    --bot-h: 214px;
+    background: radial-gradient(120% 90% at 30% 20%, #2c5384 0%, #1e3a5f 55%, #142a45 100%);
+    @include rb-on-dark;
+}
+
+.rb-k-sharpa {
+    grid-column: 5 / 10;
+    grid-row: 1 / 3;
+    z-index: 2;
+    --tilt: 0.8deg;
+    flex-direction: column-reverse;
+    padding-top: 1.7rem;
+    background: radial-gradient(90% 70% at 55% 70%, #ffffff 0%, #eaf1f8 55%, #d4e1ee 100%);
+
+    .rb-name {
+        font-size: 1.7rem;
+        letter-spacing: -0.015em;
+    }
+
+    .rb-no {
+        top: auto;
+        left: auto;
+        right: 0.9rem;
+        bottom: 42%;
+        font-size: 8.5rem;
+    }
+
+    .rb-tape { left: auto; right: 64px; }
+
+    // Wider than its frame: the hands reach past the edges.
+    .rb-bot img {
+        width: 118%;
+        height: auto;
+        bottom: -5%;
+    }
+}
+
+.rb-k-r1lite {
+    grid-column: 10 / 13;
+    grid-row: 1;
+    --tilt: 2deg;
+    --bot-h: 176px;
+    background: #f5efe3;
+}
+
+.rb-k-ur5 {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    --tilt: 1.6deg;
+    --bot-h: 184px;
+    background: #fbe8e2;
+}
+
+.rb-k-g1 {
+    grid-column: 3 / 5;
+    grid-row: 2;
+    --tilt: -2.4deg;
+    --bot-h: 170px;
+    background: linear-gradient(165deg, #13839d 0%, #0b5568 100%);
+    @include rb-on-dark;
+}
+
+.rb-k-lite3 {
+    grid-column: 10 / 13;
+    grid-row: 2;
+    --tilt: -1.2deg;
+    --bot-h: 140px;
+    background: #e8edf3;
+}
+
+// The sky: drones drift at different heights, sizes and angles.
+.rb-sky {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    position: relative;
+    z-index: 1;
+    margin-top: 1.6rem;
+    padding: 2.6rem 1.6rem 2.2rem;
+    border-radius: 26px;
+    background:
+        radial-gradient(rgba(30, 58, 95, 0.11) 1px, transparent 1.3px) 0 0 / 22px 22px,
+        linear-gradient(180deg, #e5eff9 0%, #f3f7fb 60%, #fbfaf6 100%);
+    transform: rotate(-0.4deg);
+
+    .rb-tape { left: 26px; top: -12px; }
+}
+
+.rb-paths {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    path {
+        fill: none;
+        stroke: #8aa4c0;
+        stroke-width: 1.4;
+        stroke-dasharray: 5 7;
+        vector-effect: non-scaling-stroke;
+        opacity: 0.6;
+    }
+}
+
+.rb-swarm {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.8rem 1.2rem;
+}
+
+.rb-drone {
+    --x: 0px;
+    --y: 0px;
+    --r: 0deg;
+    --h: 110px;
+    --dur: 6s;
+    --delay: 0s;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45em;
+    text-align: center;
+    transform: translate(var(--x), var(--y));
+
+    img {
+        height: var(--h);
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 22px 14px rgba(15, 30, 50, 0.2));
+        animation: rb-float var(--dur) ease-in-out var(--delay) infinite;
+    }
+
+    figcaption {
+        font-family: 'Google Sans', 'Noto Sans', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #111827;
+    }
+
+    .rb-works { justify-content: center; }
+}
+
+.rb-dno {
+    margin-right: 0.4em;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: #0e7490;
+}
+
+.rb-drone:nth-child(8n+1) { --x: -6px; --y: 0px;  --r: -5deg; --h: 150px; --dur: 6.4s; }
+.rb-drone:nth-child(8n+2) { --x: 10px; --y: 36px; --r: 6deg;  --h: 118px; --dur: 7.2s; --delay: -1.5s; }
+.rb-drone:nth-child(8n+3) { --x: -4px; --y: -6px; --r: -3deg; --h: 138px; --dur: 5.8s; --delay: -3s; }
+.rb-drone:nth-child(8n+4) { --x: 8px;  --y: 30px; --r: 8deg;  --h: 84px;  --dur: 6.8s; --delay: -0.8s; }
+.rb-drone:nth-child(8n+5) { --x: -10px; --y: 22px; --r: 4deg; --h: 104px; --dur: 7.6s; --delay: -2.2s; }
+.rb-drone:nth-child(8n+6) { --x: 6px;  --y: -8px; --r: -7deg; --h: 96px;  --dur: 6.1s; --delay: -4s; }
+.rb-drone:nth-child(8n+7) { --x: -6px; --y: 32px; --r: 5deg;  --h: 80px;  --dur: 7s;   --delay: -1s; }
+.rb-drone:nth-child(8n+8) { --x: 4px;  --y: 4px;  --r: -4deg; --h: 112px; --dur: 6.6s; --delay: -2.8s; }
+
+@keyframes rb-float {
+    0%, 100% { transform: translateY(0) rotate(var(--r)); }
+    50% { transform: translateY(-9px) rotate(calc(var(--r) * -0.4)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-drone img { animation: none; transform: rotate(var(--r)); }
+}
+
+// "What's next?" stamp pinned to the sky's corner.
 .rb-next {
+    position: absolute;
+    right: 28px;
+    top: -38px;
+    z-index: 2;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 12rem;
-    background: transparent;
-    border: 1.5px dashed #cfd8e3;
-    box-shadow: none;
-
-    &::before { display: none; }
-    &:hover { transform: none; box-shadow: none; border-color: #1e3a5f; }
-}
-
-.rb-next-text {
-    color: #8a97a8;
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    gap: 0.1em;
+    background: #fff;
+    border: 1.5px dashed #9fb0c4;
+    font-family: 'Castoro', Georgia, serif;
     font-style: italic;
+    font-size: 0.92rem;
+    line-height: 1.15;
+    text-align: center;
+    color: #5b6b7f;
+    transform: rotate(-10deg);
     user-select: none;
-    transition: color 0.3s ease;
+    transition: transform 0.4s ease, color 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+        transform: rotate(0deg) scale(1.05);
+        color: #1e3a5f;
+        border-color: #1e3a5f;
+    }
 }
 
-.rb-next-arrow {
-    display: inline-block;
-    margin-left: 0.35em;
-    transition: transform 0.3s ease;
-}
+.rb-next-arrow { transition: transform 0.3s ease; }
+.rb-next:hover .rb-next-arrow { transform: translateX(4px); }
 
-.rb-next:hover .rb-next-text { color: #1e3a5f; }
-.rb-next:hover .rb-next-arrow { transform: translateX(5px); }
+@media (max-width: 768px) {
+    .rb-head { margin-bottom: 2.4rem; }
+    .rb-tag, .rb-doodle { display: none; }
 
-@media (max-width: 900px) {
-    .rb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+    .rb-collage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+        grid-auto-rows: 250px;
+        gap: 26px 14px;
+    }
 
-@media (max-width: 600px) {
-    .rb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
-    .rb-info { padding: 0.7em 0.8em 0.85em; }
+    .rb-collage .rb-tile {
+        grid-column: auto;
+        grid-row: auto;
+        --bot-h: 150px;
+    }
+
+    .rb-collage .rb-k-sharpa {
+        grid-column: 1 / -1;
+
+        .rb-name { font-size: 1.3rem; }
+        .rb-no { font-size: 5rem; }
+        .rb-bot img { width: auto; height: 160px; }
+    }
+
+    .rb-collage .rb-sky {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        margin-top: 0.8rem;
+        padding: 2.4rem 1rem 1.8rem;
+    }
+
+    .rb-swarm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rb-drone { --x: 0px; }
+
+    .rb-next {
+        width: 84px;
+        height: 84px;
+        right: 14px;
+        top: -30px;
+        font-size: 0.78rem;
+    }
 }
 
 // Smooth scroll + breathing room when anchor-jumping to a publication.
