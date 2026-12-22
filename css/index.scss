@@ -1057,6 +1057,7 @@ a.timeline-title:hover {
     }
 
     .rb-drone .rb-fig { height: calc(var(--h) * 0.75); }
+    .rb-drone .robot-work { white-space: normal; }   // long labels wrap in the narrow cells
     .rb-next { display: none; }
 }
 
