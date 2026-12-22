@@ -27,7 +27,7 @@
         {%- assign rname = r.name -%}
         {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
         <figure class="rb-item rb-drone{% if r.works.size > 2 %} is-wide{% endif %}">
-          <div class="rb-fig"><img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
+          <div class="rb-fig"><img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}?v={{ site.time | date: '%s' }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
           <figcaption>
             <span class="rb-no">{% if n < 10 %}0{% endif %}{{ n }}</span>
             <span class="rb-name">{{ rname }}</span>
@@ -48,7 +48,7 @@
         {%- assign rname = r.name -%}
         {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
         <figure class="rb-item rb-k-{{ r.key }}">
-          <div class="rb-fig"><img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
+          <div class="rb-fig"><img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}?v={{ site.time | date: '%s' }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
           <figcaption>
             <span class="rb-no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
             <span class="rb-name">{{ rname }}</span>
