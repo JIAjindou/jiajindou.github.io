@@ -901,7 +901,7 @@ a.timeline-title:hover {
         text-decoration: underline;
     }
 
-    .robot-work + .robot-work::before {
+    .robot-work:not(:last-child)::after {
         content: "/";
         display: inline-block;
         margin: 0 0.35em;
