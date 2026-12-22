@@ -1008,7 +1008,7 @@ a.timeline-title:hover {
     .rb-collage {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: none;
-        grid-auto-rows: 220px;
+        grid-auto-rows: minmax(220px, auto);   // the sky grows to fit its drones
         gap: 24px 14px;
     }
 
@@ -1017,6 +1017,9 @@ a.timeline-title:hover {
         grid-row: auto;
         --bot-h: 132px;
     }
+
+    // Franka and Sharpa take full rows, so 01-06 still read in order.
+    .rb-collage .rb-k-franka { grid-column: 1 / -1; }
 
     .rb-collage .rb-k-sharpa {
         grid-column: 1 / -1;
@@ -1030,16 +1033,23 @@ a.timeline-title:hover {
         grid-column: 1 / -1;
         grid-row: auto;
         margin-top: 0.6rem;
-        padding: 2.8rem 0.8rem 1.2rem;
+        padding: 2rem 0.8rem 1.2rem;
     }
 
     .rb-swarm {
         flex-wrap: wrap;
-        row-gap: 2.4rem;
+        row-gap: 1.4rem;
         padding-right: 0;
     }
 
-    .rb-drone .rb-no { font-size: 2.1rem; }
+    // No room above each drone here: the number tucks into its cell's corner.
+    .rb-drone .rb-no {
+        top: 0;
+        bottom: auto;
+        left: 0.15rem;
+        margin: 0;
+        font-size: 1.9rem;
+    }
 
     .rb-drone,
     .rb-drone.is-wide {
