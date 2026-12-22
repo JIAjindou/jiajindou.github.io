@@ -18,6 +18,7 @@ $(document).ready(function() {
     setupPublicationFilters();
     setupVideoToggles();
     setupListToggles();
+    setupRobotTabs();
     setupPreprintToggle();
     setupSiteVisits();
     setupVisitorGlobe();
@@ -384,6 +385,26 @@ function setupPreprintToggle() {
 }
 
 // Expand/collapse long lists: News beyond the first 10, Talks beyond the latest 3.
+// Research Robots tabs: show one robot group (manip / legged / aerial) or all.
+function setupRobotTabs() {
+    var tabs = document.querySelectorAll('.rb-tab');
+    if (!tabs.length) return;
+    tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            var g = tab.getAttribute('data-group');
+            tabs.forEach(function(t) {
+                var on = t === tab;
+                t.classList.toggle('is-active', on);
+                t.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            document.querySelectorAll('.rb-card').forEach(function(card) {
+                var cg = card.getAttribute('data-group');
+                card.hidden = !(g === 'all' || (cg === g && cg !== 'all'));
+            });
+        });
+    });
+}
+
 function setupListToggles() {
     [['.news-toggle', '.news-list'], ['.talks-toggle', '.talks-section .timeline']].forEach(function (pair) {
         var btn = document.querySelector(pair[0]);

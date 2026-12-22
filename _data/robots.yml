@@ -1,9 +1,10 @@
 # Research robots: the homepage "Research Robots" section and the CV's robot strip.
-# img = file in images/hardware/; works = publication ids (each chip links to #pub-<id>;
+# img = file in images/hardware/; group = manip | legged | aerial (the tabs); works = publication ids (each chip links to #pub-<id>;
 # the label comes from `name`, the venue from publications.yml). Only real-robot
 # experiments count: simulation-only papers (SuperServo, Δ-Flow) are not listed.
 
 - img: arm_2026arXiv_2026RSS.webp
+  group: manip
   name: Franka Research 3
   works:
     - { id: TUCO, name: TUCO }
@@ -14,6 +15,7 @@
     - { id: A2A, name: A2A }
 
 - img: dual_arm_2026arXiv.webp
+  group: manip
   name: Galaxea R1 Lite
   works:
     - { id: TOPS, name: TOPS }
@@ -23,13 +25,22 @@
     - { id: FWM, name: FWM }
 
 - img: sharpa_2026arXiv.webp
+  group: manip
   name: Sharpa North
   works:
     - { id: TACT, name: TACT }
     - { id: DaP, name: DaP }
     - { id: ODE, name: ODE policy }
 
+- img: arm_2023TRO_2026arXiv.webp
+  group: manip
+  name: UR5
+  works:
+    - { id: APEX, name: APEX }
+    - { id: EVOLVER, name: EVOLVER }
+
 - img: humanoid_2026arXiv.webp
+  group: legged
   name: Unitree G1
   works:
     - { id: ODE, name: ODE policy }
@@ -37,24 +48,21 @@
     - { id: PhyFilter, name: PhyFilter }
 
 - img: quadruped_2026arXiv.webp
+  group: legged
   name: DEEP Robotics Lite3
   works:
     - { id: PACE, name: PACE }
     - { id: PhyFilter, name: PhyFilter }
 
-- img: arm_2023TRO_2026arXiv.webp
-  name: UR5
-  works:
-    - { id: APEX, name: APEX }
-    - { id: EVOLVER, name: EVOLVER }
-
 - img: drone_2026arXiv.webp
+  group: aerial
   name: Aerial manipulator
   name_zh: 空中机械臂
   works:
     - { id: PhyFilter, name: PhyFilter }
 
 - img: drone_2025IJRR_2026ICRA.webp
+  group: aerial
   name: Quadrotor
   name_zh: 四旋翼
   works:
@@ -62,24 +70,28 @@
     - { id: FORESEER, name: FORESEER }
 
 - img: grasp_drone_2025IJRR.webp
+  group: aerial
   name: Grasping drone
   name_zh: 抓取无人机
   works:
     - { id: FORESEER, name: FORESEER }
 
 - img: vio_drone_2025IJRR.webp
+  group: aerial
   name: VIO quadrotor
   name_zh: VIO 四旋翼
   works:
     - { id: FORESEER, name: FORESEER }
 
 - img: drone_2025IJRR.webp
+  group: aerial
   name: Quadrotor
   name_zh: 四旋翼
   works:
     - { id: FORESEER, name: FORESEER }
 
 - img: drone_2022RAL_2023TRO.webp
+  group: aerial
   name: Quadrotor
   name_zh: 四旋翼
   works:
@@ -87,12 +99,14 @@
     - { id: Drag, name: Drag utilization }
 
 - img: drone_2022RAL.webp
+  group: aerial
   name: Quadrotor
   name_zh: 四旋翼
   works:
     - { id: Drag, name: Drag utilization }
 
 - img: drone_2020CEP_2022TAES.webp
+  group: aerial
   name: Quadrotor
   name_zh: 四旋翼
   works:

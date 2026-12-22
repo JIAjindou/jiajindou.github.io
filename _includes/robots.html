@@ -1,31 +1,50 @@
 {%- comment -%}
-  Research robots (data: _data/robots.yml). Each chip links to its paper
-  (#pub-<id>); js/index.js switches the publication filter so the jump lands.
+  Research robots (data: _data/robots.yml): category tabs over a grid of cards.
+  Each chip links to its paper (#pub-<id>); js/index.js switches the publication
+  filter so the jump lands, and runs the tabs (setupRobotTabs).
 {%- endcomment -%}
 {%- assign rlang = page.lang | default: "en" -%}
 {%- assign rt = site.data.i18n[rlang] -%}
-<section class="section platforms-section" id="robots">
+{%- assign rgroups = "manip|legged|aerial" | split: "|" -%}
+<section class="section robots-section" id="robots">
   <div class="container is-max-desktop">
-    <h2 class="title is-3">{{ rt.robots }}</h2>
-    <p class="platforms-subtitle">{{ rt.robots_sub }}</p>
+    <div class="rb-head">
+      <div>
+        <h2 class="title is-3">{{ rt.robots }}</h2>
+        <p class="rb-sub">{{ rt.robots_sub }}</p>
+      </div>
+      <div class="rb-tabs">
+        <button type="button" class="rb-tab is-active" data-group="all" aria-pressed="true">{{ rt.robot_groups.all }}<span>{{ site.data.robots.size }}</span></button>
+        {%- for g in rgroups %}
+        {%- assign gc = site.data.robots | where: "group", g | size %}
+        <button type="button" class="rb-tab" data-group="{{ g }}" aria-pressed="false">{{ rt.robot_groups[g] }}<span>{{ gc }}</span></button>
+        {%- endfor %}
+      </div>
+    </div>
 
-    <div class="platforms-grid">
+    <div class="rb-grid">
       {%- for r in site.data.robots %}
       {%- assign rname = r.name -%}
       {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
-      <div class="platform-card">
-        <div class="platform-image"><img src="{{ '/images/hardware/' | relative_url }}{{ r.img }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
-        <div class="robot-name">{{ rname }}</div>
-        <div class="robot-works">
-          {%- for w in r.works -%}
-          {%- assign wp = site.data.publications | where: "id", w.id | first %}
-          <a class="robot-work" href="#pub-{{ w.id }}" title="{{ wp.title | escape }} ({{ wp.venue_short }})">{{ w.name }}</a>
-          {%- endfor %}
+      <article class="rb-card" data-group="{{ r.group }}">
+        <div class="rb-stage">
+          <span class="rb-kind">{{ rt.robot_groups[r.group] }}</span>
+          <span class="rb-count">{{ r.works.size }} {% if rlang == "zh" %}篇{% elsif r.works.size == 1 %}paper{% else %}papers{% endif %}</span>
+          <img src="{{ '/images/hardware/' | relative_url }}{{ r.img }}" loading="lazy" decoding="async" alt="{{ rname }}">
         </div>
-      </div>
+        <div class="rb-info">
+          <h3 class="rb-name">{{ rname }}</h3>
+          <div class="rb-works">
+            {%- for w in r.works -%}
+            {%- assign wp = site.data.publications | where: "id", w.id | first %}
+            <a class="robot-work" href="#pub-{{ w.id }}" title="{{ wp.title | escape }} ({{ wp.venue_short }})">{{ w.name }}</a>
+            {%- endfor %}
+          </div>
+        </div>
+      </article>
       {%- endfor %}
-      <div class="platform-card platform-card-next">
-        <div class="platform-next-text">{{ rt.whats_next }}<span class="platform-next-arrow">&rarr;</span></div>
+      <div class="rb-card rb-next" data-group="all">
+        <span class="rb-next-text">{{ rt.whats_next }}<span class="rb-next-arrow">&rarr;</span></span>
       </div>
     </div>
   </div>

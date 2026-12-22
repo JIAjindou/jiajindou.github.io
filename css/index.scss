@@ -452,153 +452,192 @@ a.timeline-title:hover {
 }
 
 
-.platforms-section {
+// Research Robots: a showroom catalog. Studio-lit stages (no tilt), category
+// tabs, paper counts; the robot cut-outs are small PNGs, so cards stay ~220 px.
+.robots-section {
     padding-top: 2rem;
-    padding-bottom: 4.5rem;
+    padding-bottom: 3.5rem;
 }
 
-.platforms-subtitle {
+.rb-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-bottom: 1.5rem;
+
+    .title { margin-bottom: 0.4rem; }
+}
+
+.rb-sub {
     color: #555;
-    margin-top: -0.25em;
-    margin-bottom: 1.25em;
     font-size: 95%;
+    margin: 0;
 }
 
-.platforms-grid {
+.rb-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px;
+    background: #f1f4f8;
+    border: 1px solid #e3e9f1;
+    border-radius: 999px;
+}
+
+.rb-tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.45em 1em;
+    border-radius: 999px;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #4b5563;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+
+    span {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #94a3b8;
+    }
+
+    &:hover { color: #1e3a5f; }
+
+    &.is-active {
+        background: #fff;
+        color: #1e3a5f;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(30, 58, 95, 0.1);
+
+        span { color: #0e7490; }
+    }
+}
+
+.rb-grid {
     display: grid;
-    // minmax(0, 1fr) — without the 0 minimum, grid tracks default to a
-    // min size of the largest item's min-content (i.e. the largest source
-    // PNG's intrinsic width), which made some columns wider than others.
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.6rem 1.2rem;
-    padding: 0.75rem 0.25rem 1rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
 }
 
-@media (max-width: 900px) {
-    .platforms-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.4rem 1rem;
-    }
-}
-
-@media (max-width: 600px) {
-    .platforms-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.2rem 0.85rem;
-    }
-}
-
-.platform-card {
+.rb-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    min-width: 0;  // belt-and-suspenders with minmax(0, 1fr) above
-}
-
-.platform-image {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 10px;
-    background: #fafbfc;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e6ebf2;
+    border-radius: 18px;
     overflow: hidden;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(30, 58, 95, 0.06);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+
+    // Brand line that appears on hover.
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #1e3a5f, #0e7490);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 2;
+    }
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: #d3deea;
+        box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 22px 44px rgba(30, 58, 95, 0.14);
+    }
+
+    &:hover::before { opacity: 1; }
+
+    &[hidden] { display: none; }
 }
 
-.platform-image img {
-    max-width: 82%;
-    max-height: 82%;
-    object-fit: contain;
-    transition: transform 0.4s ease;
-}
-
-// Photo-wall chaos: 13 distinct patterns, retuned for a 5-column layout
-// so columns at 5-, 3-, and 2-col widths each sample a mix of tilt
-// quadrants. Quadrants: A=(-rot,-Y) B=(-rot,+Y) C=(+rot,-Y) D=(+rot,+Y)
-.platforms-grid .platform-card:nth-child(13n+1)  .platform-image { transform: rotate(-2.5deg) translateY(-7px); } // A
-.platforms-grid .platform-card:nth-child(13n+2)  .platform-image { transform: rotate(2.4deg)  translateY(6px);  } // D
-.platforms-grid .platform-card:nth-child(13n+3)  .platform-image { transform: rotate(-1.0deg) translateY(8px);  } // B
-.platforms-grid .platform-card:nth-child(13n+4)  .platform-image { transform: rotate(1.6deg)  translateY(-4px); } // C
-.platforms-grid .platform-card:nth-child(13n+5)  .platform-image { transform: rotate(2.0deg)  translateY(5px);  } // D
-.platforms-grid .platform-card:nth-child(13n+6)  .platform-image { transform: rotate(1.2deg)  translateY(-7px); } // C
-.platforms-grid .platform-card:nth-child(13n+7)  .platform-image { transform: rotate(-1.8deg) translateY(-5px); } // A
-.platforms-grid .platform-card:nth-child(13n+8)  .platform-image { transform: rotate(2.7deg)  translateY(3px);  } // D
-.platforms-grid .platform-card:nth-child(13n+9)  .platform-image { transform: rotate(-1.4deg) translateY(6px);  } // B
-.platforms-grid .platform-card:nth-child(13n+10) .platform-image { transform: rotate(-2.2deg) translateY(-3px); } // A
-.platforms-grid .platform-card:nth-child(13n+11) .platform-image { transform: rotate(-0.8deg) translateY(4px);  } // B
-.platforms-grid .platform-card:nth-child(13n+12) .platform-image { transform: rotate(0.9deg)  translateY(-6px); } // C
-.platforms-grid .platform-card:nth-child(13n)    .platform-image { transform: rotate(-2.6deg) translateY(-2px); } // A
-
-.platform-card:hover .platform-image {
-    transform: rotate(0deg) translateY(-8px) !important;
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
-    z-index: 2;
-}
-
-.platform-card:hover .platform-image img {
-    transform: scale(1.04);
-}
-
-// "What's next?" ghost cell — no frame, just centered text in a grid slot.
-.platform-card-next {
+.rb-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
     display: flex;
     align-items: center;
     justify-content: center;
-    aspect-ratio: 1 / 1;
+    background: radial-gradient(ellipse 75% 70% at 50% 42%, #ffffff 0%, #f4f7fb 58%, #e8edf4 100%);
+    border-bottom: 1px solid #eef2f7;
+
+    img {
+        max-width: 74%;
+        max-height: 70%;
+        margin-top: 6%;
+        object-fit: contain;
+        transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
 }
 
-.platform-next-text {
-    color: #888;
+.rb-card:hover .rb-stage img { transform: scale(1.07) translateY(-3px); }
+
+.rb-kind {
+    position: absolute;
+    top: 0.9em;
+    left: 1em;
     font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-style: italic;
-    font-size: 105%;
-    letter-spacing: 0.01em;
-    user-select: none;
-}
-
-.platform-next-arrow {
-    display: inline-block;
-    margin-left: 0.35em;
-    transition: transform 0.3s ease;
-}
-
-.platform-card-next:hover .platform-next-text {
-    color: #1e3a5f;
-}
-
-.platform-card-next:hover .platform-next-arrow {
-    transform: translateX(5px);
-}
-
-// Robot name and the papers that used it (each chip jumps to the paper).
-.robot-name {
-    margin-top: 0.75em;
-    font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 82%;
+    font-size: 0.6rem;
     font-weight: 700;
-    color: #1f2937;
-    line-height: 1.25;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a97a8;
 }
 
-.robot-works {
-    margin-top: 0.4em;
+.rb-count {
+    position: absolute;
+    top: 0.65em;
+    right: 0.75em;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #e1e8f0;
+    border-radius: 999px;
+    padding: 0.25em 0.65em;
+}
+
+.rb-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55em;
+    padding: 0.85em 1em 1em;
+}
+
+.rb-name {
+    margin: 0;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: #111827;
+}
+
+.rb-works {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 0.3em;
 }
 
 .robot-work {
     font-family: 'Google Sans', 'Noto Sans', sans-serif;
-    font-size: 70%;
+    font-size: 0.68rem;
     font-weight: 600;
     line-height: 1.2;
-    padding: 0.28em 0.6em;
+    padding: 0.3em 0.62em;
     border-radius: 999px;
     color: #1e3a5f;
     background: #eef3f8;
@@ -613,6 +652,45 @@ a.timeline-title:hover {
         border-color: #1e3a5f;
         transform: translateY(-1px);
     }
+}
+
+// "What's next?" placeholder: a dashed slot.
+.rb-next {
+    align-items: center;
+    justify-content: center;
+    min-height: 12rem;
+    background: transparent;
+    border: 1.5px dashed #cfd8e3;
+    box-shadow: none;
+
+    &::before { display: none; }
+    &:hover { transform: none; box-shadow: none; border-color: #1e3a5f; }
+}
+
+.rb-next-text {
+    color: #8a97a8;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-style: italic;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.rb-next-arrow {
+    display: inline-block;
+    margin-left: 0.35em;
+    transition: transform 0.3s ease;
+}
+
+.rb-next:hover .rb-next-text { color: #1e3a5f; }
+.rb-next:hover .rb-next-arrow { transform: translateX(5px); }
+
+@media (max-width: 900px) {
+    .rb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .rb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+    .rb-info { padding: 0.7em 0.8em 0.85em; }
 }
 
 // Smooth scroll + breathing room when anchor-jumping to a publication.

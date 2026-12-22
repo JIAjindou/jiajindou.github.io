@@ -86,15 +86,30 @@ html[data-theme="dark"] {
     .talks-toggle:hover,
     .preprint-toggle:hover { background: var(--d-hover); box-shadow: none; }
 
-    // Research robots
-    .platforms-subtitle { color: var(--d-muted); }
-    .platform-image {
-        background: #dde5ef;
-        border-color: transparent;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    // Research robots: cards on the dark surface, the stages stay softly lit.
+    .rb-sub { color: var(--d-muted); }
+    .rb-tabs { background: var(--d-surface); border-color: var(--d-border); }
+    .rb-tab { color: var(--d-muted); }
+    .rb-tab:hover { color: var(--d-text); }
+    .rb-tab.is-active {
+        background: var(--d-surface-2);
+        color: #fff;
+        box-shadow: none;
+        span { color: var(--d-teal); }
     }
-    .platform-image img { opacity: 0.94; }
-    .robot-name { color: var(--d-strong); }
+    .rb-card {
+        background: var(--d-surface);
+        border-color: var(--d-border);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .rb-card:hover { border-color: var(--d-hover); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5); }
+    .rb-stage {
+        background: radial-gradient(ellipse 75% 70% at 50% 42%, #eaf0f7 0%, #d7e0eb 60%, #c4cfdd 100%);
+        border-bottom-color: transparent;
+    }
+    .rb-stage img { opacity: 0.95; }
+    .rb-kind { color: #6b7a90; }
+    .rb-name { color: var(--d-strong); }
     .robot-work {
         color: var(--d-accent);
         background: var(--d-surface-2);
@@ -105,8 +120,10 @@ html[data-theme="dark"] {
         background: var(--d-badge);
         border-color: var(--d-badge);
     }
-    .platform-next-text { color: var(--d-muted); }
-    .platform-card-next:hover .platform-next-text { color: var(--d-accent); }
+    .rb-next { background: transparent; border-color: var(--d-border); box-shadow: none; }
+    .rb-next:hover { border-color: var(--d-accent); }
+    .rb-next-text { color: var(--d-muted); }
+    .rb-next:hover .rb-next-text { color: var(--d-accent); }
 
     // Research roadmap
     .roadmap-subtitle { color: var(--d-muted); }
