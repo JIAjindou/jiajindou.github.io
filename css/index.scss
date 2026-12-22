@@ -631,6 +631,9 @@ a.timeline-title:hover {
     }
 }
 
+// Drones with many papers get a wider column so their captions stay short.
+.rb-drone.is-wide { flex-grow: 1.7; }
+
 .rb-drone:nth-child(8n+2) { --y: 0px;  --h: 92px; --r: -4deg; --dur: 6.4s; }
 .rb-drone:nth-child(8n+3) { --y: 30px; --h: 72px; --r: 5deg;  --dur: 7.2s; --delay: -1.5s; }
 .rb-drone:nth-child(8n+4) { --y: 6px;  --h: 86px; --r: -3deg; --dur: 5.8s; --delay: -3s; }

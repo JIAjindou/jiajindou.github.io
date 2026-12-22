@@ -26,7 +26,7 @@
         {%- assign n = forloop.index | plus: ground.size -%}
         {%- assign rname = r.name -%}
         {%- if rlang == "zh" and r.name_zh -%}{%- assign rname = r.name_zh -%}{%- endif %}
-        <figure class="rb-item rb-drone">
+        <figure class="rb-item rb-drone{% if r.works.size > 2 %} is-wide{% endif %}">
           <div class="rb-fig"><img src="{{ '/images/hardware/cut/' | relative_url }}{{ r.img }}" loading="lazy" decoding="async" alt="{{ rname }}"></div>
           <figcaption>
             <span class="rb-no">{% if n < 10 %}0{% endif %}{{ n }}</span>
