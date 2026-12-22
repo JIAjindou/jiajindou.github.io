@@ -12,8 +12,8 @@ en:
   scholar: Google Scholar
   headline: Postdoctoral Researcher in Robot Learning, Nanyang Technological University
   summary: >-
-    Robot-learning researcher trained in control theory, building robots that
-    transfer reliably from training to environments they have never seen.
+    Robot-learning researcher trained in control theory, uniting control and
+    learning to build robots that are general, agile, and reliable in the open world.
   stats:
     papers: Papers
     lead: First / co-first author
@@ -59,7 +59,7 @@ zh:
   scholar: Google Scholar
   headline: 南洋理工大学博士后 · 机器人学习方向
   summary: >-
-    控制理论出身的机器人学习研究者，致力于让机器人从训练环境可靠地迁移到从未见过的新环境。
+    控制理论出身的机器人学习研究者，打通控制与学习，致力于打造在开放世界中通用、敏捷、可靠的机器人。
   stats:
     papers: 篇论文
     lead: 一作 / 共同一作
