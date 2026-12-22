@@ -86,24 +86,52 @@ html[data-theme="dark"] {
     .talks-toggle:hover,
     .preprint-toggle:hover { background: var(--d-hover); box-shadow: none; }
 
-    // Research robots: shown on a softly lit panel so the black drone frames
-    // stay visible; the text inside keeps its light-mode colours.
-    .rb-sub { color: var(--d-muted); }
-    .rb-tag { color: var(--d-muted); }
-    .rb-stage {
-        background: #d3dbe5;
-        padding: 1.2rem 1.2rem 0.4rem 3.2rem;
+    // Research robots collage: dark tiles; the sky panel stays a muted
+    // daylight so the black drone frames remain visible.
+    .rb-sub, .rb-tag { color: var(--d-muted); }
+    .rb-tag span { background: linear-gradient(transparent 62%, rgba(143, 180, 230, 0.12) 62%); }
+    .rb-arrow, .rb-d1, .rb-d4 { stroke: #4b5b70; }
+    .rb-d3 { border-color: #3a4a60; }
+    .rb-tile {
+        background: var(--d-surface);
+        border-color: var(--d-border);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
     }
-    .rb-air::before { left: -2rem; }
-    .rb-ground::before { left: -2rem; }
-    .rb-name { color: #111827; }
-    .robot-work { color: #4a5563; }
-    .robot-work:hover { color: #1e3a5f; border-bottom-color: #1e3a5f; }
-    .rb-no, .rb-air::before, .rb-ground::before { color: #7f8a98; }
-    .rb-sep { color: #a9b3bf; }
-    .rb-path path { stroke: #a3afbd; }
-    .rb-next { border-color: #a3afbd; color: #6b7685; }
-    .rb-ground .rb-item figcaption { border-top-color: #aab5c2; }
+    .rb-tile:hover { box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55); }
+    .rb-k-sharpa { background: radial-gradient(90% 70% at 55% 72%, #2b3b54 0%, #1c2a3e 60%, #152133 100%); }
+    .rb-k-g1 { background: var(--d-surface-2); }
+    .rb-k-franka { background: radial-gradient(120% 90% at 30% 15%, #31598c 0%, #22416a 55%, #1a3252 100%); border-color: transparent; }
+    .rb-name { color: var(--d-strong); }
+    .rb-no { -webkit-text-stroke-color: rgba(143, 180, 230, 0.15); }
+    .robot-work {
+        color: var(--d-text);
+        background: var(--d-surface-2);
+        border-color: var(--d-border);
+    }
+    .robot-work:hover { color: #fff; background: var(--d-badge); border-color: var(--d-badge); }
+    .rb-tape {
+        color: var(--d-text);
+        background: rgba(38, 52, 73, 0.9);
+        border-color: rgba(255, 255, 255, 0.06);
+    }
+    .rb-stamp {
+        background: var(--d-surface-2);
+        border-color: var(--d-border);
+        color: var(--d-accent);
+    }
+    .rb-sky {
+        border-color: transparent;
+        background:
+            radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1.3px) 0 0 / 20px 20px,
+            #cfd8e3;
+    }
+    .rb-sky .rb-tape { color: #3b4655; background: rgba(255, 255, 255, 0.85); }
+    .rb-paths path { stroke: #93a1b2; }
+    .rb-drone figcaption { color: #111827; }
+    .rb-dno { color: #6b7685; }
+    .rb-sky .robot-work { color: #374151; background: #fff; border-color: #c3ccd7; }
+    .rb-sky .robot-work:hover { color: #fff; background: #1e3a5f; border-color: #1e3a5f; }
+    .rb-next { background: #fff; border-color: #93a1b2; color: #5b6573; }
 
     // Research roadmap
     .roadmap-subtitle { color: var(--d-muted); }
