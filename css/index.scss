@@ -732,8 +732,12 @@ a.timeline-title:hover {
 }
 
 @media (max-width: 480px) {
-    .rb-drone { flex-basis: 50%; }
-    .rb-ground .rb-item { flex-basis: 50%; }
+    .rb-drone { flex-basis: 33.333%; padding: 0 0.2rem; }
+    .rb-drone .rb-fig { height: calc(var(--h) * 0.65); }
+    .rb-ground .rb-item .rb-fig { height: 112px; }
+    .rb-ground .rb-item .rb-fig img { max-height: 104px; }
+    .rb-name { font-size: 0.78rem; }
+    .rb-works { font-size: 0.64rem; }
 }
 
 // Smooth scroll + breathing room when anchor-jumping to a publication.
