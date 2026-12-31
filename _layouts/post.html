@@ -74,7 +74,7 @@
             <dt><a href="{{ page.origin.url }}" target="_blank" rel="noopener">{{ t.blog_origin_site }}</a></dt>
             <dd><time datetime="{{ page.origin.date | date_to_xmlschema }}">{{ page.origin.date | date: t.blog_date }}</time></dd>
             {%- if page.origin.views %}
-            <dd class="post-stat-views" title="{{ t.blog_views }}">{{ eye }}{% include num.html n=page.origin.views %}</dd>
+            <dd class="post-stat-views" title="{{ t.blog_views }}">{{ eye }}<b>{% include num.html n=page.origin.views %}</b></dd>
             {%- endif %}
           </div>
           {%- endif %}
