@@ -32,7 +32,6 @@ en:
   blog_updated: Updated
   blog_min_read: min read
   blog_views: views
-  blog_views_base: "Includes %n views on RedNote"
   blog_prev: Previous
   blog_next: Next
   blog_cite: Cite this post
@@ -111,7 +110,6 @@ zh:
   blog_updated: 更新于
   blog_min_read: 分钟阅读
   blog_views: 次阅读
-  blog_views_base: "含小红书浏览 %n 次"
   blog_prev: 上一篇
   blog_next: 下一篇
   blog_cite: 引用本文
