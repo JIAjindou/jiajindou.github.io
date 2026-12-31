@@ -400,7 +400,8 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
 
 .post-demo {
     margin: 0 !important;
-    .post-media { border-radius: 10px; box-shadow: none; background: #08101c; }
+    // Real clips are 16:9, sim clips 3:2: crop all to 16:9 so captions line up.
+    .post-media { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; box-shadow: none; background: #08101c; }
     figcaption {
         display: flex;
         align-items: center;
@@ -450,11 +451,10 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
         &::marker { content: none; }
         &::before {
             content: "0" counter(era);
-            position: absolute;
-            top: 0.55rem;
-            right: 0.75rem;
+            display: block;
+            margin-bottom: 0.45rem;
             font-family: 'Google Sans', 'Noto Sans', sans-serif;
-            font-size: 1.9rem;
+            font-size: 1.7rem;
             font-weight: 700;
             line-height: 1;
             color: transparent;
@@ -524,6 +524,7 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
         border: 1px solid $blog-line;
         border-radius: 10px;
         background: #fff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
         font-size: 0.78rem;
         line-height: 1.6;
         color: #334155;
