@@ -307,3 +307,57 @@ html[data-theme="dark"] {
     0%, 30% { box-shadow: 0 0 0 3px rgba(70, 198, 217, 0.45); background: rgba(70, 198, 217, 0.07); }
     100% { box-shadow: 0 0 0 3px rgba(70, 198, 217, 0); background: transparent; }
 }
+
+// Blog (_sass/_blog.scss).
+html[data-theme="dark"] {
+    .blog-body { background: var(--d-bg); }
+    .blog-footer-note { color: var(--d-muted); }
+    .blog-index-kicker, .post-kicker { color: var(--d-teal); }
+    .post-kicker time { color: var(--d-muted); }
+    .post-kicker a:hover { color: var(--d-accent); }
+    .blog-index-title, .post-title, .blog-item-title, .post-author,
+    .post-cite-title, .post-pager-title { color: var(--d-strong); }
+    .blog-index-sub, .post-dek, .blog-item-meta, .post-meta, .post-origin,
+    .post-cite-note, .blog-item-arrow { color: var(--d-muted); }
+    .blog-item-sum { color: var(--d-text); }
+    .blog-list, .blog-item, .post-meta { border-color: var(--d-border); }
+    .blog-item-link:hover { background: var(--d-surface); }
+    .blog-item-link:hover .blog-item-title { color: var(--d-accent); }
+    .blog-item-no { -webkit-text-stroke-color: rgba(195, 207, 223, 0.28); }
+    .blog-item-link:hover .blog-item-no { -webkit-text-stroke-color: rgba(70, 198, 217, 0.6); }
+    .post-meta-item b { color: var(--d-strong); }
+    .post-other-lang { border-color: var(--d-border); color: var(--d-accent); }
+    .post-other-lang:hover { background: var(--d-surface); border-color: var(--d-accent); }
+
+    .post-body { color: var(--d-text); }
+    .post-body h2, .post-body h3.post-mark, .post-body strong, .post-body .post-lead { color: var(--d-strong); }
+    .post-body h2::before { background: var(--d-teal); }
+    .post-body h3 { color: var(--d-accent); }
+    .post-body a, .post-origin a { color: var(--d-accent); text-decoration-color: rgba(143, 180, 230, 0.35); }
+    .post-body a:hover { color: var(--d-teal); }
+    .post-body li::marker { color: var(--d-teal); }
+    .post-body code { background: var(--d-surface-2); color: var(--d-accent); }
+    .post-body blockquote { border-left-color: var(--d-accent); color: var(--d-text); }
+    .post-body .post-epigraph { color: var(--d-muted); }
+    .post-body .post-epigraph::before { color: var(--d-teal); }
+    .post-body .post-pull { background: linear-gradient(135deg, #162236, #13253a); color: var(--d-strong); }
+    .post-body .post-note { background: var(--d-surface); border-color: var(--d-border); border-left-color: var(--d-teal); }
+    .post-note-label, .post-pager-label { color: var(--d-teal); }
+    .post-body h3.post-mark { background: linear-gradient(transparent 55%, rgba(70, 198, 217, 0.22) 55%); }
+    .post-body figcaption { color: var(--d-muted); }
+    .post-media { box-shadow: none; }
+    .post-demos { background: var(--d-surface); border: 1px solid var(--d-border); }
+    .post-eras li { background: var(--d-surface); border-color: var(--d-border); color: var(--d-text); }
+    .post-eras li::before { -webkit-text-stroke-color: rgba(195, 207, 223, 0.25); }
+    .post-eras b { color: var(--d-strong); }
+    .post-eras span.post-era-years { color: var(--d-teal); }
+
+    .post-cite { background: var(--d-surface); border-color: var(--d-border); }
+    .post-cite-box pre { background: var(--d-bg); border-color: var(--d-border); color: var(--d-text); }
+    .post-cite-copy { background: var(--d-surface-2); border-color: var(--d-border); color: var(--d-accent); }
+    .post-cite-copy:hover { border-color: var(--d-accent); }
+    .post-cite-copy.is-done { background: var(--d-teal); border-color: var(--d-teal); color: var(--d-bg); }
+    .post-pager-link { border-color: var(--d-border); }
+    .post-pager-link:hover { border-color: var(--d-accent); background: var(--d-surface); }
+    .post-pager-link.is-all .post-pager-title { color: var(--d-muted); }
+}

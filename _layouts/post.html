@@ -1,0 +1,140 @@
+{%- comment -%}
+  One blog post. A post is two files with the same name, _blog/en/<slug>.md
+  and _blog/zh/<slug>.md (see _config.yml); the nav pill and the link in the
+  header switch between them. Front matter: title, date, optional updated,
+  summary, optional origin (first published elsewhere: url + date) and
+  related_bib (extra BibTeX, e.g. the paper behind the post).
+  js/blog.js counts the read (Worker /mv/view), plays videos while they are on
+  screen and copies BibTeX.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign en_url = "/blog/" | append: page.slug | append: "/" -%}
+{%- assign zh_url = "/zh/blog/" | append: page.slug | append: "/" -%}
+{%- if lang == "zh" -%}{%- assign alt_url = en_url -%}{%- else -%}{%- assign alt_url = zh_url -%}{%- endif -%}
+{%- assign en_doc = site.blog | where: "slug", page.slug | where: "lang", "en" | first -%}
+{%- assign en_title = en_doc.title | default: page.title -%}
+{%- assign posts = site.blog | where: "lang", lang | sort: "date" -%}
+{%- assign idx = -1 -%}
+{%- for p in posts -%}{%- if p.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign prev_post = nil -%}{%- assign next_post = nil -%}
+{%- if idx > 0 -%}{%- assign i = idx | minus: 1 -%}{%- assign prev_post = posts[i] -%}{%- endif -%}
+{%- assign i = idx | plus: 1 -%}{%- if i < posts.size -%}{%- assign next_post = posts[i] -%}{%- endif -%}
+{%- assign plain = content | strip_html | strip_newlines -%}
+{%- if lang == "zh" -%}{%- assign read_min = plain | size | divided_by: 330 | plus: 1 -%}
+{%- else -%}{%- assign read_min = plain | number_of_words | divided_by: 230 | plus: 1 -%}{%- endif -%}
+{%- assign lb = "{" -%}{%- assign rb = "}" -%}
+<!DOCTYPE html>
+<html lang="{{ t.html_lang }}">
+
+<head>
+{%- capture head_title -%}{{ page.title }} | {{ t.brand }}{%- endcapture -%}
+{% include blog-head.html title=head_title description=page.summary en_url=en_url zh_url=zh_url type="article" image=page.image %}
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+</head>
+
+<body class="blog-body">
+
+  {% include nav.html active="blog" alt=alt_url %}
+
+  <main class="post-page">
+    <article class="post">
+      <header class="post-head">
+        <div class="post-kicker">
+          <a href="{{ t.blog_url | relative_url }}">{{ t.blog_heading }}</a>
+          <span aria-hidden="true">/</span>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: t.blog_date }}</time>
+        </div>
+        <h1 class="post-title">{{ page.title }}</h1>
+        {%- if page.summary %}
+        <p class="post-dek">{{ page.summary }}</p>
+        {%- endif %}
+        <div class="post-meta">
+          <span class="post-author">
+            <img src="{{ '/images/myphoto3.webp' | relative_url }}" alt="" width="28" height="28">
+            {{ t.brand }}
+          </span>
+          {%- if page.updated %}
+          <span class="post-meta-item" title="{{ t.blog_published }} {{ page.date | date: t.blog_date }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"/></svg>
+            {{ t.blog_updated }} {{ page.updated | date: t.blog_date }}
+          </span>
+          {%- endif %}
+          <span class="post-meta-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            {{ read_min }} {{ t.blog_min_read }}
+          </span>
+          <span class="post-meta-item post-views" data-slug="{{ page.slug }}" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            <b></b> {{ t.blog_views }}
+          </span>
+          <a class="post-other-lang" href="{{ alt_url | relative_url }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}">{{ t.blog_other_lang }}</a>
+        </div>
+      </header>
+
+      <div class="post-body">
+        {{ content }}
+      </div>
+
+      <footer class="post-foot">
+        {%- if page.origin %}
+        <p class="post-origin">
+          {{ t.blog_origin }} <a href="{{ page.origin.url }}" target="_blank" rel="noopener">{{ t.blog_origin_site }}</a>{% if page.origin.date %}, {{ page.origin.date | date: t.blog_date }}{% endif %}.
+        </p>
+        {%- endif %}
+
+        <section class="post-cite" aria-label="{{ t.blog_cite }}">
+          <h2 class="post-cite-title">{{ t.blog_cite }}</h2>
+          <p class="post-cite-note">{{ t.blog_cite_note }}</p>
+          <div class="post-cite-box">
+            <button type="button" class="post-cite-copy" data-done="{{ t.blog_copied }}">{{ t.blog_copy }}</button>
+<pre>@misc{{ lb }}jia{{ page.date | date: "%Y" }}{{ page.slug | remove: "-" }},
+  author       = {{ lb }}Jia, Jindou{{ rb }},
+  title        = {{ lb }}{{ en_title }}{{ rb }},
+  year         = {{ lb }}{{ page.date | date: "%Y" }}{{ rb }},
+  month        = {{ page.date | date: "%b" | downcase }},
+  howpublished = {{ lb }}\url{{ lb }}{{ site.url }}{{ en_url }}{{ rb }}{{ rb }},
+  note         = {{ lb }}Blog post{{ rb }}
+{{ rb }}</pre>
+          </div>
+          {%- for extra in page.related_bib %}
+          <p class="post-cite-note">{{ extra.label }}</p>
+          <div class="post-cite-box">
+            <button type="button" class="post-cite-copy" data-done="{{ t.blog_copied }}">{{ t.blog_copy }}</button>
+<pre>{{ extra.bib | strip | escape }}</pre>
+          </div>
+          {%- endfor %}
+        </section>
+
+        <nav class="post-pager" aria-label="{{ t.blog_all }}">
+          {%- if prev_post %}
+          <a class="post-pager-link is-prev" href="{{ prev_post.url | relative_url }}">
+            <span class="post-pager-label">&larr; {{ t.blog_prev }}</span>
+            <span class="post-pager-title">{{ prev_post.title }}</span>
+          </a>
+          {%- else %}
+          <a class="post-pager-link is-prev is-all" href="{{ t.blog_url | relative_url }}">
+            <span class="post-pager-label">&larr; {{ t.blog_heading }}</span>
+            <span class="post-pager-title">{{ t.blog_all }}</span>
+          </a>
+          {%- endif %}
+          {%- if next_post %}
+          <a class="post-pager-link is-next" href="{{ next_post.url | relative_url }}">
+            <span class="post-pager-label">{{ t.blog_next }} &rarr;</span>
+            <span class="post-pager-title">{{ next_post.title }}</span>
+          </a>
+          {%- else %}
+          <a class="post-pager-link is-next is-all" href="{{ t.blog_url | relative_url }}">
+            <span class="post-pager-label">{{ t.blog_heading }} &rarr;</span>
+            <span class="post-pager-title">{{ t.blog_all }}</span>
+          </a>
+          {%- endif %}
+        </nav>
+      </footer>
+    </article>
+  </main>
+
+  {% include blog-footer.html %}
+</body>
+
+</html>

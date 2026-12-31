@@ -19,7 +19,29 @@ en:
   hello: "Hello, I'm Jindou Jia"
   nav_home: Home
   nav_cv: CV
+  nav_blog: Blog
   nav_downloads: Downloads
+  # Blog (_layouts/blog.html, _layouts/post.html; posts in _blog/en and _blog/zh)
+  blog_url: /blog/
+  other_blog_url: /zh/blog/
+  blog_title: "Blog | Jindou Jia"
+  blog_heading: Blog
+  blog_sub: "Notes on robots, research, and the road ahead."
+  blog_all: All posts
+  blog_published: Published
+  blog_updated: Updated
+  blog_min_read: min read
+  blog_views: views
+  blog_prev: Previous
+  blog_next: Next
+  blog_cite: Cite this post
+  blog_cite_note: "If this post helped your work, you can cite it as:"
+  blog_copy: Copy
+  blog_copied: Copied
+  blog_origin: "First published on"
+  blog_origin_site: RedNote
+  blog_other_lang: 阅读中文版
+  blog_date: "%b %-d, %Y"
   news: News
   show_more: Show more
   robots: Research Robots
@@ -76,7 +98,28 @@ zh:
   hello: "你好，我是贾金豆"
   nav_home: 首页
   nav_cv: 简历
+  nav_blog: 博客
   nav_downloads: 下载
+  blog_url: /zh/blog/
+  other_blog_url: /blog/
+  blog_title: "博客 | 贾金豆"
+  blog_heading: 博客
+  blog_sub: "关于机器人、科研与前路的一些随笔。"
+  blog_all: 全部文章
+  blog_published: 发布于
+  blog_updated: 更新于
+  blog_min_read: 分钟读完
+  blog_views: 次阅读
+  blog_prev: 上一篇
+  blog_next: 下一篇
+  blog_cite: 引用本文
+  blog_cite_note: "如果这篇文章对你的工作有帮助，可以这样引用："
+  blog_copy: 复制
+  blog_copied: 已复制
+  blog_origin: 首发于
+  blog_origin_site: 小红书
+  blog_other_lang: Read in English
+  blog_date: "%Y 年 %-m 月 %-d 日"
   news: 新闻动态
   show_more: 显示更多
   robots: 研究机器人

@@ -34,3 +34,10 @@ CREATE TABLE IF NOT EXISTS downloads (
   ua       TEXT    DEFAULT '',
   net      TEXT    DEFAULT ''         -- IP version · ISP · geo source
 );
+
+-- Blog post read counters (one row per post; no visitor details). The Worker
+-- also creates this table itself on first use.
+CREATE TABLE IF NOT EXISTS views (
+  slug     TEXT PRIMARY KEY,          -- post slug, e.g. after-skydive
+  n        INTEGER NOT NULL DEFAULT 0
+);

@@ -1,15 +1,20 @@
 {%- assign nav_lang = page.lang | default: "en" -%}
 {%- assign nt = site.data.i18n[nav_lang] -%}
+{%- comment -%} The language pill opens this page in the other language: include.alt when given (blog pages), else the CV or home page. {%- endcomment -%}
+{%- if include.alt -%}{%- assign nav_other = include.alt -%}
+{%- elsif include.active == 'cv' -%}{%- assign nav_other = nt.other_cv_url -%}
+{%- else -%}{%- assign nav_other = nt.other_url -%}{%- endif -%}
 <nav class="site-nav">
   <div class="site-nav-inner container is-max-desktop">
     <a class="site-nav-brand" href="{{ nt.home_url | relative_url }}">{{ nt.brand }}</a>
     <div class="site-nav-links">
       <a href="{{ nt.home_url | relative_url }}"{% if include.active == 'home' %} class="is-active"{% endif %}>{{ nt.nav_home }}</a>
       <a href="{{ nt.cv_url | relative_url }}"{% if include.active == 'cv' %} class="is-active"{% endif %}>{{ nt.nav_cv }}</a>
+      <a href="{{ nt.blog_url | relative_url }}"{% if include.active == 'blog' %} class="is-active"{% endif %}>{{ nt.nav_blog }}</a>
       <a href="{{ nt.home_url | relative_url }}#downloads">{{ nt.nav_downloads }}</a>
-      <a class="site-nav-lang" href="{% if include.active == 'cv' %}{{ nt.other_cv_url | relative_url }}{% else %}{{ nt.other_url | relative_url }}{% endif %}" hreflang="{{ nt.other_lang }}" lang="{{ nt.other_lang }}"
+      <a class="site-nav-lang" href="{{ nav_other | relative_url }}" hreflang="{{ nt.other_lang }}" lang="{{ nt.other_lang }}"
          title="{{ nt.switch_title }}" onclick="try{localStorage.setItem('site_lang','{{ nt.other_lang }}')}catch(e){}">{{ nt.switch_label }}</a>
-      {%- if page.layout == "homepage" %}
+      {%- if page.layout == "homepage" or include.active == "blog" %}
       <button class="site-nav-theme" type="button" title="{{ nt.theme_toggle }}" aria-label="{{ nt.theme_toggle }}">
         <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
         <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>

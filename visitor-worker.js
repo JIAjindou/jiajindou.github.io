@@ -27,6 +27,14 @@
  *                                  {totals:[{file,n}], recent:[{ts,file,page,city,
  *                                  region,country,ref,ua,net}]} (owner only)
  *   The "downloads" table is created automatically on first use.
+ *   POST /view?p=<slug>            count one read of a blog post and return
+ *                                  {slug, n}; GET returns the count without
+ *                                  adding to it. The page sends POST once per
+ *                                  post per tab session (never in the owner's
+ *                                  browser). Bots are not counted.
+ *   GET  /views                    {<slug>: n, ...} for the blog index (public)
+ *   The "views" table (slug, n) holds only these counters and is created
+ *   automatically on first use. No IP, no visitor details.
  *
  * Why /fix: mainland carriers do not register IPv6 by province, so every IP
  * database (ip2region, Cloudflare, ip-api…) puts China Unicom/Telecom IPv6 in
@@ -184,8 +192,8 @@ async function fixToken(env, id) {
   return [...new Uint8Array(sig).slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Adds the owner-log "net" column (IP version · ISP · geo source) and the
-// downloads table on first use.
+// Adds the owner-log "net" column (IP version · ISP · geo source), the
+// downloads table and the blog "views" counters on first use.
 let schemaReady = false;
 async function ensureSchema(env) {
   if (schemaReady) return;
@@ -195,6 +203,9 @@ async function ensureSchema(env) {
     "CREATE TABLE IF NOT EXISTS downloads (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, " +
     "file TEXT NOT NULL, page TEXT DEFAULT '', city TEXT DEFAULT '', region TEXT DEFAULT '', " +
     "country TEXT DEFAULT '', ref TEXT DEFAULT '', ua TEXT DEFAULT '', net TEXT DEFAULT '')"
+  ).run();
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS views (slug TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)"
   ).run();
   schemaReady = true;
 }
@@ -342,6 +353,31 @@ export default {
         "ORDER BY id DESC LIMIT " + LOG_MAX
       ).all();
       return json({ totals: totals.results || [], recent: recent.results || [] });
+    }
+
+    // ── Blog post views: one counter per post, public, no PII ─────────
+    if (pathname === "/view") {
+      const slug = searchParams.get("p") || "";
+      if (!/^[a-z0-9-]{1,80}$/.test(slug)) return json({ error: "bad slug" }, 400);
+      await ensureSchema(env);
+      if (request.method === "POST") {
+        const ua = request.headers.get("User-Agent") || "";
+        if (browserFromUA(ua) !== "Bot") {
+          await env.DB.prepare(
+            "INSERT INTO views (slug, n) VALUES (?, 1) ON CONFLICT(slug) DO UPDATE SET n = n + 1"
+          ).bind(slug).run();
+        }
+      }
+      const row = await env.DB.prepare("SELECT n FROM views WHERE slug = ?").bind(slug).first();
+      return json({ slug, n: (row && row.n) || 0 });
+    }
+
+    if (pathname === "/views") {
+      await ensureSchema(env);
+      const q = await env.DB.prepare("SELECT slug, n FROM views").all();
+      const out = {};
+      (q.results || []).forEach((r) => { out[r.slug] = r.n; });
+      return json(out);
     }
 
     // ── Globe coordinates (public) ────────────────────────────────────

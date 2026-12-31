@@ -1,0 +1,620 @@
+// Blog: index (_layouts/blog.html) and posts (_layouts/post.html).
+// Same voice as the homepage: Google Sans headings, Noto Sans body, Castoro
+// italic accents, brand navy #1e3a5f with a teal highlight, and the outlined
+// numerals of the robot wall. Bulma resets lists and headings, so the post
+// body styles its own typography. Dark colours are in _dark.scss.
+
+$blog-navy: #1e3a5f;
+$blog-teal: #0e7490;
+$blog-ink: #1f2933;
+$blog-muted: #6b7684;
+$blog-line: #e6e9ee;
+$blog-wash: #f6f8fb;
+
+.blog-body { background: #fff; }
+.blog-footer { padding: 2.5rem 1.5rem 3rem; background: transparent; }
+.blog-footer-note {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: $blog-muted;
+}
+
+// ── Index ────────────────────────────────────────────────────────────
+.blog-index {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.6rem 1.5rem 1rem;
+}
+
+.blog-index-head { margin-bottom: 2.4rem; }
+
+.blog-index-kicker,
+.post-kicker {
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $blog-teal;
+}
+
+.blog-index-title {
+    margin: 0.3rem 0 0.4rem;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: $blog-ink;
+}
+
+.blog-index-sub {
+    font-family: 'Castoro', Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: $blog-muted;
+}
+
+.blog-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid $blog-line; }
+
+.blog-item { border-bottom: 1px solid $blog-line; }
+
+.blog-item-link {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.2rem 1fr 2rem;
+    align-items: start;
+    gap: 0 1rem;
+    padding: 1.7rem 0.4rem 1.8rem;
+    color: inherit;
+    transition: background-color 0.2s ease;
+
+    &:hover { background: $blog-wash; color: inherit; }
+    &:hover .blog-item-title { color: $blog-navy; }
+    &:hover .blog-item-arrow { transform: translateX(4px); opacity: 1; color: $blog-teal; }
+    &:hover .blog-item-no { -webkit-text-stroke-color: rgba(14, 116, 144, 0.55); }
+}
+
+.blog-item-no {
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 3.4rem;
+    font-weight: 700;
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.22);
+    transition: -webkit-text-stroke-color 0.2s ease;
+}
+
+.blog-item-main { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+
+.blog-item-meta {
+    font-size: 0.85rem;
+    color: $blog-muted;
+    b { font-weight: 600; color: inherit; }
+}
+
+.blog-item-title {
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: $blog-ink;
+    transition: color 0.2s ease;
+}
+
+.blog-item-sum {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #4b5563;
+}
+
+.blog-item-arrow {
+    align-self: center;
+    font-size: 1.3rem;
+    color: $blog-muted;
+    opacity: 0.5;
+    transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+// ── Post ─────────────────────────────────────────────────────────────
+.post-page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3.4rem 1.5rem 1rem;
+}
+
+.post-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    a { color: inherit; }
+    a:hover { color: $blog-navy; }
+    span { color: #b6bec9; }
+    time { color: $blog-muted; letter-spacing: 0.08em; }
+}
+
+.post-title {
+    margin: 0.7rem 0 0.8rem;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: $blog-ink;
+}
+
+.post-dek {
+    font-family: 'Castoro', Georgia, serif;
+    font-style: italic;
+    font-size: 1.22rem;
+    line-height: 1.55;
+    color: $blog-muted;
+}
+
+html:lang(zh) .post-dek { font-family: inherit; font-style: normal; font-size: 1.1rem; }
+
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1.6rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid $blog-line;
+    border-bottom: 1px solid $blog-line;
+    font-size: 0.88rem;
+    color: $blog-muted;
+}
+
+.post-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: $blog-ink;
+    img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+}
+
+.post-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    svg {
+        width: 15px; height: 15px;
+        fill: none; stroke: currentColor; stroke-width: 1.8;
+        stroke-linecap: round; stroke-linejoin: round;
+    }
+    b { font-weight: 600; color: $blog-ink; }
+    &[hidden] { display: none; }
+}
+
+.post-other-lang {
+    margin-left: auto;
+    padding: 0.22rem 0.75rem;
+    border: 1px solid #cfd6df;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: $blog-navy;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    &:hover { background: $blog-wash; border-color: $blog-navy; color: $blog-navy; }
+}
+
+// Body typography.
+.post-body {
+    margin-top: 2.2rem;
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: #26313d;
+
+    > * + * { margin-top: 1.15em; }
+
+    h2 {
+        position: relative;
+        margin-top: 2.6em;
+        padding-top: 0.2em;
+        font-family: 'Google Sans', 'Noto Sans', sans-serif;
+        font-size: 1.62rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: $blog-ink;
+        &::before {
+            content: "";
+            display: block;
+            width: 2.2rem;
+            height: 3px;
+            margin-bottom: 0.7rem;
+            border-radius: 2px;
+            background: $blog-teal;
+        }
+    }
+
+    h3 {
+        margin-top: 2em;
+        font-family: 'Google Sans', 'Noto Sans', sans-serif;
+        font-size: 1.22rem;
+        font-weight: 700;
+        line-height: 1.4;
+        color: $blog-navy;
+    }
+
+    h2 + *, h3 + * { margin-top: 0.7em; }
+
+    a {
+        color: $blog-navy;
+        text-decoration: underline;
+        text-decoration-color: rgba(30, 58, 95, 0.3);
+        text-underline-offset: 3px;
+        &:hover { color: $blog-teal; text-decoration-color: currentColor; }
+    }
+
+    strong { font-weight: 700; color: $blog-ink; }
+    em { font-style: italic; }
+
+    ul, ol { padding-left: 1.4em; }
+    ul { list-style: disc; }
+    ol { list-style: decimal; }
+    li + li { margin-top: 0.45em; }
+    li::marker { color: $blog-teal; font-weight: 600; }
+
+    hr {
+        height: auto;
+        margin: 2.6em auto;
+        border: 0;
+        background: none;
+        text-align: center;
+        &::before { content: "· · ·"; letter-spacing: 0.6em; color: #aab3bf; }
+    }
+
+    code {
+        padding: 0.1em 0.35em;
+        border-radius: 4px;
+        background: #f1f4f8;
+        font-size: 0.9em;
+        color: $blog-navy;
+    }
+
+    blockquote {
+        padding: 0.2em 0 0.2em 1.2em;
+        border-left: 3px solid $blog-navy;
+        color: #3d4957;
+        background: none;
+    }
+}
+
+html:lang(zh) .post-body {
+    font-size: 1.06rem;
+    line-height: 1.92;
+    text-align: justify;
+    h2, h3 { text-align: left; }
+}
+
+// Lead paragraph.
+.post-body .post-lead { font-size: 1.16em; line-height: 1.75; color: $blog-ink; }
+
+// Era epigraph under a section heading (decade post).
+.post-body .post-epigraph {
+    margin-top: 0.4em;
+    font-family: 'Castoro', Georgia, serif;
+    font-style: italic;
+    font-size: 1.05em;
+    color: $blog-muted;
+    &::before { content: "— "; color: $blog-teal; }
+}
+
+html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: normal; }
+
+// Pull quote / closing line.
+.post-body .post-pull {
+    margin: 2.2em 0;
+    padding: 1.3em 1.5em;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f3f7fb, #eef6f8);
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 1.28em;
+    font-weight: 700;
+    line-height: 1.5;
+    color: $blog-navy;
+    text-align: left;
+}
+
+// Small labelled callout (e.g. a dated update).
+.post-body .post-note {
+    padding: 1.1em 1.3em;
+    border: 1px solid $blog-line;
+    border-left: 3px solid $blog-teal;
+    border-radius: 10px;
+    background: $blog-wash;
+    font-size: 0.96em;
+    > * + * { margin-top: 0.7em; }
+}
+
+.post-note-label {
+    display: block;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $blog-teal;
+}
+
+// Videos and figures.
+.post-body figure { margin-left: 0; margin-right: 0; }
+
+.post-media {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    background: #0f172a;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.25);
+}
+
+.post-body figcaption {
+    margin-top: 0.6em;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: $blog-muted;
+    text-align: left;
+}
+
+.post-fig { margin-top: 1.8em !important; margin-bottom: 1.8em; }
+
+// Demo grid: title band + 3 x 2 videos.
+.post-demos {
+    margin: 2em -2.5rem !important;
+    padding: 1.6rem 1.6rem 1.4rem;
+    border-radius: 18px;
+    background: #0f1a2b;
+    color: #c9d4e3;
+}
+
+.post-demos-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-bottom: 1.1rem;
+}
+
+.post-demos-title {
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.post-demos-sub {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: #8fa3bd;
+}
+
+.post-demos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem 0.9rem;
+}
+
+.post-demo {
+    margin: 0 !important;
+    .post-media { border-radius: 10px; box-shadow: none; background: #08101c; }
+    figcaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-top: 0.5rem !important;
+        font-size: 0.84rem;
+        color: #dbe4ef !important;
+    }
+}
+
+.post-tag {
+    flex: none;
+    padding: 0.08rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    background: rgba(70, 198, 217, 0.14);
+    color: #7fdcea;
+    &.is-sim { background: rgba(143, 180, 230, 0.16); color: #a9c6ee; }
+    &.is-hand { background: rgba(255, 255, 255, 0.1); color: #c9d4e3; }
+}
+
+// Four eras (decade post).
+.post-eras {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin: 2em 0 !important;
+    padding: 0;
+    list-style: none !important;
+    counter-reset: era;
+    li {
+        position: relative;
+        margin: 0 !important;
+        padding: 1rem 0.95rem 1.05rem;
+        border: 1px solid $blog-line;
+        border-radius: 12px;
+        background: #fff;
+        counter-increment: era;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: #4b5563;
+        text-align: left;
+        &::marker { content: none; }
+        &::before {
+            content: "0" counter(era);
+            position: absolute;
+            top: 0.55rem;
+            right: 0.75rem;
+            font-family: 'Google Sans', 'Noto Sans', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            line-height: 1;
+            color: transparent;
+            -webkit-text-stroke: 1.2px rgba(15, 23, 42, 0.2);
+        }
+    }
+    b {
+        display: block;
+        font-family: 'Google Sans', 'Noto Sans', sans-serif;
+        font-size: 1rem;
+        color: $blog-ink;
+    }
+    span.post-era-years {
+        display: block;
+        margin: 0.1rem 0 0.5rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        color: $blog-teal;
+    }
+}
+
+// Highlighted subheads in the closing section (decade post).
+.post-body h3.post-mark {
+    display: inline-block;
+    padding: 0.05em 0.45em;
+    border-radius: 4px;
+    background: linear-gradient(transparent 55%, rgba(14, 116, 144, 0.16) 55%);
+    color: $blog-ink;
+}
+
+// ── Post footer: origin, citation, pager ─────────────────────────────
+.post-foot { margin-top: 3.4rem; }
+
+.post-origin {
+    font-size: 0.88rem;
+    color: $blog-muted;
+    a { color: $blog-navy; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.post-cite {
+    margin-top: 1.6rem;
+    padding: 1.4rem 1.5rem 1.5rem;
+    border: 1px solid $blog-line;
+    border-radius: 14px;
+    background: $blog-wash;
+}
+
+.post-cite-title {
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $blog-ink;
+}
+
+.post-cite-note {
+    margin: 0.3rem 0 0.6rem;
+    font-size: 0.88rem;
+    color: $blog-muted;
+    .post-cite-box + & { margin-top: 1.2rem; }
+}
+
+.post-cite-box {
+    position: relative;
+    pre {
+        margin: 0;
+        padding: 1rem 1.1rem;
+        border: 1px solid $blog-line;
+        border-radius: 10px;
+        background: #fff;
+        font-size: 0.78rem;
+        line-height: 1.6;
+        color: #334155;
+        white-space: pre;
+        overflow-x: auto;
+    }
+}
+
+.post-cite-copy {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid #cfd6df;
+    border-radius: 6px;
+    background: #fff;
+    font: 600 0.75rem 'Google Sans', 'Noto Sans', sans-serif;
+    color: $blog-navy;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    &:hover { border-color: $blog-navy; }
+    &.is-done { background: $blog-teal; border-color: $blog-teal; color: #fff; }
+}
+
+.post-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+    margin-top: 2rem;
+}
+
+.post-pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.15rem 1.1rem;
+    border: 1px solid $blog-line;
+    border-radius: 12px;
+    color: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    &:hover {
+        border-color: rgba(30, 58, 95, 0.35);
+        box-shadow: 0 8px 22px -14px rgba(15, 23, 42, 0.35);
+        transform: translateY(-1px);
+        color: inherit;
+    }
+    &.is-next { text-align: right; }
+    &.is-all .post-pager-title { color: $blog-muted; font-weight: 600; }
+}
+
+.post-pager-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $blog-teal;
+}
+
+.post-pager-title {
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: $blog-ink;
+}
+
+// ── Mobile ───────────────────────────────────────────────────────────
+@media screen and (max-width: 900px) {
+    .post-demos { margin-left: 0 !important; margin-right: 0 !important; }
+}
+
+@media screen and (max-width: 768px) {
+    .blog-index { padding-top: 2.4rem; }
+    .blog-index-title { font-size: 2.3rem; }
+    .blog-item-link { grid-template-columns: 3.3rem 1fr; padding: 1.3rem 0.2rem 1.4rem; }
+    .blog-item-no { font-size: 2.3rem; }
+    .blog-item-arrow { display: none; }
+    .blog-item-title { font-size: 1.22rem; }
+
+    .post-page { padding-top: 2.2rem; }
+    .post-title { font-size: 1.95rem; }
+    .post-dek { font-size: 1.08rem; }
+    .post-other-lang { margin-left: 0; }
+    .post-body { font-size: 1.02rem; }
+    html:lang(zh) .post-body { font-size: 1.01rem; text-align: left; }
+    .post-body h2 { font-size: 1.38rem; }
+    .post-demos { padding: 1.1rem 0.9rem 1rem; border-radius: 14px; }
+    .post-demos-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem 0.6rem; }
+    .post-demo figcaption { flex-direction: column; align-items: flex-start; gap: 0.25rem; font-size: 0.78rem; }
+    .post-eras { grid-template-columns: repeat(2, 1fr); }
+    .post-pager { grid-template-columns: 1fr; }
+    .post-pager-link.is-next { text-align: left; }
+    .post-cite { padding: 1.1rem 1rem 1.2rem; }
+}

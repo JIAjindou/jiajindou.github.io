@@ -1,0 +1,11 @@
+{%- comment -%} Footer of the blog index and posts: the homepage's contact links, without the visitor globe. {%- endcomment -%}
+  <footer class="footer blog-footer">
+    <div class="container">
+      <div class="content footer-links has-text-centered">
+        <a href="mailto:{{ site.email }}" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a class="external-link" href="https://github.com/{{ site.github_username }}" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a class="external-link" href="https://scholar.google.com/citations?user={{ site.google_scholar }}" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+      </div>
+      <p class="blog-footer-note has-text-centered">&copy; {{ site.time | date: "%Y" }} {{ site.data.i18n[page.lang | default: "en"].brand }}</p>
+    </div>
+  </footer>

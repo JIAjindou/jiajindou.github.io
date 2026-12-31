@@ -1,0 +1,34 @@
+{%- comment -%}
+  <head> contents shared by the blog index (_layouts/blog.html) and posts
+  (_layouts/post.html). Params: title, description, en_url, zh_url, type
+  ("article" for posts), image (optional og:image path).
+{%- endcomment -%}
+  <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+  {% include visit-ping.html %}
+  {% include theme-init.html %}
+
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <title>{{ include.title }}</title>
+  <meta name="description" content="{{ include.description | strip_html | strip_newlines | escape }}">
+  <meta name="author" content="Jindou Jia">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ include.en_url }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}{{ include.zh_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ include.en_url }}">
+
+  {%- assign og_img = include.image | default: '/images/myphoto3.jpg' %}
+  <meta property="og:title" content="{{ include.title | escape }}">
+  <meta property="og:description" content="{{ include.description | strip_html | strip_newlines | escape }}">
+  <meta property="og:image" content="{{ og_img | absolute_url }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="{{ include.type | default: 'website' }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link href="{{ '/css/fonts.css' | relative_url }}" rel="stylesheet">
+  <link href="{{ '/css/academicons.min.css' | relative_url }}" rel="stylesheet">
+  <link href="{{ '/css/icons.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
+  <link href="{{ '/css/bulma.min.css' | relative_url }}" rel="stylesheet">
+  <link href="{{ '/css/index.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
+  <link rel="icon" href="{{ '/images/ICON.png' | relative_url }}" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/images/ICON.png' | relative_url }}">
+  <script src="{{ '/js/blog.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

@@ -53,6 +53,37 @@ theme: minima
 plugins:
   - jekyll-feed
 
+# Blog. Each post is two files with the same name, one per language:
+#   _blog/en/<slug>.md -> /blog/<slug>/      (English, the default)
+#   _blog/zh/<slug>.md -> /zh/blog/<slug>/   (Chinese)
+# Front matter: title, date (+ optional updated), summary; the slug also keys
+# the post's view counter (Worker /mv/view). Media go in blog/assets/<slug>/.
+collections:
+  blog:
+    output: true
+
+# Atom feed of the blog (both languages), linked from the blog index.
+feed:
+  collections:
+    blog:
+      path: "/feed/blog.xml"
+
+defaults:
+  - scope:
+      path: "_blog/en"
+      type: blog
+    values:
+      layout: post
+      lang: en
+      permalink: /blog/:name/
+  - scope:
+      path: "_blog/zh"
+      type: blog
+    values:
+      layout: post
+      lang: zh
+      permalink: /zh/blog/:name/
+
 sass:
   style: compact
 
