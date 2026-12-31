@@ -83,7 +83,8 @@ related_bib:
 当然，实验中我们也发现了很多问题。比如我们相当一部分时间其实花在了如何写好一个 Prompt 上；有些时候 Skydive 也并不靠谱，比如真机拧魔方依旧很难，尝试一下午我们也只成功转动了一层；对于一些高动态任务，Skydive 的响应速度依旧不够快，部分仿真实验还需要放慢时钟。
 
 <figure class="post-fig">
-  <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-cube.webp" src="/blog/assets/after-skydive/real-cube.mp4"></video>
+  <video class="post-media only-light" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-cube-light.webp" src="/blog/assets/after-skydive/real-cube-light.mp4"></video>
+  <video class="post-media only-dark" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-cube.webp" src="/blog/assets/after-skydive/real-cube.mp4"></video>
   <figcaption>真机拧魔方：尝试了一下午，只成功转动了一层。</figcaption>
 </figure>
 

@@ -348,7 +348,7 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
     width: 100%;
     height: auto;
     border-radius: 12px;
-    background: #0f172a;
+    background: #eef1f5;   // shows until the poster loads
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.25);
 }
 
@@ -362,13 +362,14 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
 
 .post-fig { margin-top: 1.8em !important; margin-bottom: 1.8em; }
 
-// Demo grid: title band + 3 x 2 videos.
+// Demo grid: title band + 3 x 2 videos. Light panel; dark mode in _dark.scss.
 .post-demos {
     margin: 2em -2.5rem !important;
     padding: 1.6rem 1.6rem 1.4rem;
+    border: 1px solid $blog-line;
     border-radius: 18px;
-    background: #0f1a2b;
-    color: #c9d4e3;
+    background: $blog-wash;
+    color: $blog-ink;
 }
 
 .post-demos-head {
@@ -384,13 +385,13 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
     font-family: 'Google Sans', 'Noto Sans', sans-serif;
     font-size: 1.12rem;
     font-weight: 700;
-    color: #fff;
+    color: $blog-ink;
 }
 
 .post-demos-sub {
     font-size: 0.8rem;
     letter-spacing: 0.04em;
-    color: #8fa3bd;
+    color: $blog-muted;
 }
 
 .post-demos-grid {
@@ -402,7 +403,7 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
 .post-demo {
     margin: 0 !important;
     // Real clips are 16:9, sim clips 3:2: crop all to 16:9 so captions line up.
-    .post-media { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; box-shadow: none; background: #08101c; }
+    .post-media { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; box-shadow: none; background: #e3e8ee; }
     figcaption {
         display: flex;
         align-items: center;
@@ -410,7 +411,7 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
         gap: 0.5rem;
         margin-top: 0.5rem !important;
         font-size: 0.84rem;
-        color: #dbe4ef !important;
+        color: $blog-ink !important;
     }
 }
 
@@ -422,11 +423,15 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
     font-weight: 600;
     letter-spacing: 0.03em;
     white-space: nowrap;
-    background: rgba(70, 198, 217, 0.14);
-    color: #7fdcea;
-    &.is-sim { background: rgba(143, 180, 230, 0.16); color: #a9c6ee; }
-    &.is-hand { background: rgba(255, 255, 255, 0.1); color: #c9d4e3; }
+    background: rgba(14, 116, 144, 0.1);
+    color: $blog-teal;
+    &.is-sim { background: rgba(30, 58, 95, 0.08); color: $blog-navy; }
+    &.is-hand { background: rgba(100, 116, 139, 0.12); color: #4b5563; }
 }
+
+// A video with a light and a dark cut (frame baked into the clip): only the
+// one for the current theme is shown, so only it loads and plays.
+.post-body .only-dark { display: none; }
 
 // Four eras (decade post).
 .post-eras {

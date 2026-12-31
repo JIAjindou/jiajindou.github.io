@@ -83,7 +83,8 @@ To be honest, these results left the students both excited and anxious. Zero-sho
 Of course, we also ran into plenty of problems. A lot of our time went into simply writing a good prompt. Skydive isn't always dependable, either. Turning a real Rubik's cube is still hard: we spent a whole afternoon on it and only managed to turn one layer. For fast-moving tasks, Skydive still can't react quickly enough, and in some simulations we had to slow the clock down.
 
 <figure class="post-fig">
-  <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-cube.webp" src="/blog/assets/after-skydive/real-cube.mp4"></video>
+  <video class="post-media only-light" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-cube-light.webp" src="/blog/assets/after-skydive/real-cube-light.mp4"></video>
+  <video class="post-media only-dark" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-cube.webp" src="/blog/assets/after-skydive/real-cube.mp4"></video>
   <figcaption>Real Rubik's cube: a whole afternoon of trying, and one layer turned.</figcaption>
 </figure>
 
