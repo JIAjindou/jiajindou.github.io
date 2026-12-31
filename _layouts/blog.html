@@ -1,7 +1,8 @@
 {%- comment -%}
   Blog index, used by blog/index.html (English) and zh/blog/index.html
-  (Chinese, front matter lang: zh). Lists this language's posts, newest first;
-  js/blog.js fills in the view counts from the Worker (/mv/views).
+  (Chinese, front matter lang: zh). Lists this language's posts, newest first,
+  with RedNote views (front matter origin.views) and blog views, which
+  js/blog.js fills in from the Worker (/mv/views).
 {%- endcomment -%}
 {%- assign lang = page.lang | default: "en" -%}
 {%- assign t = site.data.i18n[lang] -%}
@@ -34,8 +35,10 @@
           <span class="blog-item-main">
             <span class="blog-item-meta">
               <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: t.blog_date }}</time>
-              {%- assign vbase = p.views_base | default: 0 %}
-              <span class="blog-item-views" data-slug="{{ p.slug }}" data-base="{{ vbase }}"{% unless vbase > 0 %} hidden{% endunless %}>· <b>{{ vbase }}</b> {{ t.blog_views }}</span>
+              {%- if p.origin.views %}
+              <span>· {{ t.blog_origin_site }} {% include num.html n=p.origin.views %}</span>
+              {%- endif %}
+              <span class="blog-item-views" data-slug="{{ p.slug }}" hidden>· {{ t.blog_heading }} <b></b></span>
             </span>
             <span class="blog-item-title">{{ p.title }}</span>
             {%- if p.summary %}

@@ -2,10 +2,11 @@
 title: "A Dozen Years of Robotics, Through My Eyes"
 date: 2026-12-09 15:41:00 +0800
 summary: "Hand-tuned control, then perception, then scaling, then AI agents: four big shifts in how we build robot brains, and where I think we should go next."
-views_base: 5352   # RedNote views when the post moved here (2026-12-31)
+released: 2026-12-31
 origin:
   url: "https://www.xiaohongshu.com/user/profile/627630ff0000000021029888/6b19061000000000040272ba?xsec_token=ABpSCbAUT74cJqehHeLEifj5KH6l5xmV-jCiP7FsO1Bys=&xsec_source=pc_user"
   date: 2026-12-09
+  views: 5352   # RedNote views when the post moved here
 ---
 
 <p class="post-lead">Over the past dozen or so years, the way we build robot "brains" has shifted roughly four times. First we hand-built the control systems. Then vision entered the loop. Then came end-to-end learning on top of big models. And most recently, we've started letting general-purpose AI models give robots their orders directly. My research career caught the tail end of the first era and then lived through the other three. I've wanted to trace this path properly for a while, and to work out which road to take next.</p>

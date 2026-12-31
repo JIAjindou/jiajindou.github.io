@@ -2,10 +2,11 @@
 title: "我眼中机器人发展的十几年"
 date: 2026-12-09 15:41:00 +0800
 summary: "从手搓控制、视觉感知、Scaling 到 Agent：机器人算法重心的四次迁移，以及接下来该往哪里走。"
-views_base: 5352   # RedNote views when the post moved here (2026-12-31)
+released: 2026-12-31
 origin:
   url: "https://www.xiaohongshu.com/user/profile/627630ff0000000021029888/6b19061000000000040272ba?xsec_token=ABpSCbAUT74cJqehHeLEifj5KH6l5xmV-jCiP7FsO1Bys=&xsec_source=pc_user"
   date: 2026-12-09
+  views: 5352   # RedNote views when the post moved here
 ---
 
 <p class="post-lead">过去十几年，机器人算法的重心大致经历了四次迁移，从手搓控制系统，到视觉感知进入闭环，再到依托大模型的端到端学习，以及最近让通用大模型直接指挥机器人。我的研究生涯刚好赶上了手搓阶段的末班车，随后又依次经历了后面三个阶段。最近一直想把这条脉络好好捋一遍，也顺便想清楚，接下来到底该沿着哪个路线继续前行。</p>

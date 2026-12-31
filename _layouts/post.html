@@ -2,9 +2,10 @@
   One blog post. A post is two files with the same name, _blog/en/<slug>.md
   and _blog/zh/<slug>.md (see _config.yml); the nav pill and the link in the
   header switch between them. Front matter: title, date, optional updated,
-  summary, optional origin (first published elsewhere: url + date),
-  views_base (views it already had there; the page shows base + reads here)
-  and related_bib (extra BibTeX, e.g. the paper behind the post).
+  summary, optional released (date it went up on this blog, if later than
+  date), optional origin (first published elsewhere: url, date, views there)
+  and related_bib (extra BibTeX, e.g. the paper behind the post). Under the
+  meta line, one row per place: RedNote date + views, Blog date + views.
   js/blog.js counts the read (Worker /mv/view), plays videos while they are on
   screen and copies BibTeX.
 {%- endcomment -%}
@@ -43,8 +44,6 @@
       <header class="post-head">
         <div class="post-kicker">
           <a href="{{ t.blog_url | relative_url }}">{{ t.blog_heading }}</a>
-          <span aria-hidden="true">/</span>
-          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: t.blog_date }}</time>
         </div>
         <h1 class="post-title">{{ page.title }}</h1>
         {%- if page.summary %}
@@ -65,13 +64,26 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
             {{ read_min }} {{ t.blog_min_read }}
           </span>
-          {%- assign vbase = page.views_base | default: 0 %}
-          <span class="post-meta-item post-views" data-slug="{{ page.slug }}" data-base="{{ vbase }}"{% unless vbase > 0 %} hidden{% endunless %}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
-            <b>{{ vbase }}</b> {{ t.blog_views }}
-          </span>
           <a class="post-other-lang" href="{{ alt_url | relative_url }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}">{{ t.blog_other_lang }}</a>
         </div>
+        {%- assign released = page.released | default: page.date %}
+        {%- capture eye %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>{% endcapture %}
+        <dl class="post-stats">
+          {%- if page.origin %}
+          <div class="post-stat">
+            <dt><a href="{{ page.origin.url }}" target="_blank" rel="noopener">{{ t.blog_origin_site }}</a></dt>
+            <dd><time datetime="{{ page.origin.date | date_to_xmlschema }}">{{ page.origin.date | date: t.blog_date }}</time></dd>
+            {%- if page.origin.views %}
+            <dd class="post-stat-views" title="{{ t.blog_views }}">{{ eye }}{% include num.html n=page.origin.views %}</dd>
+            {%- endif %}
+          </div>
+          {%- endif %}
+          <div class="post-stat">
+            <dt>{{ t.blog_heading }}</dt>
+            <dd><time datetime="{{ released | date_to_xmlschema }}">{{ released | date: t.blog_date }}</time></dd>
+            <dd class="post-stat-views post-views" data-slug="{{ page.slug }}" title="{{ t.blog_views }}" hidden>{{ eye }}<b></b></dd>
+          </div>
+        </dl>
       </header>
 
       <div class="post-body">
@@ -79,12 +91,6 @@
       </div>
 
       <footer class="post-foot">
-        {%- if page.origin %}
-        <p class="post-origin">
-          {{ t.blog_origin }} <a href="{{ page.origin.url }}" target="_blank" rel="noopener">{{ t.blog_origin_site }}</a>{% if page.origin.date %}, {{ page.origin.date | date: t.blog_date }}{% endif %}.
-        </p>
-        {%- endif %}
-
         <section class="post-cite" aria-label="{{ t.blog_cite }}">
           <h2 class="post-cite-title">{{ t.blog_cite }}</h2>
           <p class="post-cite-note">{{ t.blog_cite_note }}</p>

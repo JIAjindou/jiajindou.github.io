@@ -326,6 +326,9 @@ html[data-theme="dark"] {
     .blog-item-no { -webkit-text-stroke-color: rgba(195, 207, 223, 0.28); }
     .blog-item-link:hover .blog-item-no { -webkit-text-stroke-color: rgba(70, 198, 217, 0.6); }
     .post-meta-item b { color: var(--d-strong); }
+    .post-stats { border-color: var(--d-border); color: var(--d-muted); }
+    .post-stat dt, .post-stat-views b { color: var(--d-strong); }
+    .post-stat dt a:hover { color: var(--d-accent); }
     .post-other-lang { border-color: var(--d-border); color: var(--d-accent); }
     .post-other-lang:hover { background: var(--d-surface); border-color: var(--d-accent); }
 

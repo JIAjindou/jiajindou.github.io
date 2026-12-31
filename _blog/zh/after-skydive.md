@@ -4,10 +4,11 @@ date: 2026-12-20 15:54:00 +0800
 updated: 2026-12-22
 summary: "用 Skydive 零样本操控机器人的几个实验，以及我眼中接下来真正值得解决的问题。"
 image: /blog/assets/after-skydive/real-cups.webp
-views_base: 9334   # RedNote views when the post moved here (2026-12-31)
+released: 2026-12-31
 origin:
   url: "https://www.xiaohongshu.com/user/profile/627630ff0000000021029888/6b2789bf0000000004018029?xsec_token=ABlpSqoE_6Gg4vATjc5cIJNcE0o6hL8melg8Icmr3ECSU=&xsec_source=pc_user"
   date: 2026-12-20
+  views: 9334   # RedNote views when the post moved here
 related_bib:
   - label: "文中提到的 SuperServo 技术报告："
     bib: |
