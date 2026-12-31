@@ -41,7 +41,7 @@
   <link href="{{ '/css/bulma.min.css' | relative_url }}" rel="stylesheet">
   <link href="{{ '/css/cv.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
 
-  <link rel="icon" href="{{ '/images/ICON.png' | relative_url }}" type="image/png">
+  {% include favicon.html %}
 
   {% if site.goatcounter %}
   <!-- GoatCounter privacy-friendly analytics -->
