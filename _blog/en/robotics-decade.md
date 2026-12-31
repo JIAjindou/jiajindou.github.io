@@ -2,6 +2,7 @@
 title: "A Dozen Years of Robotics, Through My Eyes"
 date: 2026-12-09 15:41:00 +0800
 summary: "Hand-tuned control, then perception, then scaling, then AI agents: four big shifts in how we build robot brains, and where I think we should go next."
+views_base: 5352   # RedNote views when the post moved here (2026-12-31)
 origin:
   url: "https://www.xiaohongshu.com/user/profile/627630ff0000000021029888/6b19061000000000040272ba?xsec_token=ABpSCbAUT74cJqehHeLEifj5KH6l5xmV-jCiP7FsO1Bys=&xsec_source=pc_user"
   date: 2026-12-09

@@ -4,6 +4,7 @@ date: 2026-12-20 15:54:00 +0800
 updated: 2026-12-22
 summary: "We let Skydive drive real robots with zero training. Here is what we saw, and the problems I think are still worth working on."
 image: /blog/assets/after-skydive/real-cups.webp
+views_base: 9334   # RedNote views when the post moved here (2026-12-31)
 origin:
   url: "https://www.xiaohongshu.com/user/profile/627630ff0000000021029888/6b2789bf0000000004018029?xsec_token=ABlpSqoE_6Gg4vATjc5cIJNcE0o6hL8melg8Icmr3ECSU=&xsec_source=pc_user"
   date: 2026-12-20

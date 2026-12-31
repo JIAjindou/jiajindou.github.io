@@ -2,8 +2,9 @@
   One blog post. A post is two files with the same name, _blog/en/<slug>.md
   and _blog/zh/<slug>.md (see _config.yml); the nav pill and the link in the
   header switch between them. Front matter: title, date, optional updated,
-  summary, optional origin (first published elsewhere: url + date) and
-  related_bib (extra BibTeX, e.g. the paper behind the post).
+  summary, optional origin (first published elsewhere: url + date),
+  views_base (views it already had there; the page shows base + reads here)
+  and related_bib (extra BibTeX, e.g. the paper behind the post).
   js/blog.js counts the read (Worker /mv/view), plays videos while they are on
   screen and copies BibTeX.
 {%- endcomment -%}
@@ -64,9 +65,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
             {{ read_min }} {{ t.blog_min_read }}
           </span>
-          <span class="post-meta-item post-views" data-slug="{{ page.slug }}" hidden>
+          {%- assign vbase = page.views_base | default: 0 %}
+          <span class="post-meta-item post-views" data-slug="{{ page.slug }}" data-base="{{ vbase }}"{% if vbase > 0 %} title="{{ t.blog_views_base | replace: '{n}', vbase }}"{% else %} hidden{% endif %}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
-            <b></b> {{ t.blog_views }}
+            <b>{{ vbase }}</b> {{ t.blog_views }}
           </span>
           <a class="post-other-lang" href="{{ alt_url | relative_url }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}">{{ t.blog_other_lang }}</a>
         </div>

@@ -34,7 +34,8 @@
           <span class="blog-item-main">
             <span class="blog-item-meta">
               <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: t.blog_date }}</time>
-              <span class="blog-item-views" data-slug="{{ p.slug }}" hidden>· <b></b> {{ t.blog_views }}</span>
+              {%- assign vbase = p.views_base | default: 0 %}
+              <span class="blog-item-views" data-slug="{{ p.slug }}" data-base="{{ vbase }}"{% unless vbase > 0 %} hidden{% endunless %}>· <b>{{ vbase }}</b> {{ t.blog_views }}</span>
             </span>
             <span class="blog-item-title">{{ p.title }}</span>
             {%- if p.summary %}

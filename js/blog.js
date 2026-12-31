@@ -4,9 +4,10 @@
 // - fills the view counts on the index (/mv/views);
 // - plays a post's videos only while they are on screen;
 // - copies BibTeX blocks.
-// Counts stay hidden if the Worker does not answer (e.g. before /view exists).
+// Posts with views_base show that number even if the Worker does not answer;
+// others stay hidden until it does.
 (function () {
-  var base = window.VISITOR_WORKER_URL;
+  var api = window.VISITOR_WORKER_URL;
 
   function fmt(n) {
     return Number(n).toLocaleString(document.documentElement.lang || 'en');
@@ -19,6 +20,12 @@
     el.hidden = false;
   }
 
+  // Views a post already had elsewhere (front matter views_base, e.g. on
+  // RedNote); the page shows base + reads counted here.
+  function base(el) {
+    return parseInt(el.getAttribute('data-base'), 10) || 0;
+  }
+
   function get(url, opts) {
     return fetch(url, opts).then(function (r) {
       if (!r.ok) throw new Error(r.status);
@@ -28,27 +35,32 @@
 
   // ── Post page: count this read, then show the total ──────────────────
   var postViews = document.querySelector('.post-views');
-  if (base && postViews) {
+  if (api && postViews) {
     var slug = postViews.getAttribute('data-slug');
     var key = 'mv_view:' + slug;
     var counted = false, owner = false;
     try { counted = !!sessionStorage.getItem(key); } catch (e) {}
     try { owner = !!localStorage.getItem('mv_owner'); } catch (e) {}
     var post = !counted && !owner;
-    get(base + '/view?p=' + encodeURIComponent(slug), { method: post ? 'POST' : 'GET' })
+    var b0 = base(postViews);
+    if (b0) show(postViews, b0);
+    get(api + '/view?p=' + encodeURIComponent(slug), { method: post ? 'POST' : 'GET' })
       .then(function (d) {
         if (post) { try { sessionStorage.setItem(key, '1'); } catch (e) {} }
-        show(postViews, d.n);
+        show(postViews, b0 + (d.n || 0));
       })
       .catch(function () {});
   }
 
   // ── Index: one request for every post's count ────────────────────────
   var items = document.querySelectorAll('.blog-item-views');
-  if (base && items.length) {
-    get(base + '/views').then(function (d) {
+  if (items.length) {
+    Array.prototype.forEach.call(items, function (el) { if (base(el)) show(el, base(el)); });
+  }
+  if (api && items.length) {
+    get(api + '/views').then(function (d) {
       Array.prototype.forEach.call(items, function (el) {
-        var n = d[el.getAttribute('data-slug')];
+        var n = base(el) + (d[el.getAttribute('data-slug')] || 0);
         if (n) show(el, n);
       });
     }).catch(function () {});
