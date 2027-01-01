@@ -405,6 +405,15 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
 }
 
 .post-fig { margin-top: 1.8em !important; margin-bottom: 1.8em; }
+// The wall of all tasks: its label is a headline above the picture.
+.post-body .post-fig.is-wall figcaption {
+    margin: 0 0 0.6em;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: $blog-teal;
+}
 
 // Demo grid: title band + 3 x 2 videos. Light panel; dark mode in _dark.scss.
 .post-demos {

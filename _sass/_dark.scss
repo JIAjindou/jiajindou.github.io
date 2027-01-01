@@ -350,6 +350,7 @@ html[data-theme="dark"] {
     .post-note-label, .post-pager-label { color: var(--d-teal); }
     .post-body h3.post-mark { background: linear-gradient(transparent 55%, rgba(70, 198, 217, 0.22) 55%); }
     .post-body figcaption { color: var(--d-muted); }
+    .post-body .post-fig.is-wall figcaption { color: var(--d-teal); }
     .post-media { box-shadow: none; background: #0b1220; }
     .post-demos { background: #0f1a2b; border-color: var(--d-border); color: #c9d4e3; }
     .post-demos-title { color: #fff; }
