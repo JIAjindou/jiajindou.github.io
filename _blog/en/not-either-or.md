@@ -52,7 +52,7 @@ As always, results first. Every experiment below runs on the same system. Everyt
       <figcaption>Drive a screw <span class="post-tag is-sim">1× excerpt</span></figcaption>
     </figure>
   </div>
-  <p class="post-demos-group">Toss, plait, write, lift</p>
+  <p class="post-demos-group">Toss, plait, write, topple</p>
   <div class="post-demos-grid">
     <figure class="post-demo">
       <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/toss.webp" src="/blog/assets/not-either-or/toss.mp4"></video>
@@ -67,8 +67,8 @@ As always, results first. Every experiment below runs on the same system. Everyt
       <figcaption>Write with a brush <span class="post-tag is-sim">1×</span></figcaption>
     </figure>
     <figure class="post-demo">
-      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/pot.webp" src="/blog/assets/not-either-or/pot.mp4"></video>
-      <figcaption>Lift a pot <span class="post-tag is-sim">1×</span></figcaption>
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/domino.webp" src="/blog/assets/not-either-or/domino.mp4"></video>
+      <figcaption>Topple dominoes <span class="post-tag is-sim">1×</span></figcaption>
     </figure>
   </div>
   <p class="post-demos-group">Pick and place</p>
@@ -113,7 +113,7 @@ As always, results first. Every experiment below runs on the same system. Everyt
 
 <figure class="post-fig is-wall">
   <figcaption>100 tasks</figcaption>
-  <video class="post-media" data-autoplay muted loop playsinline preload="none" width="1280" height="916" poster="/blog/assets/not-either-or/all-100.webp" src="/blog/assets/not-either-or/all-100.mp4"></video>
+  <video class="post-media" data-autoplay muted loop playsinline preload="none" width="1280" height="916" poster="/blog/assets/not-either-or/all-100-2.webp" src="/blog/assets/not-either-or/all-100-2.mp4"></video>
 </figure>
 
 Embodied AI has always wanted robots that **generalize well, work fast, and succeed most of the time**. At the end of 2026, the hottest topic in our circle was probably "who is going to eat whom." On one side, Claude and GPT keep getting better, and the planning that small models used to do is being taken away bit by bit. On the other side, AI writes better and better code, and some people found that simply generating code on the fly can control a robot quite well. And in classical planning and control, many people feel that new opportunities have opened up again. We went back and forth in these debates too, trying to catch a glimpse of where things are heading. In the end we thought: why not pick something hard enough, and look for the route that really works?
@@ -171,17 +171,26 @@ I do have one honest feeling to share, though. The research process was not beau
 
 At the beginning, the curve does not go straight down. Each time we met a completely different kind of skill, it jumped again. Every time we did change it, we re-ran the hard old tasks to avoid catastrophic forgetting. Perhaps thanks to a well-structured API, we rarely saw the kind of forgetting that neural networks have. Seen this way, it is also a form of continual learning, except that what it learned is written in lines of code we can read. The interpretability problem that many people care about seems to get solved along the way.
 
-On hard tasks, the LLM often doesn't succeed right away either. But let it remember how it failed, let it keep trying, and it learns quickly. The one I remember best is picking up a bolt lying flat and standing it on its head. The thin shaft lay against the table, and the fingers just couldn't get a firm hold. The model started over 9 times by its own choice, changing fingers, angles, and force, and finally thought of using both hands together. It worked. Nobody told it what to do at any point.
+On hard tasks, the LLM often doesn't succeed right away either. But let it remember how it failed, let it keep trying, and it learns quickly. The one I remember best is picking up a bolt lying flat and standing it on its head. The thin shaft lay against the table, and the fingers just couldn't get a firm hold. The model started over 9 times by its own choice, changing fingers, angles, and force, and finally thought of using both hands together. It worked. Nobody told it what to do at any point. With that experience, it can sometimes succeed on the very first try in a new layout.
 
-<figure class="post-fig">
-  <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/not-either-or/bolt.webp" src="/blog/assets/not-either-or/bolt.mp4"></video>
-</figure>
+<div class="post-demos is-two">
+  <div class="post-demos-grid">
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/not-either-or/bolt-a.webp" src="/blog/assets/not-either-or/bolt-a.mp4"></video>
+      <figcaption>New layout 1, first try <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/not-either-or/bolt-b.webp" src="/blog/assets/not-either-or/bolt-b.mp4"></video>
+      <figcaption>New layout 2, first try <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+  </div>
+</div>
 
-**2. Structure: good or bad?** In the past few years, most people believed in the bitter lesson: bring in physical priors or structure, and sooner or later they will hold back generality. We also said in an earlier post that VLA/WAM learning should be very restrained about adding priors. Now some people are starting to see it differently. Maybe structured methods failed to be general not because structure is wrong, but because people have limited time and energy, and could never finish writing it all. Looked at another way, a neural network is also an abstract summary of all kinds of structures.
+**2. Structure: good or bad?** In the past few years, most people believed in the [bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html): bring in physical priors or structure, and sooner or later they will hold back generality. We also said in an earlier post that VLA/WAM learning should be very restrained about adding priors. Now some people are starting to see it differently. Maybe structured methods failed to be general not because structure is wrong, but because people have limited time and energy, and could never finish writing it all. Looked at another way, a neural network is also an abstract summary of all kinds of structures.
 
 Years ago, the believers in scaling worked hard to convince traditional researchers that with enough data and size, things would become general. Now it seems to have turned around: scale up the structure, and it may become general too. Of course, this is only an early trend for now. How it turns out, we will have to wait and see. Perhaps the two sides were never opposed. They just need to lend each other a hand at the right moment.
 
-**3. How this differs from Heuristic Learning.** HL has been getting a lot of attention these days, and it is not quite what we do. In HL, a large model writes a piece of code that completes the task, and once the code is written, the model steps away. The results are truly impressive, and we learned a lot from them. But the demos we have seen so far mostly target one specific task. Code for spinning a pen can't easily be reused to spin a ball or a block. For HL to become general, it has to bet that future models can write code for any task within seconds.
+**3. How this differs from Heuristic Learning.** [HL](https://trinkle23897.github.io/beating-neural-nets/) has been getting a lot of attention these days, and it is not quite what we do. In HL, a large model writes a piece of code that completes the task, and once the code is written, the model steps away. The results are truly impressive, and we learned a lot from them. But the demos we have seen so far mostly target one specific task. Code for spinning a pen can't easily be reused to spin a ball or a block. For HL to become general, it has to bet that future models can write code for any task within seconds.
 
 Our view is that having a large model plan discrete, readable spatial goals within seconds should be easier than having it write a whole program within seconds, and more forgiving too. If a goal is off by a few millimeters, the lower layer can still cover for it. If one symbol in the code is wrong, the robot may simply fly off. To put it simply: one way is to have the model build a new car from scratch every time. The other is to build a good car first, and then let the model just hold the steering wheel.
 

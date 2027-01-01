@@ -52,7 +52,7 @@ related_bib:
       <figcaption>拧螺丝 <span class="post-tag is-sim">节选 1×</span></figcaption>
     </figure>
   </div>
-  <p class="post-demos-group">抛接、编绳、写字、端锅</p>
+  <p class="post-demos-group">抛接、编绳、写字、推牌</p>
   <div class="post-demos-grid">
     <figure class="post-demo">
       <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/toss.webp" src="/blog/assets/not-either-or/toss.mp4"></video>
@@ -67,8 +67,8 @@ related_bib:
       <figcaption>写毛笔字 <span class="post-tag is-sim">1×</span></figcaption>
     </figure>
     <figure class="post-demo">
-      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/pot.webp" src="/blog/assets/not-either-or/pot.mp4"></video>
-      <figcaption>双手端锅 <span class="post-tag is-sim">1×</span></figcaption>
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/domino.webp" src="/blog/assets/not-either-or/domino.mp4"></video>
+      <figcaption>推多米诺 <span class="post-tag is-sim">1×</span></figcaption>
     </figure>
   </div>
   <p class="post-demos-group">抓取和摆放</p>
@@ -113,7 +113,7 @@ related_bib:
 
 <figure class="post-fig is-wall">
   <figcaption>100 个 tasks</figcaption>
-  <video class="post-media" data-autoplay muted loop playsinline preload="none" width="1280" height="916" poster="/blog/assets/not-either-or/all-100.webp" src="/blog/assets/not-either-or/all-100.mp4"></video>
+  <video class="post-media" data-autoplay muted loop playsinline preload="none" width="1280" height="916" poster="/blog/assets/not-either-or/all-100-2.webp" src="/blog/assets/not-either-or/all-100-2.mp4"></video>
 </figure>
 
 实现具有**高泛化、高效率以及高成功率**的机器人作业一直是具身智能的目标。2026 年末，具身智能圈里讨论最热闹的一个话题，大概就是谁会吃掉谁。一方面Claude/GPT模型一代代更新，小模型原来负责的 plan，正在被一点点拿走；另一方面AI 写 code 越来越强，有人发现直接实时生成code控制机器人效果也不错。至于传统规控，也有一批人发现好像又多了很多机会。我们自己也在这些讨论里摇摆过，尝试捕捉到一些未来的发展趋势。后来想想，不如找一件足够难的事，寻找真正有效的路线。
@@ -171,17 +171,26 @@ SuperServo 这种分层结构有几个好处：
 
 这条曲线刚开始并不是一路往下的。每碰到一种完全不同的技能动作，它都会再跳一下。每改一次底层，我们都会把难的老任务重新跑一遍，避免Catastrophic forgetting。感觉得益于良好结构化的API，Catastrophic forgetting现象很少像神经网络那样会出现。这样看，它也算一种 continual learning，只是学到的东西，写在了一行行看得懂的代码里。不少人关注的可解释性的问题好像这么顺带被解决的。
 
-碰到难的任务，LLM 往往也不会一下就成功。但只要让它记着前面是怎么失败的，继续试，它很快就能学到东西。印象最深的是把一颗平躺的螺栓拿起来倒立。细杆贴着桌面，手指根本捏不牢。它自己推倒重来了 9 次，换手指、换角度、换力度，最后想到用两只手配合，做成了。整个过程没有人告诉它该怎么办。
+碰到难的任务，LLM 往往也不会一下就成功。但只要让它记着前面是怎么失败的，继续试，它很快就能学到东西。印象最深的是把一颗平躺的螺栓拿起来倒立。细杆贴着桌面，手指根本捏不牢。它自己推倒重来了 9 次，换手指、换角度、换力度，最后想到用两只手配合，做成了。整个过程没有人告诉它该怎么办。有了这次经验，换了新布局以后，有时直接可以一次成功。
 
-<figure class="post-fig">
-  <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/not-either-or/bolt.webp" src="/blog/assets/not-either-or/bolt.mp4"></video>
-</figure>
+<div class="post-demos is-two">
+  <div class="post-demos-grid">
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/not-either-or/bolt-a.webp" src="/blog/assets/not-either-or/bolt-a.mp4"></video>
+      <figcaption>新布局 1，一次成功 <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/not-either-or/bolt-b.webp" src="/blog/assets/not-either-or/bolt-b.mp4"></video>
+      <figcaption>新布局 2，一次成功 <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+  </div>
+</div>
 
-**2. 结构化，到底是好是坏？** 过去几年，大家普遍信奉 bitter lesson，觉得引入物理先验、引入结构，迟早会约束住 general 的性能。我们在之前的 blog 里也说过，VLA/WAM学习过程重先验要引入得足够克制。现在部分人观念开始有所转变。以前结构化的方法做不到 general，也许错不在结构，只是人的精力、智力太有限，写不完。换个角度想，毕竟神经网络也是各种structures的抽象总结的一种方式。
+**2. 结构化，到底是好是坏？** 过去几年，大家普遍信奉 [bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)，觉得引入物理先验、引入结构，迟早会约束住 general 的性能。我们在之前的 blog 里也说过，VLA/WAM学习过程重先验要引入得足够克制。现在部分人观念开始有所转变。以前结构化的方法做不到 general，也许错不在结构，只是人的精力、智力太有限，写不完。换个角度想，毕竟神经网络也是各种structures的抽象总结的一种方式。
 
 很多年前，scaling 的推崇者努力向传统学者证明，只要数据和规模上去，就能 general。现在好像又反过来了，结构的规模上去，也有可能 general。当然这也是目前初步趋势，后面发展成啥样还得拭目以待。也许大家从来都不是互斥的，只是在合适的时候，需要互相借一把力。
 
-**3. 与Heuristic Learning 的不同。** 这几天火起来的 HL，和我们的做法不太一样。HL 是让大模型写出一份完成任务的 code，写完之后，大模型就不再插手。效果确实惊艳，我们也很受启发。只是目前看到的 demo，基本都针对某一个具体任务，一份转笔的 code，很难直接拿去转球、转木块。HL 想要走向 general，押注的是未来大模型可以秒级写出任意任务的 code。
+**3. 与Heuristic Learning 的不同。** 这几天火起来的 [HL](https://trinkle23897.github.io/beating-neural-nets/)，和我们的做法不太一样。HL 是让大模型写出一份完成任务的 code，写完之后，大模型就不再插手。效果确实惊艳，我们也很受启发。只是目前看到的 demo，基本都针对某一个具体任务，一份转笔的 code，很难直接拿去转球、转木块。HL 想要走向 general，押注的是未来大模型可以秒级写出任意任务的 code。
 
 我们的看法是，让大模型秒级 plan 出离散可解释的空间目标，应该比秒级写出整份 code 更容易，容错率也更高。目标点错了几毫米，底层还能帮忙兜一把；code 里错了一个符号，可能就直接飞了。打个比方，一条路是每次都让大模型从头造一辆车，另一条路是先把车造好，之后只让它握方向盘。
 
