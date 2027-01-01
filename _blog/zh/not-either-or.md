@@ -5,7 +5,7 @@ image: /blog/assets/not-either-or/toss.webp
 byline: "Jindou Jia"
 author_image: /blog/assets/not-either-or/jindou-jia.webp
 coauthor:
-  name: "Jianfei Yang · NTU MARS Lab"
+  name: "Jianfei Yang"
   image: /blog/assets/not-either-or/jianfei-yang.webp
 cite_author: "Jia, Jindou and Yang, Jianfei"
 related_bib:
