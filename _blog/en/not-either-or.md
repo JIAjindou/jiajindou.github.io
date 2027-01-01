@@ -29,7 +29,7 @@ As always, results first. Every experiment below runs on the same system. Everyt
     <span class="post-demos-title">One system. Fully zero-shot. Real speed.</span>
     <span class="post-demos-sub">Simulation</span>
   </div>
-  <p class="post-demos-group">Turning</p>
+  <p class="post-demos-group">Turning and screwing</p>
   <div class="post-demos-grid">
     <figure class="post-demo">
       <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/face.webp" src="/blog/assets/not-either-or/face.mp4"></video>
@@ -48,7 +48,7 @@ As always, results first. Every experiment below runs on the same system. Everyt
       <figcaption>Drive a screw <span class="post-tag is-sim">1× excerpt</span></figcaption>
     </figure>
   </div>
-  <p class="post-demos-group">Fine work and two hands</p>
+  <p class="post-demos-group">Toss, plait, write, lift</p>
   <div class="post-demos-grid">
     <figure class="post-demo">
       <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/toss.webp" src="/blog/assets/not-either-or/toss.mp4"></video>
@@ -67,7 +67,7 @@ As always, results first. Every experiment below runs on the same system. Everyt
       <figcaption>Lift a pot <span class="post-tag is-sim">1×</span></figcaption>
     </figure>
   </div>
-  <p class="post-demos-group">Everyday</p>
+  <p class="post-demos-group">Pick and place</p>
   <div class="post-demos-grid">
     <figure class="post-demo">
       <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/block.webp" src="/blog/assets/not-either-or/block.mp4"></video>
@@ -86,7 +86,7 @@ As always, results first. Every experiment below runs on the same system. Everyt
       <figcaption>Apple in a bowl <span class="post-tag is-sim">1×</span></figcaption>
     </figure>
   </div>
-  <p class="post-demos-group">On wheels</p>
+  <p class="post-demos-group">Carrying with a mobile base</p>
   <div class="post-demos-grid">
     <figure class="post-demo">
       <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/carry.webp" src="/blog/assets/not-either-or/carry.mp4"></video>

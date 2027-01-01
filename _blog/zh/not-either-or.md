@@ -29,7 +29,7 @@ related_bib:
     <span class="post-demos-title">同一套 system、全部 zero-shot、原速播放</span>
     <span class="post-demos-sub">仿真</span>
   </div>
-  <p class="post-demos-group">旋转</p>
+  <p class="post-demos-group">手内旋转和拧</p>
   <div class="post-demos-grid">
     <figure class="post-demo">
       <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/face.webp" src="/blog/assets/not-either-or/face.mp4"></video>
@@ -48,7 +48,7 @@ related_bib:
       <figcaption>拧螺丝 <span class="post-tag is-sim">节选 1×</span></figcaption>
     </figure>
   </div>
-  <p class="post-demos-group">精细和双手</p>
+  <p class="post-demos-group">抛接、编绳、写字、端锅</p>
   <div class="post-demos-grid">
     <figure class="post-demo">
       <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/toss.webp" src="/blog/assets/not-either-or/toss.mp4"></video>
@@ -67,7 +67,7 @@ related_bib:
       <figcaption>双手端锅 <span class="post-tag is-sim">1×</span></figcaption>
     </figure>
   </div>
-  <p class="post-demos-group">家常</p>
+  <p class="post-demos-group">抓取和摆放</p>
   <div class="post-demos-grid">
     <figure class="post-demo">
       <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/block.webp" src="/blog/assets/not-either-or/block.mp4"></video>
@@ -86,7 +86,7 @@ related_bib:
       <figcaption>苹果入碗 <span class="post-tag is-sim">1×</span></figcaption>
     </figure>
   </div>
-  <p class="post-demos-group">移动</p>
+  <p class="post-demos-group">移动底盘搬运</p>
   <div class="post-demos-grid">
     <figure class="post-demo">
       <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/carry.webp" src="/blog/assets/not-either-or/carry.mp4"></video>
