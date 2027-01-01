@@ -2,7 +2,10 @@
 title: "Embodied AI Doesn't Have to Be Either/Or"
 date: 2027-01-01 12:00:00 +0800
 image: /blog/assets/not-either-or/toss.webp
-byline: "Jindou Jia, Jianfei Yang · NTU MARS Lab"
+byline: "Jindou Jia"
+coauthor:
+  name: "Jianfei Yang · NTU MARS Lab"
+  image: /blog/assets/not-either-or/jianfei-yang.webp
 cite_author: "Jia, Jindou and Yang, Jianfei"
 related_bib:
   - label: "The SuperServo technical report mentioned in this post:"

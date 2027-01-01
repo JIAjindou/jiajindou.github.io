@@ -3,7 +3,7 @@
   and _blog/zh/<slug>.md (see _config.yml); the nav pill and the link in the
   header switch between them. Front matter: title, date, optional updated,
   summary, optional released (date it went up on this blog, if later than
-  date), optional byline and cite_author (posts with co-authors), optional origin (first published elsewhere: url, date, views there)
+  date), optional byline, coauthor (name, image) and cite_author (posts with co-authors), optional origin (first published elsewhere: url, date, views there)
   and related_bib (extra BibTeX, e.g. the paper behind the post). Under the
   meta line, one row per place: RedNote date + views, Blog date + views.
   js/blog.js counts the read (Worker /mv/view), plays videos while they are on
@@ -53,6 +53,10 @@
           <span class="post-author">
             <img src="{{ '/images/myphoto3.webp' | relative_url }}" alt="" width="28" height="28">
             {{ page.byline | default: t.brand }}
+            {%- if page.coauthor %}
+            <img src="{{ page.coauthor.image | relative_url }}" alt="" width="28" height="28">
+            {{ page.coauthor.name }}
+            {%- endif %}
           </span>
           {%- if page.updated %}
           <span class="post-meta-item" title="{{ t.blog_published }} {{ page.date | date: t.blog_date }}">

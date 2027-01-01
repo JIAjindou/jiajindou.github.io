@@ -2,7 +2,10 @@
 title: "具身智能可以不用非此即彼"
 date: 2027-01-01 12:00:00 +0800
 image: /blog/assets/not-either-or/toss.webp
-byline: "Jindou Jia、Jianfei Yang · NTU MARS Lab"
+byline: "Jindou Jia"
+coauthor:
+  name: "Jianfei Yang · NTU MARS Lab"
+  image: /blog/assets/not-either-or/jianfei-yang.webp
 cite_author: "Jia, Jindou and Yang, Jianfei"
 related_bib:
   - label: "文中提到的 SuperServo 技术报告："
