@@ -454,8 +454,13 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
     font-weight: 700;
     color: $blog-teal;
 }
-@media screen and (min-width: 1000px) {
-    .post-demos.is-four { margin-left: -6.5rem !important; margin-right: -6.5rem !important; }
+// Never wider than the text.
+.post-demos.is-four {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 1.3rem 1.1rem 1.2rem;
+    .post-demos-grid { gap: 0.9rem 0.7rem; }
+    figcaption { flex-wrap: wrap; gap: 0.2rem 0.4rem; font-size: 0.78rem; }
 }
 
 .post-demo {
