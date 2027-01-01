@@ -3,6 +3,7 @@ title: "具身智能可以不用非此即彼"
 date: 2027-01-01 12:00:00 +0800
 image: /blog/assets/not-either-or/toss.webp
 byline: "Jindou Jia"
+author_image: /blog/assets/not-either-or/jindou-jia.webp
 coauthor:
   name: "Jianfei Yang · NTU MARS Lab"
   image: /blog/assets/not-either-or/jianfei-yang.webp
@@ -21,7 +22,7 @@ related_bib:
       }
 ---
 
-新年第一天，结合我们最近一点进展，聊聊具身智能的大模型、小模型、传统规控和 code。
+新年伊始，结合我们最近一点进展，聊聊具身智能的大模型、小模型、传统规控和 code。
 
 这几天我们沿着 SuperServo（[arXiv:2612.28275](https://arxiv.org/abs/2612.28275)）的主干路线，调出来了一个极其general的灵巧手控制框架。
 
@@ -162,8 +163,8 @@ SuperServo 这种分层结构有几个好处：
 **1. 搭 pipeline，本身就是一种持续学习。** 这几天最花心思的，是和 AI 一起磨出那套 API，既要足够 general，又要让大模型用得顺手。最初 4 个任务，来回改了十几版。后来编绳子，三根软绳编成辫子，是我们从没碰过的柔性物体，没有为它改过底层。到现在一共做成了 100 个任务，后面的 75 个，底层一行都没动过。
 
 <figure class="post-fig">
-  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-zh.webp" width="1440" height="720" loading="lazy" alt="每增加一个任务，底层要改多少代码">
-  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-zh-dark.webp" width="1440" height="720" loading="lazy" alt="每增加一个任务，底层要改多少代码">
+  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-zh.webp?v=2" width="1440" height="720" loading="lazy" alt="每增加一个任务，底层要改多少代码">
+  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-zh-dark.webp?v=2" width="1440" height="720" loading="lazy" alt="每增加一个任务，底层要改多少代码">
 </figure>
 
 这条曲线并不是一路往下的。每碰到一种完全不同的技能动作，它都会再跳一下。从第 26 个任务到第 100 个，底层一行都没再改过。每改一次底层，我们都会把难的老任务重新跑一遍，避免Catastrophic forgetting。感觉得益于良好结构化的API，Catastrophic forgetting现象很少像神经网络那样会出现，这样看，它也算一种 continual learning，只是学到的东西，写在了一行行看得懂的代码里。不少人关注的可解释性的问题好像这么顺带被解决的。

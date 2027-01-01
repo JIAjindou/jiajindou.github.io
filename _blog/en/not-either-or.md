@@ -3,6 +3,7 @@ title: "Embodied AI Doesn't Have to Be Either/Or"
 date: 2027-01-01 12:00:00 +0800
 image: /blog/assets/not-either-or/toss.webp
 byline: "Jindou Jia"
+author_image: /blog/assets/not-either-or/jindou-jia.webp
 coauthor:
   name: "Jianfei Yang · NTU MARS Lab"
   image: /blog/assets/not-either-or/jianfei-yang.webp
@@ -21,7 +22,7 @@ related_bib:
       }
 ---
 
-It's the first day of the new year, and we have made a little progress lately. So I'd like to talk about large models, small models, classical planning and control, and code in embodied AI.
+The new year has just begun, and we have made a little progress lately. So I'd like to talk about large models, small models, classical planning and control, and code in embodied AI.
 
 Over the past few days, we followed the main idea of SuperServo ([arXiv:2612.28275](https://arxiv.org/abs/2612.28275)) and built a remarkably general control framework for dexterous hands.
 
@@ -162,8 +163,8 @@ I do have one honest feeling to share, though. The research process was not beau
 **1. Building the pipeline is itself a kind of continual learning.** What took the most care these days was shaping that API together with AI. It had to be general enough, and it also had to feel natural for the large model to use. The first 4 tasks took more than ten rounds of changes. Later came plaiting: three soft cords woven into a braid. We had never touched deformable objects before, and we didn't change the lower layer for it. By now, 100 tasks have been solved, and for the last 75, not a single line of the lower layer was touched.
 
 <figure class="post-fig">
-  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-en.webp" width="1440" height="720" loading="lazy" alt="Words of low-level code changed for each new task">
-  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-en-dark.webp" width="1440" height="720" loading="lazy" alt="Words of low-level code changed for each new task">
+  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-en.webp?v=2" width="1440" height="720" loading="lazy" alt="Words of low-level code changed for each new task">
+  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-en-dark.webp?v=2" width="1440" height="720" loading="lazy" alt="Words of low-level code changed for each new task">
 </figure>
 
 The curve does not go straight down. Each time we met a completely different kind of skill, it jumped again. From task 26 to task 100, not one line of the lower layer changed. Every time we did change it, we re-ran the hard old tasks to avoid catastrophic forgetting. Perhaps thanks to a well-structured API, we rarely saw the kind of forgetting that neural networks have. Seen this way, it is also a form of continual learning, except that what it learned is written in lines of code we can read. The interpretability problem that many people care about seems to get solved along the way.
