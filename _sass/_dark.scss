@@ -340,6 +340,8 @@ html[data-theme="dark"] {
     .post-body a:hover { color: var(--d-teal); }
     .post-body li::marker { color: var(--d-teal); }
     .post-body code { background: var(--d-surface-2); color: var(--d-accent); }
+    .post-body pre { background: var(--d-surface); border-color: var(--d-border); color: var(--d-accent); }
+    .post-body pre code { background: none; color: inherit; }
     .post-body blockquote { border-left-color: var(--d-accent); color: var(--d-text); }
     .post-body .post-epigraph { color: var(--d-muted); }
     .post-body .post-epigraph::before { color: var(--d-teal); }
@@ -351,6 +353,7 @@ html[data-theme="dark"] {
     .post-media { box-shadow: none; background: #0b1220; }
     .post-demos { background: #0f1a2b; border-color: var(--d-border); color: #c9d4e3; }
     .post-demos-title { color: #fff; }
+    .post-demos-group { color: var(--d-teal); }
     .post-demos-sub { color: #8fa3bd; }
     .post-demo .post-media { background: #08101c; }
     .post-demo figcaption { color: #dbe4ef !important; }

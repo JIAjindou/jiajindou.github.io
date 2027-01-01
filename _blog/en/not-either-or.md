@@ -1,0 +1,225 @@
+---
+title: "Embodied AI Doesn't Have to Be Either/Or"
+date: 2027-01-01 12:00:00 +0800
+summary: "One system, 100 dexterous-hand tasks, and some thoughts on large models, small models, classical control, and code."
+image: /blog/assets/not-either-or/toss.webp
+byline: "Jindou Jia, Jianfei Yang · NTU MARS Lab"
+cite_author: "Jia, Jindou and Yang, Jianfei"
+related_bib:
+  - label: "The SuperServo technical report mentioned in this post:"
+    bib: |
+      @misc{jia2026superservo,
+        title         = {{SuperServo}: How Can Precise System 0 Empower System 2 for Robotics?},
+        author        = {Jia, Jindou and An, Tuo and Zuo, Kuangji and Yu, Zhuoyuan and Li, Jingliang and Lyu, Bofan and Bai, Jiaqi and Dong, Jiahua and Yang, Jianfei},
+        year          = {2026},
+        eprint        = {2612.28275},
+        archivePrefix = {arXiv},
+        primaryClass  = {cs.RO},
+        url           = {https://arxiv.org/abs/2612.28275}
+      }
+---
+
+<p class="post-lead">It's a new year, and we have made a little progress lately. So I'd like to talk about large models, small models, classical planning and control, and code in embodied AI.</p>
+
+Over the past few days, we followed the main idea of SuperServo ([arXiv:2612.28275](https://arxiv.org/abs/2612.28275)) and built a remarkably general control framework for dexterous hands.
+
+As always, results first. Every experiment below runs on the same system. Everything is zero-shot, and every motion plays at its original speed.
+
+<div class="post-demos is-four">
+  <div class="post-demos-head">
+    <span class="post-demos-title">One system. Fully zero-shot. Real speed.</span>
+    <span class="post-demos-sub">Simulation</span>
+  </div>
+  <p class="post-demos-group">Turning</p>
+  <div class="post-demos-grid">
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/face.webp" src="/blog/assets/not-either-or/face.mp4"></video>
+      <figcaption>Turn a cube <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/ball.webp" src="/blog/assets/not-either-or/ball.mp4"></video>
+      <figcaption>Turn a ball <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/twirl.webp" src="/blog/assets/not-either-or/twirl.mp4"></video>
+      <figcaption>Spin a pen <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/screw.webp" src="/blog/assets/not-either-or/screw.mp4"></video>
+      <figcaption>Drive a screw <span class="post-tag is-sim">1× excerpt</span></figcaption>
+    </figure>
+  </div>
+  <p class="post-demos-group">Fine work and two hands</p>
+  <div class="post-demos-grid">
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/toss.webp" src="/blog/assets/not-either-or/toss.mp4"></video>
+      <figcaption>Toss and catch <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/braid.webp" src="/blog/assets/not-either-or/braid.mp4"></video>
+      <figcaption>Plait three cords <span class="post-tag is-sim">1× excerpt</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/brush.webp" src="/blog/assets/not-either-or/brush.mp4"></video>
+      <figcaption>Write with a brush <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/pot.webp" src="/blog/assets/not-either-or/pot.mp4"></video>
+      <figcaption>Lift a pot <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+  </div>
+  <p class="post-demos-group">Everyday</p>
+  <div class="post-demos-grid">
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/block.webp" src="/blog/assets/not-either-or/block.mp4"></video>
+      <figcaption>Stack blocks <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/nest.webp" src="/blog/assets/not-either-or/nest.mp4"></video>
+      <figcaption>Nest cups <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/pencil.webp" src="/blog/assets/not-either-or/pencil.mp4"></video>
+      <figcaption>Pencil in a cup <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/apple.webp" src="/blog/assets/not-either-or/apple.mp4"></video>
+      <figcaption>Apple in a bowl <span class="post-tag is-sim">1×</span></figcaption>
+    </figure>
+  </div>
+  <p class="post-demos-group">On wheels</p>
+  <div class="post-demos-grid">
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/carry.webp" src="/blog/assets/not-either-or/carry.mp4"></video>
+      <figcaption>To the other table <span class="post-tag is-sim">1× excerpt</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/detour.webp" src="/blog/assets/not-either-or/detour.mp4"></video>
+      <figcaption>Around obstacles <span class="post-tag is-sim">1× excerpt</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/collect.webp" src="/blog/assets/not-either-or/collect.mp4"></video>
+      <figcaption>From two tables <span class="post-tag is-sim">1× excerpt</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="480" height="414" poster="/blog/assets/not-either-or/clear.webp" src="/blog/assets/not-either-or/clear.mp4"></video>
+      <figcaption>Clear the table <span class="post-tag is-sim">1× excerpt</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<figure class="post-fig">
+  <video class="post-media" data-autoplay muted loop playsinline preload="none" width="1280" height="916" poster="/blog/assets/not-either-or/all-100.webp" src="/blog/assets/not-either-or/all-100.mp4"></video>
+  <figcaption>100 tasks</figcaption>
+</figure>
+
+Embodied AI has always wanted robots that generalize well, work fast, and succeed most of the time. At the end of 2026, the hottest topic in our circle was probably "who is going to eat whom." On one side, Claude and GPT keep getting better, and the planning that small models used to do is being taken away bit by bit. On the other side, AI writes better and better code, and some people found that simply generating code on the fly can control a robot quite well. And in classical planning and control, many people feel that new opportunities have opened up again. We went back and forth in these debates too, trying to catch a glimpse of where things are heading. In the end we thought: why not pick something hard enough, put all of them to work on it, and see?
+
+We picked dexterous hands. They are probably among the hardest robots to control: dozens of joints, strong nonlinearity, and contact everywhere. Even models as strong as Astra 6.3 and Opus 5.6 can quickly work out *what* to do, but they struggle to say, quickly and precisely, how every joint should move. As the demos show, our goal is one general, agile, and reliable framework for all kinds of tasks. The results speak for themselves, even though they are only in simulation for now.
+
+## How did we do it?
+
+**1. A large model understands the task and makes the high-level plan.** An LLM such as Claude or GPT looks at the RGB-D camera images and the robot's own state, works out what the task needs, and writes one short command. For stacking blocks, this is exactly what it wrote:
+
+```
+thumb @1; index+middle @7; grip 5 | move 0 0 80 | move @2 to @3 0 0 78 | move @2 to @3 0 0 49 | out 40 | move 0 0 80 | done
+```
+
+`@1` and `@7` are points it marked on the image. In plain words: put the thumb on point 1, put the index and middle fingers on point 7, squeeze with 5 newtons, lift, bring point 2 of the block above point 3, lower it, let go, done. Besides grasping and moving, it can also ask the hand to turn, circle, screw, toss and catch between two hands, or drive the mobile base. It can also just say "start over." How far ahead it thinks each time is up to the model. No privileged information is used at any point.
+
+**2. Trajectory optimization turns the plan into motion.** The lower layer computes many possible hand shapes and arm poses. It throws out the ones that collide, can't reach, or strain the joints, keeps one that is safe and feasible, and connects everything into a smooth path with cubic polynomials. This step is fast. We counted 763 commands from these days, and half of them were computed within 1.5 seconds.
+
+**3. Model-based controllers make the motion precise.** The arms use computed torque control plus a disturbance observer. Even when the hand suddenly holds an extra kilogram, the error during motion stays under 1 millimeter. The dexterous hand uses model-based control too.
+
+**4. Corrections that don't go through the LLM.** We built a feedback layer in the middle that fixes errors. When writing with a brush, for example, the cameras keep watching where the tip lands and correct it on the spot. None of these mechanisms is made for one specific task.
+
+This layered SuperServo design has a few benefits:
+
+- **It won't go out of date as large models improve. It gets stronger with them.** With each new generation of models, the lower layer stays the same, while thinking gets shorter and more dependable.
+- **It acts efficiently.** It doesn't have to stop and think at every step. Once one command is thought through, the whole stretch of motion runs in one go.
+- **It doesn't lean too hard on the large model.** Good-enough task understanding and spatial reasoning will do, and there is plenty of room for error. If the model misjudges now and then, the robot doesn't go out of control.
+
+## So, are small models still useful?
+
+At this point, we thought the answer was clear. Polish the API between the LLM and the lower layer, and most dexterous tasks can be solved in a general way. Small models no longer seemed necessary. Then we tried spinning a pen. Since we cared about being general, we didn't want a pen-spinning program. We wanted one general turning skill that could spin a pen, a ball, or a block.
+
+At first we tried to brute-force it with pure code, letting a planner search in simulation for how the fingers should push and switch. One second of motion took about 90 seconds to compute, and it still failed often. Then we wrote rules that made the fingers return to their places one after another. We tried 240 sets of parameters and saw almost no improvement. So we switched to a very small model, a two-layer MLP with a little over twenty thousand parameters. It doesn't know what it is holding. It only knows the shape, the position, and how far each fingertip is from the object. At first it just gave one hard push, turned the object more than half a circle, and then all the fingers got stuck at their limits. Then we changed one thing: the further a finger strays from its starting pose, the more it pays. Before long, it learned by itself to re-grip: let go with one finger, move it back, and push again. We had spent a long time failing to write that motion by hand, and it simply came out.
+
+In the end, the same small model can spin a pen, a ball, and a block, including some sizes it never saw in training. The API gained just one more command, `spin 90`, which means "turn the thing at your fingertips by 90 degrees." The large model still only handles the abstract, high-level plan.
+
+Funny enough, we also tried tossing a ball back and forth between two hands. We assumed something that dynamic would surely need a small model. Pure planning did it.
+
+## How much time and how many tokens did this general system take?
+
+Far less than we expected. From the analytical part to the small model, it took no more than 3 days of daytime work, and no more model usage than two Claude Pro plans. That is far below the cost of earlier routes such as VLAs, WAMs, and foundation skills. And every experiment ran on a single laptop with an RTX 4060.
+
+I do have one honest feeling to share, though. The research process was not beautiful. It was, frankly, very much engineering. There was none of that joy when you finally see one insight and the whole problem falls apart. But the truth is, it brought a level of efficiency that was hard to imagine before. It used to take weeks of collecting data to teach a robot a few things. Now, in a day or two, a single system can do a hundred kinds of tasks.
+
+## Another way to look at what is happening
+
+**1. Building the pipeline is itself a kind of continual learning.** What took the most care these days was shaping that API together with AI. It had to be general enough, and it also had to feel natural for the large model to use. The first 4 tasks took more than ten rounds of changes. Later came plaiting: three soft cords woven into a braid. We had never touched deformable objects before, and we didn't change the lower layer for it. By now, 100 tasks have been solved, and for the last 75, not a single line of the lower layer was touched.
+
+<figure class="post-fig">
+  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-en.webp" width="1440" height="720" loading="lazy" alt="Words of low-level code changed for each new task">
+  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-en-dark.webp" width="1440" height="720" loading="lazy" alt="Words of low-level code changed for each new task">
+</figure>
+
+The curve does not go straight down. Each time we met a completely different kind of skill, it jumped again. From task 26 to task 100, not one line of the lower layer changed. Every time we did change it, we re-ran the hard old tasks to avoid catastrophic forgetting. Perhaps thanks to a well-structured API, we rarely saw the kind of forgetting that neural networks have. Seen this way, it is also a form of continual learning, except that what it learned is written in lines of code we can read. The interpretability problem that many people care about seems to get solved along the way.
+
+On hard tasks, the LLM often doesn't succeed right away either. But let it remember how it failed, let it keep trying, and it learns quickly. The one I remember best is picking up a bolt lying flat and standing it on its head. The thin shaft lay against the table, and the fingers just couldn't get a firm hold. The model started over 9 times by its own choice, changing fingers, angles, and force, and finally thought of using both hands together. It worked. Nobody told it what to do at any point.
+
+<figure class="post-fig">
+  <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/not-either-or/bolt.webp" src="/blog/assets/not-either-or/bolt.mp4"></video>
+</figure>
+
+**2. Structure: good or bad?** In the past few years, most people believed in the bitter lesson: bring in physical priors or structure, and sooner or later they will hold back generality. We also said in an earlier post that VLA/WAM learning should be very restrained about adding priors. Now some people are starting to see it differently. Maybe structured methods failed to be general not because structure is wrong, but because people have limited time and energy, and could never finish writing it all. Looked at another way, a neural network is also an abstract summary of all kinds of structures.
+
+Years ago, the believers in scaling worked hard to convince traditional researchers that with enough data and size, things would become general. Now it seems to have turned around: scale up the structure, and it may become general too. Perhaps the two sides were never opposed. They just need to lend each other a hand at the right moment.
+
+**3. How this differs from Heuristic Learning.** HL has been getting a lot of attention these days, and it is not quite what we do. In HL, a large model writes a piece of code that completes the task, and once the code is written, the model steps away. The results are truly impressive, and we learned a lot from them. But the demos we have seen so far mostly target one specific task. Code for spinning a pen can't easily be reused to spin a ball or a block. For HL to become general, it has to bet that future models can write code for any task within seconds.
+
+Our view is that having a large model plan discrete, readable spatial goals within seconds should be easier than having it write a whole program within seconds, and more forgiving too. If a goal is off by a few millimeters, the lower layer can still cover for it. If one symbol in the code is wrong, the robot may simply fly off. To put it simply: one way is to have the model build a new car from scratch every time. The other is to build a good car first, and then let the model just hold the steering wheel.
+
+## Now, the problems
+
+**1. Thinking time.** This depends a lot on how fast the large model responds. Even after we worked on efficiency, a harder task can still take tens of seconds, sometimes minutes, of thinking. We believe this will get faster as models improve. Also, since we only hand the high-level spatial plan to the LLM, we don't ask too much of its reasoning. That may help loosen the hold that company O and company A have here.
+
+**2. Perceiving the environment.** This pipeline relies on accurate perception. Indoors, a few more cameras can handle it. Outdoors, in unstructured places, there are surely many problems left to solve. With AI writing code to help, I wonder where the ceiling of unstructured perception is now.
+
+**3. Sim-to-real.** Will it work on a real robot? When we tested SuperServo on arms with grippers, people asked us the same thing. Our experience then was that this approach is fairly dependable, and moving to the real robot was not as hard as we had imagined. But a dexterous hand has so many more contacts. How it will really go, we still have to try.
+
+<div class="post-demos is-two">
+  <div class="post-demos-grid">
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-cups.webp" src="/blog/assets/after-skydive/real-cups.mp4"></video>
+      <figcaption>Cup shuffle <span class="post-tag is-hand">Human 3×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media only-light" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-cube-light.webp" src="/blog/assets/after-skydive/real-cube-light.mp4"></video>
+      <video class="post-media only-dark" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-cube.webp" src="/blog/assets/after-skydive/real-cube.mp4"></video>
+      <figcaption>Turn one cube layer <span class="post-tag">Real 1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-tennis.webp" src="/blog/assets/after-skydive/real-tennis.mp4"></video>
+      <figcaption>Tennis ball into a tube <span class="post-tag">Real 1×</span></figcaption>
+    </figure>
+    <figure class="post-demo">
+      <video class="post-media" data-autoplay muted loop playsinline preload="none" width="720" height="406" poster="/blog/assets/after-skydive/real-flower.webp" src="/blog/assets/after-skydive/real-flower.mp4"></video>
+      <figcaption>Move a flower into a glass <span class="post-tag">Real 1×</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+**4. Prompt engineering.** Some tasks still depend on how detailed the prompt is. For example, roughly how heavy a cola can is, or which side of a crank is easier to grip. To people this is common sense, but how much of it should we tell the model? We haven't figured that out yet. Maybe, as LLMs keep improving, this will become less and less of a worry.
+
+**5. The motion still looks mechanical.** The movements still feel a bit robotic. I think better trajectory optimization should improve this further, or we could bring in a small model.
+
+## Closing thoughts
+
+After all this, we look back at the question from the start, who will eat whom, and find that we don't care about it as much. Without the large model, someone has to think everything through again for each new task. Without classical control, the clearest idea still can't be carried out precisely. Without the small model, we might still be stuck at spinning a pen. At least today, it doesn't have to be either/or. Put them together in layers, in a way that fits, and you get a route that can really work.
+
+Looking back, so many unbelievable things happened in 2026. 2027 probably won't be quiet either. New technology will come, and some things we have always deeply believed may change one morning when we wake up. Where is the limit of LLM reasoning and speed? Could innovation itself be something with patterns, something that can be learned? What breakthroughs will AI for Science bring? Will humanity get to take one more step toward the edges of the universe and of philosophy? We don't have answers to any of these yet. I suppose we all carry some hope, and a little fear.
+
+When change comes, it's hard not to feel anxious. In the new year, may we keep thinking deeply, innovating boldly, and building robots that are smarter and warmer.
+
+Thanks to [Mengfei Zhao](https://murphyzhao.com/) and [Meng Wang](https://scholar.google.com/citations?user=Lu7YFHsAAAAJ&hl=en) for the discussions.

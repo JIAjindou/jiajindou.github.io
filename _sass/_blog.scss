@@ -306,6 +306,19 @@ html:lang(zh) .blog-index-sub { font-family: inherit; font-style: normal; font-s
         color: $blog-navy;
     }
 
+    pre {
+        padding: 1em 1.1em;
+        border: 1px solid $blog-line;
+        border-radius: 10px;
+        background: $blog-wash;
+        font-size: 0.82em;
+        line-height: 1.7;
+        color: $blog-navy;
+        white-space: pre-wrap;
+        text-align: left;
+        code { padding: 0; background: none; font-size: 1em; color: inherit; }
+    }
+
     blockquote {
         padding: 0.2em 0 0.2em 1.2em;
         border-left: 3px solid $blog-navy;
@@ -429,6 +442,20 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem 0.9rem;
+}
+
+// Four small clips per row, in labelled groups; two per row for a short set.
+.post-demos.is-four .post-demos-grid { grid-template-columns: repeat(4, 1fr); }
+.post-demos.is-four .post-media { aspect-ratio: 480 / 414; }
+.post-demos.is-two .post-demos-grid { grid-template-columns: repeat(2, 1fr); }
+.post-demos-group {
+    margin: 1.3rem 0 0.6rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: $blog-teal;
+}
+@media screen and (min-width: 1000px) {
+    .post-demos.is-four { margin-left: -6.5rem !important; margin-right: -6.5rem !important; }
 }
 
 .post-demo {
@@ -649,7 +676,7 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
     html:lang(zh) .post-body { font-size: 1.01rem; text-align: left; }
     .post-body h2 { font-size: 1.38rem; }
     .post-demos { padding: 1.1rem 0.9rem 1rem; border-radius: 14px; }
-    .post-demos-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem 0.6rem; }
+    .post-demos-grid, .post-demos.is-four .post-demos-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem 0.6rem; }
     .post-demo figcaption { flex-direction: column; align-items: flex-start; gap: 0.25rem; font-size: 0.78rem; }
     .post-eras { grid-template-columns: repeat(2, 1fr); }
     .post-pager { grid-template-columns: 1fr; }
