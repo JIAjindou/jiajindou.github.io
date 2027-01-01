@@ -53,11 +53,13 @@
           <span class="post-author">
             <img src="{{ '/images/myphoto3.webp' | relative_url }}" alt="" width="28" height="28">
             {{ page.byline | default: t.brand }}
-            {%- if page.coauthor %}
+          </span>
+          {%- if page.coauthor %}
+          <span class="post-author">
             <img src="{{ page.coauthor.image | relative_url }}" alt="" width="28" height="28">
             {{ page.coauthor.name }}
-            {%- endif %}
           </span>
+          {%- endif %}
           {%- if page.updated %}
           <span class="post-meta-item" title="{{ t.blog_published }} {{ page.date | date: t.blog_date }}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"/></svg>
