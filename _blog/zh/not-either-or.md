@@ -222,4 +222,4 @@ SuperServo 这种分层结构有几个好处：
 
 变化来的时候，焦虑是难免的。新的一年，愿我们继续 think deeply, innovate boldly, and build robots that are smarter and warmer.
 
-感谢和[赵梦飞](https://murphyzhao.com/)、[Meng Wang](https://scholar.google.com/citations?user=Lu7YFHsAAAAJ&hl=zh-CN) 的讨论。
+感谢和 [Mengfei Zhao](https://murphyzhao.com/)、[Meng Wang](https://scholar.google.com/citations?user=Lu7YFHsAAAAJ&hl=zh-CN) 的讨论。
