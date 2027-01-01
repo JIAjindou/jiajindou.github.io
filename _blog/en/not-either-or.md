@@ -156,7 +156,7 @@ Funny enough, we also tried tossing a ball back and forth between two hands. We 
 
 ## How much time and how many tokens did this general system take?
 
-Far less than we expected. From the analytical part to the small model, it took no more than 3 days of daytime work, and no more model usage than two Claude Pro plans (which works out to no more than 50 RMB). That is far below the cost of earlier routes such as VLAs, WAMs, and foundation skills. And every experiment ran on a single laptop with an RTX 4060.
+Far less than we expected. From the analytical part to the small model, it took no more than 3 days of daytime work, and no more model usage than two Claude Pro plans (no more than 50 RMB when prorated over 3 days). That is far below the cost of earlier routes such as VLAs, WAMs, and foundation skills. And every experiment ran on a single laptop with an RTX 4060.
 
 I do have one honest feeling to share, though. The research process was not beautiful. It was, frankly, very much engineering. There was none of that joy when you finally see one insight and the whole problem falls apart. But the truth is, it brought a level of efficiency that was hard to imagine before. It used to take weeks of collecting data to teach a robot a few things. Now, in a day or two, a single system can do a hundred kinds of tasks.
 
