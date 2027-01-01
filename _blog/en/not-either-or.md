@@ -21,7 +21,7 @@ related_bib:
       }
 ---
 
-<p class="post-lead">It's a new year, and we have made a little progress lately. So I'd like to talk about large models, small models, classical planning and control, and code in embodied AI.</p>
+It's the first day of the new year, and we have made a little progress lately. So I'd like to talk about large models, small models, classical planning and control, and code in embodied AI.
 
 Over the past few days, we followed the main idea of SuperServo ([arXiv:2612.28275](https://arxiv.org/abs/2612.28275)) and built a remarkably general control framework for dexterous hands.
 
@@ -115,9 +115,9 @@ As always, results first. Every experiment below runs on the same system. Everyt
   <figcaption>100 tasks</figcaption>
 </figure>
 
-Embodied AI has always wanted robots that generalize well, work fast, and succeed most of the time. At the end of 2026, the hottest topic in our circle was probably "who is going to eat whom." On one side, Claude and GPT keep getting better, and the planning that small models used to do is being taken away bit by bit. On the other side, AI writes better and better code, and some people found that simply generating code on the fly can control a robot quite well. And in classical planning and control, many people feel that new opportunities have opened up again. We went back and forth in these debates too, trying to catch a glimpse of where things are heading. In the end we thought: why not pick something hard enough, put all of them to work on it, and see?
+Embodied AI has always wanted robots that **generalize well, work fast, and succeed most of the time**. At the end of 2026, the hottest topic in our circle was probably "who is going to eat whom." On one side, Claude and GPT keep getting better, and the planning that small models used to do is being taken away bit by bit. On the other side, AI writes better and better code, and some people found that simply generating code on the fly can control a robot quite well. And in classical planning and control, many people feel that new opportunities have opened up again. We went back and forth in these debates too, trying to catch a glimpse of where things are heading. In the end we thought: why not pick something hard enough, put all of them to work on it, and see?
 
-We picked dexterous hands. They are probably among the hardest robots to control: dozens of joints, strong nonlinearity, and contact everywhere. Even models as strong as Astra 6.3 and Opus 5.6 can quickly work out *what* to do, but they struggle to say, quickly and precisely, how every joint should move. As the demos show, our goal is one general, agile, and reliable framework for all kinds of tasks. The results speak for themselves, even though they are only in simulation for now.
+We picked dexterous hands. They are probably among the hardest robots to control: dozens of joints, strong nonlinearity, and contact everywhere. Even models as strong as Astra 6.3 and Opus 5.6 can quickly work out *what* to do, but they struggle to say, quickly and precisely, how every joint should move. As the demos show, **our goal is one general, agile, and reliable framework for all kinds of tasks**. The results speak for themselves, even though they are only in simulation for now.
 
 ## How did we do it?
 
@@ -157,7 +157,7 @@ Far less than we expected. From the analytical part to the small model, it took 
 
 I do have one honest feeling to share, though. The research process was not beautiful. It was, frankly, very much engineering. There was none of that joy when you finally see one insight and the whole problem falls apart. But the truth is, it brought a level of efficiency that was hard to imagine before. It used to take weeks of collecting data to teach a robot a few things. Now, in a day or two, a single system can do a hundred kinds of tasks.
 
-## Another way to look at what is happening
+## How else can we look at this?
 
 **1. Building the pipeline is itself a kind of continual learning.** What took the most care these days was shaping that API together with AI. It had to be general enough, and it also had to feel natural for the large model to use. The first 4 tasks took more than ten rounds of changes. Later came plaiting: three soft cords woven into a braid. We had never touched deformable objects before, and we didn't change the lower layer for it. By now, 100 tasks have been solved, and for the last 75, not a single line of the lower layer was touched.
 
@@ -182,7 +182,7 @@ Years ago, the believers in scaling worked hard to convince traditional research
 
 Our view is that having a large model plan discrete, readable spatial goals within seconds should be easier than having it write a whole program within seconds, and more forgiving too. If a goal is off by a few millimeters, the lower layer can still cover for it. If one symbol in the code is wrong, the robot may simply fly off. To put it simply: one way is to have the model build a new car from scratch every time. The other is to build a good car first, and then let the model just hold the steering wheel.
 
-## Now, the problems
+## What is still unsolved?
 
 **1. Thinking time.** This depends a lot on how fast the large model responds. Even after we worked on efficiency, a harder task can still take tens of seconds, sometimes minutes, of thinking. We believe this will get faster as models improve. Also, since we only hand the high-level spatial plan to the LLM, we don't ask too much of its reasoning. That may help loosen the hold that company O and company A have here.
 
@@ -218,7 +218,7 @@ Our view is that having a large model plan discrete, readable spatial goals with
 
 ## Closing thoughts
 
-After all this, we look back at the question from the start, who will eat whom, and find that we don't care about it as much. Without the large model, someone has to think everything through again for each new task. Without classical control, the clearest idea still can't be carried out precisely. Without the small model, we might still be stuck at spinning a pen. At least today, it doesn't have to be either/or. Put them together in layers, in a way that fits, and you get a route that can really work.
+After all this, we look back at the question from the start, who will eat whom, and maybe there is no need to agonize over it at all. Without the large model, someone has to think everything through again for each new task. Without classical control, the clearest idea still can't be carried out precisely. Without the small model, we might still be stuck at spinning a pen. At least today, it doesn't have to be either/or. Put them together in layers, in a way that fits, and you get a route that can really work.
 
 Looking back, so many unbelievable things happened in 2026. 2027 probably won't be quiet either. New technology will come, and some things we have always deeply believed may change one morning when we wake up. Where is the limit of LLM reasoning and speed? Could innovation itself be something with patterns, something that can be learned? What breakthroughs will AI for Science bring? Will humanity get to take one more step toward the edges of the universe and of philosophy? We don't have answers to any of these yet. I suppose we all carry some hope, and a little fear.
 

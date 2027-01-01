@@ -447,6 +447,7 @@ html:lang(zh) .post-body .post-epigraph { font-family: inherit; font-style: norm
 // Four small clips per row, in labelled groups; two per row for a short set.
 .post-demos.is-four .post-demos-grid { grid-template-columns: repeat(4, 1fr); }
 .post-demos.is-four .post-media { aspect-ratio: 480 / 414; }
+.post-demos.is-two { margin-left: 0 !important; margin-right: 0 !important; }
 .post-demos.is-two .post-demos-grid { grid-template-columns: repeat(2, 1fr); }
 .post-demos-group {
     margin: 1.3rem 0 0.6rem;
