@@ -1,7 +1,6 @@
 ---
 title: "具身智能可以不用非此即彼"
 date: 2027-01-01 12:00:00 +0800
-summary: "一套 system，100 个灵巧手任务，聊聊具身智能的大模型、小模型、传统规控和 code。"
 image: /blog/assets/not-either-or/toss.webp
 byline: "Jindou Jia、Jianfei Yang · NTU MARS Lab"
 cite_author: "Jia, Jindou and Yang, Jianfei"

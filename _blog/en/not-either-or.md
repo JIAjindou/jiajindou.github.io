@@ -1,7 +1,6 @@
 ---
 title: "Embodied AI Doesn't Have to Be Either/Or"
 date: 2027-01-01 12:00:00 +0800
-summary: "One system, 100 dexterous-hand tasks, and some thoughts on large models, small models, classical control, and code."
 image: /blog/assets/not-either-or/toss.webp
 byline: "Jindou Jia, Jianfei Yang · NTU MARS Lab"
 cite_author: "Jia, Jindou and Yang, Jianfei"
