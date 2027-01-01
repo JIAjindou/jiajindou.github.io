@@ -136,6 +136,11 @@ thumb @1; index+middle @7; grip 5 | move 0 0 80 | move @2 to @3 0 0 78 | move @2
 
 **3. Model-based controllers make the motion precise.** The usual PD control only corrects an error once it has appeared, so the arm always runs a bit late and the error is not small at high speed. Our arms use model-based control instead, which works out the torque directly from the robot's dynamics model, while a [disturbance observer](https://ieeexplore.ieee.org/document/10288520) estimates whatever the model gets wrong and cancels it in real time. Even when the hand suddenly holds an extra kilogram, the error during motion stays under 1 millimeter. The dexterous hand uses model-based control too.
 
+<figure class="post-fig">
+  <img class="post-media only-light" src="/blog/assets/not-either-or/load-en.webp" width="1440" height="720" loading="lazy" alt="Both arms draw a circle with a 10 kg box: desired path, PD only, and model-based control with a disturbance observer">
+  <img class="post-media only-dark" src="/blog/assets/not-either-or/load-en-dark.webp" width="1440" height="720" loading="lazy" alt="Both arms draw a circle with a 10 kg box: desired path, PD only, and model-based control with a disturbance observer">
+</figure>
+
 **4. Plus corrections that don't go through the LLM.** We built a feedback layer in the middle that fixes errors. When writing with a brush, for example, the cameras keep watching where the tip lands and correct it on the spot. None of these mechanisms is made for one specific task.
 
 This layered SuperServo design has a few benefits:

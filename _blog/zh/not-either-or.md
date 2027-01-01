@@ -136,6 +136,11 @@ thumb @1; index+middle @7; grip 5 | move 0 0 80 | move @2 to @3 0 0 78 | move @2
 
 **3. Model-based 控制器把动作做准。** 常用的 PD 控制要等误差出来了才去纠正，所以动起来总会慢半拍而且速度快的时候误差不小。我们的手臂改用 model-based 控制，直接根据机器人的动力学模型算出该用多大的力，模型没算准的部分再由[干扰观测器](https://ieeexplore.ieee.org/document/10288520)实时估计并补偿掉。这样哪怕手里突然多了 1 公斤的东西，运动中的误差也不到 1 毫米。灵巧手也采用model-based control.
 
+<figure class="post-fig">
+  <img class="post-media only-light" src="/blog/assets/not-either-or/load-zh.webp" width="1440" height="720" loading="lazy" alt="两只手臂举着 10 公斤的箱子画圈：期望轨迹、纯 PD 和 model-based 加干扰观测器">
+  <img class="post-media only-dark" src="/blog/assets/not-either-or/load-zh-dark.webp" width="1440" height="720" loading="lazy" alt="两只手臂举着 10 公斤的箱子画圈：期望轨迹、纯 PD 和 model-based 加干扰观测器">
+</figure>
+
 **4. 外加不经过LLM的纠偏反馈。** 设计了中间层反馈纠错机制。比如写毛笔字，相机会一直看着笔尖落在哪，偏了就当场修正。这些机制也不会聚焦到具体任务。
 
 SuperServo 这种分层结构有几个好处：
