@@ -2,7 +2,7 @@
 title: "Skydive之后具身智能的未来"
 date: 2026-12-20 15:54:00 +0800
 updated: 2026-12-22
-summary: "用 Skydive 零样本操控机器人的几个实验，以及我眼中接下来真正值得解决的问题。"
+description: "用 Skydive 零样本操控机器人的几个实验，以及我眼中接下来真正值得解决的问题。"
 image: /blog/assets/after-skydive/real-cups.webp
 released: 2026-12-31
 origin:

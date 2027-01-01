@@ -1,7 +1,7 @@
 ---
 title: "我眼中机器人发展的十几年"
 date: 2026-12-09 15:41:00 +0800
-summary: "从手搓控制、视觉感知、Scaling 到 Agent：机器人算法重心的四次迁移，以及接下来该往哪里走。"
+description: "从手搓控制、视觉感知、Scaling 到 Agent：机器人算法重心的四次迁移，以及接下来该往哪里走。"
 released: 2026-12-31
 origin:
   url: "https://www.xiaohongshu.com/user/profile/627630ff0000000021029888/6b19061000000000040272ba?xsec_token=ABpSCbAUT74cJqehHeLEifj5KH6l5xmV-jCiP7FsO1Bys=&xsec_source=pc_user"

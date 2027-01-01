@@ -2,7 +2,7 @@
 title: "After Skydive: The Future of Embodied AI"
 date: 2026-12-20 15:54:00 +0800
 updated: 2026-12-22
-summary: "We let Skydive drive real robots with zero training. Here is what we saw, and the problems I think are still worth working on."
+description: "We let Skydive drive real robots with zero training. Here is what we saw, and the problems I think are still worth working on."
 image: /blog/assets/after-skydive/real-cups.webp
 released: 2026-12-31
 origin:

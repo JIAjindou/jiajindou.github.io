@@ -31,7 +31,7 @@
 
 <head>
 {%- capture head_title -%}{{ page.title }} | {{ t.brand }}{%- endcapture -%}
-{% include blog-head.html title=head_title description=page.summary en_url=en_url zh_url=zh_url type="article" image=page.image %}
+{% include blog-head.html title=head_title description=page.description en_url=en_url zh_url=zh_url type="article" image=page.image %}
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
 </head>
 
