@@ -26,7 +26,7 @@ related_bib:
 
 这几天我们沿着 SuperServo（[arXiv:2612.28275](https://arxiv.org/abs/2612.28275)）的主干路线，调出来了一个极其general的灵巧手控制框架。
 
-老规矩，先看效果。以下所有实验用的是同一套 system，全部 zero-shot，动作全部原速播放。
+老规矩，先看效果。
 
 <div class="post-demos is-four">
   <div class="post-demos-head">

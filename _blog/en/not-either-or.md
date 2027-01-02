@@ -26,7 +26,7 @@ The new year has just begun, and we have made a little progress lately. So I'd l
 
 Over the past few days, we followed the main idea of SuperServo ([arXiv:2612.28275](https://arxiv.org/abs/2612.28275)) and built a remarkably general control framework for dexterous hands.
 
-As always, results first. Every experiment below runs on the same system. Everything is zero-shot, and every motion plays at its original speed.
+As always, results first.
 
 <div class="post-demos is-four">
   <div class="post-demos-head">
