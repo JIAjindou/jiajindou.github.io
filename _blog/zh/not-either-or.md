@@ -167,8 +167,8 @@ SuperServo 这种分层结构有几个好处：
 当然，这套架构不是一次就搭好的，而是我们不断加任务、不断改代码，和 AI 一起磨出来的。其中最花心思的是 RoboLang，既要足够 general，又要让大模型用得顺手。最初 4 个任务，来回改了十几版。后来编绳子，三根软绳编成辫子，是我们从没碰过的柔性物体，没有为它改过底层。到现在一共做成了 100 个任务，后面的 75 个，底层一行都没动过。
 
 <figure class="post-fig">
-  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-zh.webp?v=4" width="1440" height="763" loading="lazy" alt="每增加一个任务，底层要改多少代码">
-  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-zh-dark.webp?v=4" width="1440" height="763" loading="lazy" alt="每增加一个任务，底层要改多少代码">
+  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-zh.webp?v=5" width="1440" height="921" loading="lazy" alt="每增加一个任务，底层要改多少代码，以及 RoboLang 累计有多少技能">
+  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-zh-dark.webp?v=5" width="1440" height="921" loading="lazy" alt="每增加一个任务，底层要改多少代码，以及 RoboLang 累计有多少技能">
 </figure>
 
 上面这张图我觉得非常有意思。图里算的是所有任务共用的底层代码：RoboLang 本身，以及它背后的规划、避障、力控、手内旋转和抛接。这条曲线刚开始并不是一路往下的。每碰到一种完全不同的技能动作，它都会再跳一下。这 100 个任务一共花了 30 个小时左右，其中光是手内旋转这一项就占了约 13 个小时，而后面 75 个加起来只用了约 1.5 小时。这些时间不只是在开发底层，也包括从 0 到 1 把这些任务搭建出来。
@@ -208,13 +208,13 @@ SuperServo 这种分层结构有几个好处：
   </div>
 </div>
 
-**2. 结构化，到底是好是坏？** 过去几年，大家普遍信奉 [bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)，觉得引入物理先验、引入结构，迟早会约束住 general 的性能。我们在之前的 blog 里也说过，VLA/WAM学习过程重先验要引入得足够克制。现在部分人观念开始有所转变。以前结构化的方法做不到 general，也许错不在结构，只是人的精力、智力太有限，写不完。换个角度想，毕竟神经网络也是各种structures的抽象总结的一种方式。
+**2. 结构化，到底是好是坏？** 这里说的结构化，大概是指把任务怎么拆、每一步怎么做，用 code、规则或者物理模型明明白白地写出来，而不是全部交给神经网络自己去学。过去几年，大家普遍信奉 [bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)，觉得引入物理先验、引入结构，迟早会约束住 general 的性能。我们在之前的 blog 里也说过，VLA/WAM学习过程重先验要引入得足够克制。现在部分人观念开始有所转变。以前结构化的方法做不到 general，也许错不在结构，只是人的精力、智力太有限，写不完。换个角度想，毕竟神经网络也是各种structures的抽象总结的一种方式。
 
 很多年前，scaling 的推崇者努力向传统学者证明，只要数据和规模上去，就能 general。现在好像又反过来了，结构的规模上去，也有可能 general，暂且称呼它为 structure scaling。当然这也是目前初步趋势，后面发展成啥样还得拭目以待。也许大家从来都不是互斥的，只是在合适的时候，需要互相借一把力。
 
-**3. 与Heuristic Learning 的不同。** 这几天火起来的 [HL](https://trinkle23897.github.io/beating-neural-nets/)，和我们的做法不太一样。HL 是让大模型写出一份完成任务的 code，写完之后，大模型就不再插手。效果确实惊艳，我们也很受启发。只是目前看到的 demo，基本都针对某一个具体任务，一份转笔的 code，很难直接拿去转球、转木块。HL 想要走向 general，押注的是未来大模型可以秒级写出任意任务的 code。
+**3. 和 Heuristic Learning 的关系。** 这几天火起来的 [HL](https://trinkle23897.github.io/beating-neural-nets/)，和我们的做法其实本质上很像，走的都是 code as anything 的路线，也就是用 code 而不是神经网络来实现各种能力。HL 的效果确实惊艳，我们也很受启发。只是两边的侧重点不太一样，HL 更多是让大模型针对某个任务直接写出一份完整的 code，我们则更看重 skill 的积累，把常用的动作一个个沉淀到 RoboLang 里。就像前面那张图，技能攒到 14 个以后，后面 75 个任务直接拿来组合就够了。
 
-我们的看法是，让大模型秒级 plan 出离散可解释的空间目标，应该比秒级写出整份 code 更容易，容错率也更高。目标点错了几毫米，底层还能帮忙兜一把；code 里错了一个符号，可能就直接飞了。打个比方，一条路是每次都让大模型从头造一辆车，另一条路是先把车造好，之后只让它握方向盘。另外，无人机这种要靠上千赫兹的控制才能稳住自己的系统，就算大家都觉得大模型的速度还有很大改善空间，我依旧觉得让它实时写 code 或者直接输出高频底层指令不太可行，或许分层架构更现实一些，从目前效果来看也是足够的。
+所以对机器人来说，我们觉得没有必要每来一个任务，就让大模型秒级写出一份全新的 code。有了积累好的技能，大模型只要秒级 plan 出离散可解释的空间目标就行，这样更容易，容错率也更高。目标点错了几毫米，底层还能帮忙兜一把；code 里错了一个符号，可能就直接飞了。打个比方，一条路是每次都让大模型从头造一辆车，另一条路是先把车造好，之后只让它握方向盘。另外，无人机这种要靠上千赫兹的控制才能稳住自己的系统，就算大家都觉得大模型的速度还有很大改善空间，我依旧觉得让它实时写 code 或者直接输出高频底层指令不太可行，或许分层架构更现实一些，从目前效果来看也是足够的。
 
 ## 还有哪些问题没解决？
 
