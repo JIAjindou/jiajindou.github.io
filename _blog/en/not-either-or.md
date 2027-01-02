@@ -7,6 +7,7 @@ author_image: /blog/assets/not-either-or/jindou-jia.webp
 coauthor:
   name: "Jianfei Yang"
   image: /blog/assets/not-either-or/jianfei-yang.webp
+  url: https://marsyang.site/
 cite_author: "Jia, Jindou and Yang, Jianfei"
 related_bib:
   - label: "If you find this post useful, please cite our SuperServo technical report first:"

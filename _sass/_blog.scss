@@ -173,6 +173,8 @@ html:lang(zh) .blog-index-sub { font-family: inherit; font-style: normal; font-s
     gap: 0.5rem;
     font-weight: 600;
     color: $blog-ink;
+    text-decoration: none;
+    &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
     img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
 }
 
