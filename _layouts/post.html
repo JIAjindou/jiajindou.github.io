@@ -4,7 +4,7 @@
   header switch between them. Front matter: title, date, optional updated,
   summary, optional released (date it went up on this blog, if later than
   date), optional byline, author_image, coauthor (name, image) and cite_author (posts with co-authors), optional origin (first published elsewhere: url, date, views there)
-  and related_bib (extra BibTeX, e.g. the paper behind the post). Under the
+  and related_bib (BibTeX of the paper behind the post, shown before the post's own). Under the
   meta line, one row per place: RedNote date + views, Blog date + views.
   js/blog.js counts the read (Worker /mv/view), plays videos while they are on
   screen and copies BibTeX.
@@ -99,7 +99,14 @@
       <footer class="post-foot">
         <section class="post-cite" aria-label="{{ t.blog_cite }}">
           <h2 class="post-cite-title">{{ t.blog_cite }}</h2>
-          <p class="post-cite-note">{{ t.blog_cite_note }}</p>
+          {%- for extra in page.related_bib %}
+          <p class="post-cite-note">{{ extra.label }}</p>
+          <div class="post-cite-box">
+            <button type="button" class="post-cite-copy" data-done="{{ t.blog_copied }}">{{ t.blog_copy }}</button>
+<pre>{{ extra.bib | strip | escape }}</pre>
+          </div>
+          {%- endfor %}
+          <p class="post-cite-note">{% if page.related_bib %}{{ t.blog_cite_also }}{% else %}{{ t.blog_cite_note }}{% endif %}</p>
           <div class="post-cite-box">
             <button type="button" class="post-cite-copy" data-done="{{ t.blog_copied }}">{{ t.blog_copy }}</button>
 <pre>@misc{{ lb }}jia{{ page.date | date: "%Y" }}{{ page.slug | remove: "-" }},
@@ -111,13 +118,6 @@
   note         = {{ lb }}Blog post{{ rb }}
 {{ rb }}</pre>
           </div>
-          {%- for extra in page.related_bib %}
-          <p class="post-cite-note">{{ extra.label }}</p>
-          <div class="post-cite-box">
-            <button type="button" class="post-cite-copy" data-done="{{ t.blog_copied }}">{{ t.blog_copy }}</button>
-<pre>{{ extra.bib | strip | escape }}</pre>
-          </div>
-          {%- endfor %}
         </section>
 
         <nav class="post-pager" aria-label="{{ t.blog_all }}">

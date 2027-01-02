@@ -36,6 +36,7 @@ en:
   blog_next: Next
   blog_cite: Cite this post
   blog_cite_note: "If this post helped your work, you can cite it as:"
+  blog_cite_also: "You can also cite this post:"
   blog_copy: Copy
   blog_copied: Copied
   blog_origin: "First published on"
@@ -114,6 +115,7 @@ zh:
   blog_next: 下一篇
   blog_cite: 引用本文
   blog_cite_note: "如果这篇文章对你的工作有帮助，可以这样引用："
+  blog_cite_also: "也可以同时引用这篇博客："
   blog_copy: 复制
   blog_copied: 已复制
   blog_origin: 首发于

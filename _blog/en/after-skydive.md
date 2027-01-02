@@ -10,7 +10,7 @@ origin:
   date: 2026-12-20
   views: 9334   # RedNote views when the post moved here
 related_bib:
-  - label: "The SuperServo technical report discussed in this post:"
+  - label: "If you find this post useful, please cite our SuperServo technical report first:"
     bib: |
       @misc{jia2026superservo,
         title         = {{SuperServo}: How Can Precise System 0 Empower System 2 for Robotics?},

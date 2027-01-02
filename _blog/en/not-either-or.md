@@ -9,7 +9,7 @@ coauthor:
   image: /blog/assets/not-either-or/jianfei-yang.webp
 cite_author: "Jia, Jindou and Yang, Jianfei"
 related_bib:
-  - label: "The SuperServo technical report mentioned in this post:"
+  - label: "If you find this post useful, please cite our SuperServo technical report first:"
     bib: |
       @misc{jia2026superservo,
         title         = {{SuperServo}: How Can Precise System 0 Empower System 2 for Robotics?},
