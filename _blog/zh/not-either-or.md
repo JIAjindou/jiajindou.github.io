@@ -209,7 +209,7 @@ SuperServo 这种分层结构有几个好处：
 
 **2. 结构化，到底是好是坏？** 过去几年，大家普遍信奉 [bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)，觉得引入物理先验、引入结构，迟早会约束住 general 的性能。我们在之前的 blog 里也说过，VLA/WAM学习过程重先验要引入得足够克制。现在部分人观念开始有所转变。以前结构化的方法做不到 general，也许错不在结构，只是人的精力、智力太有限，写不完。换个角度想，毕竟神经网络也是各种structures的抽象总结的一种方式。
 
-很多年前，scaling 的推崇者努力向传统学者证明，只要数据和规模上去，就能 general。现在好像又反过来了，结构的规模上去，也有可能 general。当然这也是目前初步趋势，后面发展成啥样还得拭目以待。也许大家从来都不是互斥的，只是在合适的时候，需要互相借一把力。
+很多年前，scaling 的推崇者努力向传统学者证明，只要数据和规模上去，就能 general。现在好像又反过来了，结构的规模上去，也有可能 general，暂且称呼它为 structure scaling。当然这也是目前初步趋势，后面发展成啥样还得拭目以待。也许大家从来都不是互斥的，只是在合适的时候，需要互相借一把力。
 
 **3. 与Heuristic Learning 的不同。** 这几天火起来的 [HL](https://trinkle23897.github.io/beating-neural-nets/)，和我们的做法不太一样。HL 是让大模型写出一份完成任务的 code，写完之后，大模型就不再插手。效果确实惊艳，我们也很受启发。只是目前看到的 demo，基本都针对某一个具体任务，一份转笔的 code，很难直接拿去转球、转木块。HL 想要走向 general，押注的是未来大模型可以秒级写出任意任务的 code。
 
@@ -217,7 +217,7 @@ SuperServo 这种分层结构有几个好处：
 
 ## 还有哪些问题没解决？
 
-**1. 思考时间。** 这部分比较依赖大模型的响应速度。即使做了效率优化，难一点的任务，有时仍要想上几十秒甚至几分钟。值得强调的是，除了最早 3 个任务用 Skydive 试过，后面我们全程只用了 Claude，还没用上响应速度更快的 Skydive。没办法，Skydive 对机器人实验的防御性太强。我们相信随着大模型迭代，它会越来越快。其次只把上层空间目标plan交给LLM，对LLM的推理能力要求不会太高，或许也可打破O厂A厂在这方面的垄断。
+**1. 思考时间。** 这部分比较依赖大模型的响应速度。即使做了效率优化，难一点的任务，有时仍要想上几十秒甚至几分钟。值得强调的是，除了最早 3 个任务用 Skydive 试过，后面我们全程只用了 Claude，还没用上响应速度更快的 Skydive。没办法，GPT 对机器人实验的防御性太强。我们相信随着大模型迭代，它会越来越快。其次只把上层空间目标plan交给LLM，对LLM的推理能力要求不会太高，或许也可打破O厂A厂在这方面的垄断。
 
 **2. 环境感知。** 这套 pipeline 依赖对环境的精确感知。在室内，多加几个摄像头还能应付；到了户外这些非结构化的场景，应该还有不少问题要解决。不知道有AI code的加持下，非结构化感知的上限又在哪~
 
@@ -255,6 +255,6 @@ SuperServo 这种分层结构有几个好处：
 
 回想 2026 这一年，发生了太多不可思议的事。2027 大概也不会平静，新的技术会来，我们上百年来深信的一些东西，也可能在某个早上醒来就变了。LLM 推理能力和速度的上限在哪？创新本身，会不会也是一件可以被规律化、并学会的事？AI for Science 会带来怎样的突破？人类有没有机会，再往宇宙和哲学的边界多走一步？这些问题，我们目前都没有答案，应该都是怀揣着期待又有一丝害怕吧。不过就像那句话说的，“[<em>我们只能看到前方很短的距离，但已经能看到有很多事要做。</em>](https://doi.org/10.1093/mind/LIX.236.433)”
 
-“[<em>这是最好的时代，这是最坏的时代。</em>](https://www.gutenberg.org/files/98/98-h/98-h.htm)”变化来的时候，焦虑是难免的。新的一年，愿我们继续 **think deeply, innovate boldly, and build robots that are smarter and warmer.**
+“[<em>这是最好的时代，这是最坏的时代。</em>](https://www.gutenberg.org/files/98/98-h/98-h.htm)”变化来的时候，焦虑是难免的。新的一年，愿我们继续 [**think deeply, innovate boldly, and build robots that are smarter and warmer.**](http://marslab.tech)
 
 感谢和 [Mengfei Zhao](https://murphyzhao.com/)、[Meng Wang](https://scholar.google.com/citations?user=Lu7YFHsAAAAJ&hl=zh-CN) 的讨论。最终有效的路线，大概会是所有人的 idea 一起碰撞出来的。以上只是我们一些不成熟的看法，欢迎交流指正。
