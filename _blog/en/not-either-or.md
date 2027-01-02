@@ -168,7 +168,7 @@ Of course, this architecture was not built in one go. We kept adding tasks and c
   <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-en-dark.webp?v=4" width="1440" height="763" loading="lazy" alt="Words of low-level code changed for each new task">
 </figure>
 
-The chart counts the low-level code that all tasks share: the API itself, and the planning, obstacle avoidance, force control, in-hand turning and tossing behind it. At the beginning, the curve does not go straight down. Each time we met a completely different kind of skill, it jumped again. All 100 tasks took around 30 hours in total. In-hand turning alone took about 13 of them, while the last 75 tasks together took only about 1.5 hours. This is not just time spent on the lower layer. It also includes building the tasks themselves from scratch.
+I find the chart above really interesting. It counts the low-level code that all tasks share: the API itself, and the planning, obstacle avoidance, force control, in-hand turning and tossing behind it. At the beginning, the curve does not go straight down. Each time we met a completely different kind of skill, it jumped again. All 100 tasks took around 30 hours in total. In-hand turning alone took about 13 of them, while the last 75 tasks together took only about 1.5 hours. This is not just time spent on the lower layer. It also includes building the tasks themselves from scratch.
 
 ## So, are small models still useful?
 
