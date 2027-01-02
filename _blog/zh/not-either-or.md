@@ -167,8 +167,8 @@ SuperServo 这种分层结构有几个好处：
 当然，这套架构不是一次就搭好的，而是我们不断加任务、不断改代码，和 AI 一起磨出来的。其中最花心思的是 RoboLang，既要足够 general，又要让大模型用得顺手。最初 4 个任务，来回改了十几版。后来编绳子，三根软绳编成辫子，是我们从没碰过的柔性物体，没有为它改过底层。到现在一共做成了 100 个任务，后面的 75 个，底层一行都没动过。
 
 <figure class="post-fig">
-  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-zh.webp?v=7" width="1440" height="979" loading="lazy" alt="每增加一个任务，底层要改多少代码，以及 RoboLang 累计有多少技能">
-  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-zh-dark.webp?v=7" width="1440" height="979" loading="lazy" alt="每增加一个任务，底层要改多少代码，以及 RoboLang 累计有多少技能">
+  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-zh.webp?v=8" width="1440" height="705" loading="lazy" alt="每增加一个任务，底层要改多少代码，以及 RoboLang 累计有多少技能">
+  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-zh-dark.webp?v=8" width="1440" height="705" loading="lazy" alt="每增加一个任务，底层要改多少代码，以及 RoboLang 累计有多少技能">
 </figure>
 
 上面这张图我觉得非常有意思。图里算的是所有任务共用的底层代码：RoboLang 本身，以及它背后的规划、避障、力控、手内旋转和抛接。这条曲线刚开始并不是一路往下的。每碰到一种完全不同的技能动作，它都会再跳一下。这 100 个任务一共花了 30 个小时左右，其中光是手内旋转这一项就占了约 13 个小时，而后面 75 个加起来只用了约 1.5 小时。这些时间不只是在开发底层，也包括从 0 到 1 把这些任务搭建出来。
