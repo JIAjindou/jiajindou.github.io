@@ -167,8 +167,8 @@ This layered SuperServo design has a few benefits:
 Of course, this architecture was not built in one go. We kept adding tasks and changing the code, and shaped it together with AI. DexLang took the most care. It had to be general enough, and it also had to feel natural for the large model to use. The first 4 tasks took more than ten rounds of changes. Later came plaiting: three soft cords woven into a braid. We had never touched deformable objects before, and we didn't change the lower layer for it. By now, 100 tasks have been solved, and for the last 75, not a single line of the lower layer was touched.
 
 <figure class="post-fig">
-  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-en.webp?v=10" width="1440" height="705" loading="lazy" alt="Words of low-level code changed for each new task, and the number of skills in DexLang so far">
-  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-en-dark.webp?v=10" width="1440" height="705" loading="lazy" alt="Words of low-level code changed for each new task, and the number of skills in DexLang so far">
+  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-en.webp?v=11" width="1440" height="705" loading="lazy" alt="Words of low-level code changed for each new task, and the number of skills in DexLang so far">
+  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-en-dark.webp?v=11" width="1440" height="705" loading="lazy" alt="Words of low-level code changed for each new task, and the number of skills in DexLang so far">
 </figure>
 
 I find the chart above really interesting. It counts the low-level code that all tasks share: DexLang itself, and the planning, obstacle avoidance, force control, in-hand turning and tossing behind it. At the beginning, the curve does not go straight down. Each time we met a completely different kind of skill, it jumped again. All 100 tasks took around 30 hours in total. In-hand turning alone took about 13 of them, while the last 75 tasks together took only about 1.5 hours. This is not just time spent on the lower layer. It also includes building the tasks themselves from scratch.
