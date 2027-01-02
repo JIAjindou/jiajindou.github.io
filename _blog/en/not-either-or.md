@@ -136,7 +136,7 @@ thumb @1; index+middle @7; grip 5 | move 0 0 80 | move @2 to @3 0 0 78 | move @2
 `@1` and `@7` are points it marked on the image. In plain words: put the thumb on point 1, put the index and middle fingers on point 7, squeeze with 5 newtons, lift, bring point 2 of the block above point 3, lower it, let go, done. Besides grasping and moving, it can also ask the hand to turn, circle, screw, toss and catch between two hands, or drive the mobile base. It can also just say "start over." How far ahead it thinks each time is up to the model. The whole process never takes in any privileged information.
 
 <figure class="post-fig">
-  <video class="post-media" aria-label="The large model points at the picture and writes one short command" data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/blog/assets/not-either-or/how-plan-en.webp?v=3" src="/blog/assets/not-either-or/how-plan-en.mp4?v=3"></video>
+  <video class="post-media" aria-label="The large model points at the picture and writes one short command" data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/blog/assets/not-either-or/how-plan-en.webp?v=4" src="/blog/assets/not-either-or/how-plan-en.mp4?v=4"></video>
 </figure>
 
 **2. Trajectory optimization turns the plan into motion.** The lower layer computes many possible hand shapes and arm poses. It throws out the ones that collide, can't reach, or turn a joint almost as far as it can go, keeps one that is safe and feasible, and connects everything into a smooth path with cubic polynomials. This step is fast. We counted 1,295 commands from these days, and half of them were computed within 2 seconds.

@@ -136,7 +136,7 @@ thumb @1; index+middle @7; grip 5 | move 0 0 80 | move @2 to @3 0 0 78 | move @2
 `@1`、`@7` 是它在图上点的位置。翻译过来就是，拇指按住 1 号点，食指和中指按住 7 号点，用 5 牛的力捏住，抬起来，把积木上的 2 号点先送到 3 号点上方，再放下去，松手，收工。除了抓和移，它还能说转动、绕圈、拧、两手抛接、开动底盘，也可以说一句“重来”。具体一次想多远，由它自己定。整个过程不会接受任何特权信息。
 
 <figure class="post-fig">
-  <video class="post-media" aria-label="大模型看图找点，写一句短指令" data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/blog/assets/not-either-or/how-plan-zh.webp?v=3" src="/blog/assets/not-either-or/how-plan-zh.mp4?v=3"></video>
+  <video class="post-media" aria-label="大模型看图找点，写一句短指令" data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/blog/assets/not-either-or/how-plan-zh.webp?v=4" src="/blog/assets/not-either-or/how-plan-zh.mp4?v=4"></video>
 </figure>
 
 **2. 轨迹优化把 plan 变成动作。** 底层会算出许多种手型和手臂姿态，筛掉会碰撞的、够不着的、关节快转到头的，留下一个安全可行的，再用三次多项式连成光滑轨迹。这一步很快，我们统计了这几天的 1295 句指令，一半在 2 秒内算完。
