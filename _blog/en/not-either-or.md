@@ -139,13 +139,13 @@ thumb @1; index+middle @7; grip 5 | move 0 0 80 | move @2 to @3 0 0 78 | move @2
   <video class="post-media" aria-label="The large model points at the picture and writes one short command" data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/blog/assets/not-either-or/how-plan-en.webp?v=3" src="/blog/assets/not-either-or/how-plan-en.mp4?v=3"></video>
 </figure>
 
-**2. Trajectory optimization turns the plan into motion.** The lower layer computes many possible hand shapes and arm poses. It throws out the ones that collide, can't reach, or turn a joint almost as far as it can go, keeps one that is safe and feasible, and connects everything into a smooth path with cubic polynomials. This step is fast. We counted 763 commands from these days, and half of them were computed within 1.5 seconds.
+**2. Trajectory optimization turns the plan into motion.** The lower layer computes many possible hand shapes and arm poses. It throws out the ones that collide, can't reach, or turn a joint almost as far as it can go, keeps one that is safe and feasible, and connects everything into a smooth path with cubic polynomials. This step is fast. We counted 1,295 commands from these days, and half of them were computed within 2 seconds.
 
 <figure class="post-fig">
   <video class="post-media" aria-label="Hand shapes are sorted out and a smooth path is drawn" data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/blog/assets/not-either-or/how-way-en.webp" src="/blog/assets/not-either-or/how-way-en.mp4"></video>
 </figure>
 
-**3. Model-based controllers make the motion precise.** The usual PD control only corrects an error once it has appeared, so the arm always runs a bit late and the error is not small at high speed. Our arms use model-based control instead, which works out the torque directly from the robot's dynamics model, while a [disturbance observer](https://ieeexplore.ieee.org/document/10288520) estimates whatever the model gets wrong and cancels it in real time. Even when the hand suddenly holds an extra kilogram, the error during motion stays under 1 millimeter. The dexterous hand uses model-based control too.
+**3. Model-based controllers make the motion precise.** The usual PD control only corrects an error once it has appeared, so the arm always runs a bit late and the error is not small at high speed. Our arms use model-based control instead, which works out the torque directly from the robot's dynamics model, while a [disturbance observer](https://ieeexplore.ieee.org/document/10288520) estimates whatever the model gets wrong and cancels it in real time. Even when the hand suddenly holds an extra kilogram, the error during motion stays under 1 millimeter. The "model" here is the dynamics model of classical control, a set of physical equations that say how the robot moves under given forces, and not a neural network. The dexterous hand uses model-based control too.
 
 <figure class="post-fig">
   <video class="post-media" aria-label="The robot carries it out at true speed" data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/blog/assets/not-either-or/how-move-en.webp" src="/blog/assets/not-either-or/how-move-en.mp4"></video>
@@ -171,7 +171,7 @@ Of course, this architecture was not built in one go. We kept adding tasks and c
   <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-en-dark.webp?v=11" width="1440" height="705" loading="lazy" alt="Words of low-level code changed for each new task, and the number of skills in DexLang so far">
 </figure>
 
-I find the chart above really interesting. It counts the low-level code that all tasks share: DexLang itself, and the planning, obstacle avoidance, force control, in-hand turning and tossing behind it. At the beginning, the curve does not go straight down. Each time we met a completely different kind of skill, it jumped again. All 100 tasks took around 30 hours in total. In-hand turning alone took about 13 of them, while the last 75 tasks together took only about 1.5 hours. This is not just time spent on the lower layer. It also includes building the tasks themselves from scratch.
+I find the chart above really interesting. It counts the low-level code that all tasks share: DexLang itself, and the planning, obstacle avoidance, force control, in-hand turning and tossing behind it. At the beginning, the curve does not go straight down. Each time we met a completely different kind of skill, it jumped again. All 100 tasks took around 34 hours in total. In-hand turning alone took about 13 of them, while the last 75 tasks together took only about 1.5 hours. This is not just time spent on the lower layer. It also includes building the tasks themselves from scratch.
 
 ## So, are small models still useful?
 
@@ -185,9 +185,9 @@ Funny enough, we also tried tossing a ball back and forth between two hands. We 
 
 ## What did this system cost?
 
-Far less than we expected. From the analytical part to the small model, it took around 30 hours in total, and no more model usage than two Claude Pro plans (no more than 25 RMB when prorated over 30 hours). That is far below the cost of earlier routes such as VLAs, WAMs, and foundation skills. And every experiment ran on a single laptop with an RTX 4060.
+Far less than we expected. From the analytical part to the small model, it took around 34 hours in total, and no more model usage than two Claude Pro plans (no more than 25 RMB when prorated over 34 hours). That is far below the cost of earlier routes such as VLAs, WAMs, and foundation skills. And every experiment ran on a single laptop with an RTX 4060.
 
-I do have one honest feeling to share, though. The research process was not beautiful. It was, frankly, very much engineering. There was none of that joy when you finally see one insight and the whole problem falls apart. But the truth is, it brought a level of efficiency that was hard to imagine before. It used to take weeks of collecting data to teach a robot a few things. Now, in around 30 hours, we can build a single system that does a hundred kinds of tasks.
+I do have one honest feeling to share, though. The research process was not beautiful. It was, frankly, very much engineering. There was none of that joy when you finally see one insight and the whole problem falls apart. But the truth is, it brought a level of efficiency that was hard to imagine before. It used to take weeks of collecting data to teach a robot a few things. Now, in around 34 hours, we can build a single system that does a hundred kinds of tasks.
 
 ## How else can we look at this?
 

@@ -127,7 +127,7 @@ related_bib:
 
 简单来说，它是一个分层的架构，而不是某一条特定的路线。
 
-**1. 大模型理解任务，做上层 plan。** Claude、GPT 这类 LLM 看着 RGB-D 相机的画面和本体感知，理解任务需求，然后用我们设计的一套语言写一句短指令，我们给它起名叫 **DexLang**（机器人语）。比如叠积木，它写的原话是这样的：
+**1. 大模型理解任务，做上层 plan。** Claude、GPT 这类 LLM 看着 RGB-D 相机的画面和本体感知，理解任务需求，然后用我们设计的一套语言写一句短指令，我们给它起名叫 **DexLang**（灵巧语言）。比如叠积木，它写的原话是这样的：
 
 ```
 thumb @1; index+middle @7; grip 5 | move 0 0 80 | move @2 to @3 0 0 78 | move @2 to @3 0 0 49 | out 40 | move 0 0 80 | done
@@ -139,13 +139,13 @@ thumb @1; index+middle @7; grip 5 | move 0 0 80 | move @2 to @3 0 0 78 | move @2
   <video class="post-media" aria-label="大模型看图找点，写一句短指令" data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/blog/assets/not-either-or/how-plan-zh.webp?v=3" src="/blog/assets/not-either-or/how-plan-zh.mp4?v=3"></video>
 </figure>
 
-**2. 轨迹优化把 plan 变成动作。** 底层会算出许多种手型和手臂姿态，筛掉会碰撞的、够不着的、关节快转到头的，留下一个安全可行的，再用三次多项式连成光滑轨迹。这一步很快，我们统计了这几天的 763 句指令，一半在 1.5 秒内算完。
+**2. 轨迹优化把 plan 变成动作。** 底层会算出许多种手型和手臂姿态，筛掉会碰撞的、够不着的、关节快转到头的，留下一个安全可行的，再用三次多项式连成光滑轨迹。这一步很快，我们统计了这几天的 1295 句指令，一半在 2 秒内算完。
 
 <figure class="post-fig">
   <video class="post-media" aria-label="筛选手型，连成光滑轨迹" data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/blog/assets/not-either-or/how-way-zh.webp" src="/blog/assets/not-either-or/how-way-zh.mp4"></video>
 </figure>
 
-**3. Model-based 控制器把动作做准。** 常用的 PD 控制要等误差出来了才去纠正，所以动起来总会慢半拍而且速度快的时候误差不小。我们的手臂改用 model-based 控制，直接根据机器人的动力学模型算出该用多大的力，模型没算准的部分再由[干扰观测器](https://ieeexplore.ieee.org/document/10288520)实时估计并补偿掉。这样哪怕手里突然多了 1 公斤的东西，运动中的误差也不到 1 毫米。灵巧手也采用model-based control.
+**3. Model-based 控制器把动作做准。** 常用的 PD 控制要等误差出来了才去纠正，所以动起来总会慢半拍而且速度快的时候误差不小。我们的手臂改用 model-based 控制，直接根据机器人的动力学模型算出该用多大的力，模型没算准的部分再由[干扰观测器](https://ieeexplore.ieee.org/document/10288520)实时估计并补偿掉。这样哪怕手里突然多了 1 公斤的东西，运动中的误差也不到 1 毫米。这里的 model 是传统规控里说的动力学模型，也就是描述机器人受多大力、会怎么动的一组物理方程，不是神经网络模型。灵巧手也采用model-based control.
 
 <figure class="post-fig">
   <video class="post-media" aria-label="机器人原速执行" data-autoplay muted loop playsinline preload="none" width="1280" height="720" poster="/blog/assets/not-either-or/how-move-zh.webp" src="/blog/assets/not-either-or/how-move-zh.mp4"></video>
@@ -171,7 +171,7 @@ SuperServo 这种分层结构有几个好处：
   <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-zh-dark.webp?v=11" width="1440" height="705" loading="lazy" alt="每增加一个任务，底层要改多少代码，以及 DexLang 累计有多少技能">
 </figure>
 
-上面这张图我觉得非常有意思。图里算的是所有任务共用的底层代码：DexLang 本身，以及它背后的规划、避障、力控、手内旋转和抛接。这条曲线刚开始并不是一路往下的。每碰到一种完全不同的技能动作，它都会再跳一下。这 100 个任务一共花了 30 个小时左右，其中光是手内旋转这一项就占了约 13 个小时，而后面 75 个加起来只用了约 1.5 小时。这些时间不只是在开发底层，也包括从 0 到 1 把这些任务搭建出来。
+上面这张图我觉得非常有意思。图里算的是所有任务共用的底层代码：DexLang 本身，以及它背后的规划、避障、力控、手内旋转和抛接。这条曲线刚开始并不是一路往下的。每碰到一种完全不同的技能动作，它都会再跳一下。这 100 个任务一共花了 34 个小时左右，其中光是手内旋转这一项就占了约 13 个小时，而后面 75 个加起来只用了约 1.5 小时。这些时间不只是在开发底层，也包括从 0 到 1 把这些任务搭建出来。
 
 ## 那小模型还有用吗？
 
@@ -185,9 +185,9 @@ SuperServo 这种分层结构有几个好处：
 
 ## 这套 system 的成本如何？
 
-比我们预想的少很多。从解析的部分到小模型，前后一共 30 个小时左右，用掉的模型额度不超过两个 Pro 的 Claude（按 30 个小时折算不超过 25 人民币），远小于之前 VLA、WAM、foundation skills 这些路线的成本。所有实验，还都是在一台 4060 笔记本上跑出来的。
+比我们预想的少很多。从解析的部分到小模型，前后一共 34 个小时左右，用掉的模型额度不超过两个 Pro 的 Claude（按 34 个小时折算不超过 25 人民币），远小于之前 VLA、WAM、foundation skills 这些路线的成本。所有实验，还都是在一台 4060 笔记本上跑出来的。
 
-不过有一个感触，整个research过程感受并不优美，甚至可以说极其工程化。没有那种想通一个 insight、然后问题迎刃而解的愉悦。但现实是，它确实带来了以前很难想象的效率。以前需要花半把月采数据，才能换来机器人学会几件事，现在 30 个小时左右，就能做出一个完成上百种任务的单一 system。
+不过有一个感触，整个research过程感受并不优美，甚至可以说极其工程化。没有那种想通一个 insight、然后问题迎刃而解的愉悦。但现实是，它确实带来了以前很难想象的效率。以前需要花半把月采数据，才能换来机器人学会几件事，现在 34 个小时左右，就能做出一个完成上百种任务的单一 system。
 
 ## 这件事还可以怎么看？
 
