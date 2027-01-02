@@ -164,11 +164,11 @@ This layered SuperServo design has a few benefits:
 Of course, this architecture was not built in one go. We kept adding tasks and changing the code, and shaped it together with AI. The API took the most care. It had to be general enough, and it also had to feel natural for the large model to use. The first 4 tasks took more than ten rounds of changes. Later came plaiting: three soft cords woven into a braid. We had never touched deformable objects before, and we didn't change the lower layer for it. By now, 100 tasks have been solved, and for the last 75, not a single line of the lower layer was touched.
 
 <figure class="post-fig">
-  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-en.webp?v=3" width="1440" height="806" loading="lazy" alt="Words of low-level code changed for each new task">
-  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-en-dark.webp?v=3" width="1440" height="806" loading="lazy" alt="Words of low-level code changed for each new task">
+  <img class="post-media only-light" src="/blog/assets/not-either-or/curve-en.webp?v=4" width="1440" height="763" loading="lazy" alt="Words of low-level code changed for each new task">
+  <img class="post-media only-dark" src="/blog/assets/not-either-or/curve-en-dark.webp?v=4" width="1440" height="763" loading="lazy" alt="Words of low-level code changed for each new task">
 </figure>
 
-The chart counts the low-level code that all tasks share: the API itself, and the planning, obstacle avoidance, force control, in-hand turning and tossing behind it. At the beginning, the curve does not go straight down. Each time we met a completely different kind of skill, it jumped again. The first 25 tasks took around 30 hours in total, and in-hand turning alone took about 13 of them, while the last 75 together took only about 1.5 hours.
+The chart counts the low-level code that all tasks share: the API itself, and the planning, obstacle avoidance, force control, in-hand turning and tossing behind it. At the beginning, the curve does not go straight down. Each time we met a completely different kind of skill, it jumped again. All 100 tasks took around 30 hours in total. In-hand turning alone took about 13 of them, while the last 75 tasks together took only about 1.5 hours. This is not just time spent on the lower layer. It also includes building the tasks themselves from scratch.
 
 ## So, are small models still useful?
 
@@ -182,9 +182,9 @@ Funny enough, we also tried tossing a ball back and forth between two hands. We 
 
 ## What did this system cost?
 
-Far less than we expected. From the analytical part to the small model, it took no more than 3 days of daytime work, and no more model usage than two Claude Pro plans (no more than 50 RMB when prorated over 3 days). That is far below the cost of earlier routes such as VLAs, WAMs, and foundation skills. And every experiment ran on a single laptop with an RTX 4060.
+Far less than we expected. From the analytical part to the small model, it took around 30 hours in total, and no more model usage than two Claude Pro plans (no more than 25 RMB when prorated over 30 hours). That is far below the cost of earlier routes such as VLAs, WAMs, and foundation skills. And every experiment ran on a single laptop with an RTX 4060.
 
-I do have one honest feeling to share, though. The research process was not beautiful. It was, frankly, very much engineering. There was none of that joy when you finally see one insight and the whole problem falls apart. But the truth is, it brought a level of efficiency that was hard to imagine before. It used to take weeks of collecting data to teach a robot a few things. Now, in a day or two, a single system can do a hundred kinds of tasks.
+I do have one honest feeling to share, though. The research process was not beautiful. It was, frankly, very much engineering. There was none of that joy when you finally see one insight and the whole problem falls apart. But the truth is, it brought a level of efficiency that was hard to imagine before. It used to take weeks of collecting data to teach a robot a few things. Now, in around 30 hours, we can build a single system that does a hundred kinds of tasks.
 
 ## How else can we look at this?
 
